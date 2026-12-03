@@ -31,9 +31,10 @@ Start a new session after setting it. Unset, the skill asks for a folder at the 
 - Review's two factory gates: before each push, and the ready pull request.
 - Merge's factory gate.
 - Any exception a stage names in its `## Does`.
+- The skill's own stops, in its [What it does](SKILL.md#what-it-does) and [Stops](SKILL.md#stops).
 
-What each factory gate asks of you is in that stage file's `## Factory gate`, and each exception is
-in its `## Does`; this list only names where they are.
+What each factory gate asks of you is in that stage file's `## Factory gate`, each exception is in
+its `## Does`, and the skill's own stops are in its sections; this list only names where they are.
 
 Every stop opens with **Factory gate · <stage>:** (a stage's factory gate) or **Factory cycle stopped:**
 (anything else the run needs from you), so you can tell it from other questions in the session.

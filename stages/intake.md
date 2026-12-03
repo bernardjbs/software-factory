@@ -49,5 +49,6 @@ Only if the project's `CLAUDE.md` names a run-log command (`runlog` below stands
   whether the developer kept Intake's lane or changed it), with the confirmed lane and Intake's
   size:
   `runlog <issue> intake end --verdict accepted --lane small|ambiguous|high-risk --size small|medium|large`
-- `rejected` when the run stops here (needs info, reject, too big, or a High risk lane), with the
-  answer in `--reason`: `runlog <issue> intake end --verdict rejected --reason "..."`
+- `rejected` when the run stops here (not taken, since the developer neither wrote nor labelled it
+  `ready`; needs info; reject; too big; or a High risk lane), with the answer in `--reason`:
+  `runlog <issue> intake end --verdict rejected --reason "..."`

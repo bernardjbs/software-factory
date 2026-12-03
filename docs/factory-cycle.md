@@ -94,6 +94,10 @@ Three more files in `stages/` are read by the stages: the
 A run reads its stage files from one commit of `main`, pinned when the run starts, so it cannot
 change the stage files it follows: [decision 0002](decisions/0002-stage-files-pinned-per-run.md).
 
+After a fix round, Review looks only at what the round changed, and skips `/code-review` and
+`/security-review` when the round touched only paths on its skip list:
+[decision 0004](decisions/0004-fix-round-re-reviews-scoped.md).
+
 ## How the stages hand over
 
 In a hand run the session carries everything. The glue will start a fresh Claude for each stage, so
