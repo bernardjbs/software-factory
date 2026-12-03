@@ -43,8 +43,8 @@ If `--help` appears anywhere in the user's invocation, read and display [help.md
 
    Give each stage the issue number and the run folder's path. If a stage has no `## Gate` or no
    `## Run log` section, stop and say so. When a stage sends work back, go where it says.
-4. **Stop at each stage's `## Gate`** until the developer decides; write the decision and its
-   reason where the stage says.
+4. **Stop at each stage's `## Gate`**, labelled as in Gates, until the developer decides; write the
+   decision and its reason where the stage says.
 5. **Follow each stage's `## Run log`.** If the project's `CLAUDE.md` names no run-log command, say
    so once at the start and go on.
 
@@ -52,6 +52,9 @@ If `--help` appears anywhere in the user's invocation, read and display [help.md
 
 - The developer decides at the stages' own `## Gate` sections; this skill skips none. Its only own
   stops are the ones in What it does and below.
+- Label every stop, so it stands apart from any other question in the session: open a stage's gate
+  with **Factory gate · <stage>:** and what the developer decides; open any other stop or question
+  from this run with **Factory cycle stopped:** and why.
 - Refuse a run folder inside the repo.
 - Never edit `stages/`, this skill, or a file listed in `stages/protected-files.md`, except as
   `stages/build.md` allows. A stage file that is wrong is a new issue: say what is wrong, and stop

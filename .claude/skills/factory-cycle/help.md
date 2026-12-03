@@ -33,6 +33,9 @@ Start a new session after setting it. Unset, the skill asks for a folder at the 
 The run also stops for you when Build cannot follow the plan and when the fix-round cap is reached.
 To pick up a stage file fixed on `main` mid-run, delete `stages-commit` in the run folder.
 
+Every stop opens with **Factory gate · <stage>:** (a stage's gate) or **Factory cycle stopped:**
+(anything else the run needs from you), so you can tell it from other questions in the session.
+
 Each stage file's `## Gate` section is the full rule.
 
 ## Where things land
