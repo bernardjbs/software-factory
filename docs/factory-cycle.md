@@ -78,13 +78,16 @@ plan's check, and exceptions are not factory gates:
 [decision 0003](decisions/0003-factory-gate-and-gate.md).
 
 1. [Intake](../stages/intake.md): whether the issue can be taken, its size and a suggested lane.
-2. [Plan](../stages/plan.md): the approach, the tests and how the work is proved, for approval.
+2. [Plan](../stages/plan.md): the gates, the approach, the tests and how the work is proved, for
+   approval.
 3. [Build](../stages/build.md): a branch, the tests first, then the code, then a tidy-up pass.
-4. [Check](../stages/check.md): the full suite, the real path, new tests proved able to fail.
+4. [Check](../stages/check.md): the plan's gates, the full suite, the real path, new tests proved
+   able to fail.
 5. [Review](../stages/review.md): a draft pull request and its reviews, then ready to review.
 6. [Merge](../stages/merge.md): the developer merges; in a hand run, then the wrap-up.
 
-Two more files in `stages/` are read by the stages: the
+Three more files in `stages/` are read by the stages: the
+[plan template](../stages/plan-template.md), the
 [pull request template](../stages/pr-template.md) and the
 [protected-files list](../stages/protected-files.md).
 
@@ -114,6 +117,7 @@ lane means is in [Intake](../stages/intake.md); what it changes is in
 | What | Where |
 |---|---|
 | Stage files | [`stages/`](../stages/intake.md), one file per stage, listed above |
+| Plan template | [`stages/plan-template.md`](../stages/plan-template.md) |
 | Pull request template | [`stages/pr-template.md`](../stages/pr-template.md) |
 | Protected-files list | [`stages/protected-files.md`](../stages/protected-files.md) |
 | The hand-run skill | [`.claude/skills/factory-cycle/`](../.claude/skills/factory-cycle/SKILL.md) |

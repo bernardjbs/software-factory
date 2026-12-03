@@ -13,6 +13,7 @@ yet) from the run folder (its path is given to you) and check the branch.
 Run the commands `plan.md` names; record one the plan marks "none in this project" as none, not as
 a pass or a failure:
 
+- Each of the plan's gates, recording whether its point holds.
 - The full test suite, not only the new tests.
 - The real path, with the result read back from the backend, not the screen. Where there is no
   backend (a docs or skill change), the real path is using it the way its reader or user would; the
@@ -28,8 +29,9 @@ cap of 3 fix rounds; before sending a fourth round back, stop and come to the de
 
 ## Produces
 
-`check.md` in the run folder: each check, the command run, and its result (exit code, counts), the
-real-path evidence read back, and for each new test the break made and the failure it gave.
+`check.md` in the run folder: each gate and whether its point held, each check, the command run,
+and its result (exit code, counts), the real-path evidence read back, and for each new test the
+break made and the failure it gave.
 
 ## Factory gate
 
