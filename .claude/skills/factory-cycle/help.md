@@ -25,10 +25,10 @@ Start a new session after setting it. Unset, the skill asks for a folder at the 
 
 ## Where the run stops for you
 
-- Intake: the lane.
-- Plan: the plan.
-- Review: each push, then the ready pull request.
-- Merge: the merge.
+- Intake's gate.
+- Plan's gate.
+- Review's two gates: before each push, and the ready pull request.
+- Merge's gate.
 - Build, Check or Review, on an exception: a plan Build cannot follow, or the fix-round cap.
 
 What each stop asks of you is in that stage file's `## Gate`; this list only names where they are.

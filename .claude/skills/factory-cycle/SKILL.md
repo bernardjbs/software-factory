@@ -22,7 +22,7 @@ If `--help` appears anywhere in the user's invocation, read and display [help.md
 1. **Set the run folder.** The repo root is `git rev-parse --show-toplevel`. If `FACTORY_RUN_DIR`
    is unset, ask the developer for a folder. Reuse an existing `$FACTORY_RUN_DIR/<issue>-*/` (if
    several, ask which); otherwise use `$FACTORY_RUN_DIR/<issue>-<slug>/`, the slug from the issue
-   title. Resolve the folder's real path (its parent's, if it does not exist yet) and refuse it if
+   title. Resolve the folder's real path (its nearest existing parent's, if it does not exist yet) and refuse it if
    it is the repo root or inside the repo: stage outputs can hold detail that must not go public.
    Only then create it. If the folder already holds stage outputs, say which and ask where to
    resume.
