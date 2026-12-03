@@ -29,10 +29,11 @@ Start a new session after setting it. Unset, the skill asks for a folder at the 
 - Plan's factory gate.
 - Review's two factory gates: before each push, and the ready pull request.
 - Merge's factory gate.
-- Any stage, on an exception: an issue Intake cannot place, a plan Build cannot follow, or the
-  fix-round cap.
+- Exceptions, in a stage's `## Does`: an issue not labelled `ready` or a lane label missing or
+  doubled (Intake), work that cannot follow the plan (Build), a fourth fix round (Check, Review).
 
-What each stop asks of you is in that stage file's `## Factory gate`; this list only names where they are.
+What each factory gate asks of you is in that stage file's `## Factory gate`, and each exception is
+in its `## Does`; this list only names where they are.
 
 Every stop opens with **Factory gate · <stage>:** (a stage's factory gate) or **Factory cycle stopped:**
 (anything else the run needs from you), so you can tell it from other questions in the session.

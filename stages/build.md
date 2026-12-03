@@ -19,6 +19,7 @@ Read `plan.md` from the run folder (its path is given to you), then:
 - Never edit a file listed in `stages/protected-files.md` unless `plan.md` names it (Plan names one
   only when the issue asks for it); Review flags it.
 - No per-change approval: the developer saw the plan and will read the PR.
+- If the work cannot follow the plan, stop for the developer; say what differs and why.
 - End with a tidy-up pass (`/simplify`), so the checks and every reviewer see the code in its final
   shape.
 - Run `gitleaks git --staged` before each commit; a reported leak stops the commit.
@@ -38,8 +39,7 @@ concern" set aside). Check and Review read `build.md` for the branch.
 
 ## Factory gate
 
-None by default: the plan was approved. Stop for the developer only if the work cannot follow the
-plan; say what differs and why.
+None: the plan was approved.
 
 ## Run log
 

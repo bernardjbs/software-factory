@@ -19,6 +19,8 @@
   - **High risk** if it touches login, money, personal data or deleting data;
   - **Small** if it is clear what done is;
   - otherwise **Ambiguous**.
+- If the lane label read back at the factory gate is missing, or there is more than one, stop
+  and ask.
 
 ## Produces
 
@@ -31,8 +33,7 @@ and the lane the developer confirmed.
 Stop and show the developer the answer, the size, the suggested lane and any drafted comment.
 On a go, the developer confirms the lane by giving the issue its lane label (`lane: small`,
 `lane: ambiguous` or `lane: high risk`), changing it if need be. Read the label back
-(`gh issue view <issue> --json labels`) and write the confirmed lane to `intake.md`; with no lane
-label or more than one, stop and ask.
+(`gh issue view <issue> --json labels`) and write the confirmed lane to `intake.md`.
 On any other answer the run ends at this factory gate, with no lane. Post a drafted comment only on the
 developer's word; a proposed split is the developer's to make.
 

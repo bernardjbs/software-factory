@@ -33,8 +33,7 @@ real-path evidence read back, and for each new test the break made and the failu
 
 ## Factory gate
 
-None, except the cap: before sending a fourth fix round back, stop and come to the developer with
-`rounds.md`.
+None.
 
 ## Run log
 
