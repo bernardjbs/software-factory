@@ -9,9 +9,16 @@
 
 Read `intake.md` from the run folder (its path is given to you). Then write a plan holding:
 
-- The approach, which files it touches (naming any in `stages/protected-files.md` the issue asks to
-  change), and which existing code it reuses (found by searching first).
+- The gates: for each of the issue's "Done when" points, the check that proves it, one line each
+  (`<point>: <check>`). A check is a command with the result it must give, or what to read and
+  what it must show. Check runs each one.
+- The protected files: each file in `stages/protected-files.md` the issue asks to change, or
+  "None".
+- The approach, which files it touches, and which existing code it reuses (found by searching
+  first).
 - The tests:
+  - e2e integration tests, run as plain scripts: mostly at the API level, a few through the
+    browser for key flows; unit tests only for pure logic; AI calls faked;
   - first, the tests that already cover each file being changed (found by what imports it);
   - then each test to write, marked "extend `<existing file>`" or
     "new, because nothing covers this";
@@ -30,9 +37,10 @@ Read `intake.md` from the run folder (its path is given to you). Then write a pl
 
 ## Produces
 
-`plan.md` in the run folder: the issue number and title and the confirmed lane (from `intake.md`),
-the plan above, and the developer's verdict with its reason. Plans can hold detail that must not go
-public, so it stays in the run folder, never in the repo.
+`plan.md` in the run folder, laid out as [`plan-template.md`](plan-template.md) with every heading
+kept ("None" where a part is empty): the issue number and title and the confirmed lane (from
+`intake.md`), the plan above, and the developer's verdict with its reason. Plans can hold detail
+that must not go public, so it stays in the run folder, never in the repo.
 
 ## Factory gate
 
