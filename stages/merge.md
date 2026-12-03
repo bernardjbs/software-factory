@@ -10,7 +10,8 @@
 Read `review.md` from the run folder (its path is given to you), then:
 
 - Wait: the developer merges. Never automatic; never merge it yourself.
-- Then wrap-up and the next-session note, in a hand run only, through the project's own wrap-up.
+- Then wrap-up and the next-session note, in a hand run only, through the wrap-up the project's
+  `CLAUDE.md` names; if it names none, say so.
 - An unattended run never writes memory or the handover: it writes only its run note, `run-note.md`.
 
 ## Produces

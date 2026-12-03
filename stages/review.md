@@ -13,7 +13,10 @@ if there were no rounds) from the run folder (its path is given to you), then:
 - **Gate:** every push waits for the developer's word, fix-round pushes included (until the push
   script exists). Write the word to `review.md`. On a no to a push, stop for the developer; the pass
   ends `rejected` (see Run log).
-- Open a draft pull request whose top follows the fixed layout in `stages/pr-template.md`: flags
+- Check that the decision files (in the decisions folder the project's `CLAUDE.md` names) and the
+  docs page `plan.md` names are on the branch; a missing one is a fix round.
+- Open a draft pull request (on a later pass, update it; a ready one goes back to draft before a fix
+  round) whose top follows the fixed layout in `stages/pr-template.md`: flags
   (protected files with reason and impact, changed existing tests with why, new packages), what the
   issue asked and what changed, what was checked, decisions this change makes that the issue did not
   ask for, what the reviewers found and how each was resolved; then the full diff. A file listed in
@@ -25,16 +28,13 @@ if there were no rounds) from the run folder (its path is given to you), then:
   2. Claude's review (`/code-review`);
   3. a security review (`/security-review`), on every pull request.
 - The project reviewer's checklist for production-grade code, once it exists; until then the
-  independent reviewer works from the same checklist.
+  independent reviewer works from its own brief.
 - Failed checks and reviewer change requests share one cap of 3 fix rounds, counted across Build,
   Check and Review. Each round goes back to Build: first write the change request to `review.md`,
   then append one line to `rounds.md` in the run folder (round number, `review`, the reason). Before
   sending a fourth round back, stop and come to the developer with `rounds.md`.
-- A decision the change makes is proposed as a file in the decisions folder the project's
-  `CLAUDE.md` names, after checking its index for one it replaces.
-- The feature's docs page is updated in the same pull request.
 - **Gate:** the pull request is marked ready; the developer reviews. A change request from the
-  developer then is a fix round, sent back to Build like a reviewer's.
+  developer then is a fix round, sent back to Build like a reviewer's; a go moves the run to Merge.
 
 ## Produces
 
@@ -48,7 +48,8 @@ pull request's "What the reviewers found".
 Two stops for the developer:
 
 1. Before every push: the developer's word to push, or no.
-2. After the reviews pass: the pull request is marked ready and the developer reviews it.
+2. After the reviews pass: the pull request is marked ready and the developer reviews it: a go
+   moves the run to Merge, a change request is a fix round.
 
 Also stop before a fourth fix round, with `rounds.md`.
 

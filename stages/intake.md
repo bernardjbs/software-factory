@@ -10,7 +10,8 @@
 - Take only issues the developer wrote or labelled `ready`. Any other issue: stop and say why.
 - Answer one of:
   - **go**;
-  - **needs info**: ask the author what is missing, in an issue comment;
+  - **needs info**: draft an issue comment asking the author what is missing; it is posted only at
+    the gate, on the developer's word;
   - **reject**: say why;
   - **too big**: propose a split into smaller issues.
 - Guess the size: small, medium or large.
@@ -27,10 +28,11 @@ and the lane the developer confirmed.
 
 ## Gate
 
-Stop and show the developer the answer, the size and the suggested lane.
+Stop and show the developer the answer, the size, the suggested lane and any drafted comment.
 The developer confirms the lane by giving the issue its lane label (`lane: small`,
-`lane: ambiguous` or `lane: high risk`), changing it if need be.
-Write the confirmed lane to `intake.md`.
+`lane: ambiguous` or `lane: high risk`), changing it if need be. Read the label back
+(`gh issue view <issue> --json labels`) and write the confirmed lane to `intake.md`.
+Post a drafted comment only on the developer's word.
 
 If the confirmed lane is High risk, the issue keeps its `lane: high risk` label and the run ends: it
 is done in the developer's own session until Check and Review both reach level 3 on that project.

@@ -10,6 +10,9 @@
 Read `plan.md`, `build.md` (for the branch) and `rounds.md` (absent on the first pass: no rounds
 yet) from the run folder (its path is given to you) and check the branch:
 
+Run the commands `plan.md` names; record one the plan marks "none in this project" as none, not as
+a pass or a failure:
+
 - The full test suite, not only the new tests.
 - The real path, with the result read back from the backend, not the screen. Where there is no
   backend (a docs or skill change), the real path is using it the way its reader or user would; the
@@ -39,5 +42,6 @@ Only if the project's `CLAUDE.md` names a run-log command (`runlog` below stands
 
 - At the start: `runlog <issue> check start`
 - At the end: `runlog <issue> check end --verdict accepted|rejected --reason "..."`: `accepted` means
-  every check passed, `rejected` that it stopped or sent a fix round back.
+  every check passed (a check marked none is not run), `rejected` that it stopped or sent a fix
+  round back.
 - For every fix round it sends back: `runlog <issue> check round <n> --reason "..."`

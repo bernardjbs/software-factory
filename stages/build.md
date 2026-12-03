@@ -9,8 +9,10 @@
 
 Read `plan.md` from the run folder (its path is given to you), then:
 
-- Name the branch `<issue number>-<short-slug>`, cut from the commit the stage files were read from.
+- Name the branch the same as the run folder, `<issue number>-<short-slug>`, cut from the commit in
+  the run folder's `stages-commit`.
 - Write the tests first and show each failing for the breakage the plan names; then the code.
+  Write the decision files and docs page `plan.md` names on the same branch.
   Keep to one concern only: anything else the work turns up becomes a note for the developer, in
   `build.md`.
 - Never edit a file listed in `stages/protected-files.md` unless `plan.md` names it (Plan names one
@@ -18,7 +20,7 @@ Read `plan.md` from the run folder (its path is given to you), then:
 - No per-change approval: the developer saw the plan and will read the PR.
 - End with a tidy-up pass (`/simplify`), so the checks and every reviewer see the code in its final
   shape.
-- Run `gitleaks` before each commit; a reported leak stops the commit.
+- Run `gitleaks git --staged` before each commit; a reported leak stops the commit.
 
 A fix round (a failed check or a reviewer's change request) comes back here.
 It goes Build, then Check, then Review again. Also read `build.md` for the branch, `rounds.md`, and
@@ -29,8 +31,9 @@ cap of 3 fix rounds, counted in `rounds.md`; the stage that sends a round back l
 
 ## Produces
 
-Commits on the branch, and `build.md` in the run folder: the branch name, the commits, and the notes
-for the developer (what "one concern" set aside). Check and Review read `build.md` for the branch.
+Commits on the branch, and `build.md` in the run folder: the branch name, the commits, each new
+test's failing run (the command and the failure), and the notes for the developer (what "one
+concern" set aside). Check and Review read `build.md` for the branch.
 
 ## Gate
 
