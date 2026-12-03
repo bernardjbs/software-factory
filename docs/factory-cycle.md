@@ -92,8 +92,8 @@ change the stage files it follows: [decision 0002](decisions/0002-stage-files-pi
 
 In a hand run the session carries everything. The glue will start a fresh Claude for each stage, so
 each stage writes what it produced to a file in the run's own folder, and the next stage reads it:
-`intake.md`, `plan.md`, `build.md`, `check.md`, `rounds.md` (fix rounds), `review.md` and, in an
-unattended run, `run-note.md`. The folder also holds `stages-commit`, the pinned commit.
+`intake.md`, `plan.md`, `build.md`, `check.md`, `rounds.md` (fix rounds), `review.md` and
+`run-note.md` (unattended runs only). The folder also holds `stages-commit`, the pinned commit.
 
 The runner passes the folder's path to each stage. It sits outside the repo, since plans and other
 outputs can hold detail that must not go public:
@@ -121,12 +121,10 @@ lane means is in [Intake](../stages/intake.md); what it changes is in
 The skill is a thin runner: it reads the stage files in order, runs them in the session and stops
 at each gate. It holds no stage rules of its own. Runs see only their own clone and the run folder
 the runner passes in, so whatever else they need is in the repo. The stage files and the skill are
-themselves protected files, changed only through a reviewed pull request.
+themselves [protected files](../stages/protected-files.md).
 
 ## The hand-run setting
 
 A hand run needs one setting: `FACTORY_RUN_DIR`, a folder outside the repo where each run's
-outputs go, one subfolder per issue. Set it once per machine, in a settings file that is not
-committed; if it is unset, the skill asks for a folder at the start of each run. The skill refuses
-a folder inside the repo. The [skill's help](../.claude/skills/factory-cycle/help.md) shows how to
-set it.
+outputs go, one subfolder per issue: [decision 0001](decisions/0001-hand-run-folder.md) says how the
+skill uses it. The [skill's help](../.claude/skills/factory-cycle/help.md) shows how to set it.
