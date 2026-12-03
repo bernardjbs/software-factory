@@ -8,7 +8,7 @@
 ## Does
 
 Read `plan.md`, `build.md` (for the branch) and `rounds.md` (absent on the first pass: no rounds
-yet) from the run folder (its path is given to you) and check the branch:
+yet) from the run folder (its path is given to you) and check the branch.
 
 Run the commands `plan.md` names; record one the plan marks "none in this project" as none, not as
 a pass or a failure:

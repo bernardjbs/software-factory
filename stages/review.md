@@ -15,24 +15,26 @@ if there were no rounds) from the run folder (its path is given to you), then:
   ends `rejected` (see Run log).
 - Check that the decision files (in the decisions folder the project's `CLAUDE.md` names) and the
   docs page `plan.md` names are on the branch; a missing one is a fix round.
-- Open a draft pull request (on a later pass, update it; a ready one goes back to draft before a fix
-  round) whose top follows the fixed layout in `stages/pr-template.md`: flags
-  (protected files with reason and impact, changed existing tests with why, new packages), what the
-  issue asked and what changed, what was checked, decisions this change makes that the issue did not
-  ask for, what the reviewers found and how each was resolved; then the full diff. A file listed in
-  `stages/protected-files.md` that the change touches is audited first by the independent reviewer
-  and named under Flags, negative impact first.
+- Open a draft pull request (on a later pass, update it) whose top follows the fixed layout in
+  `stages/pr-template.md`: flags (protected files with reason and impact, changed existing tests
+  with why, new packages), what the issue asked and what changed, what was checked, decisions this
+  change makes that the issue did not ask for, what the reviewers found and how each was resolved;
+  then the full diff. Fill each new decision file's `Pull request:` line with its link; that commit
+  is pushed like any other. A file listed in `stages/protected-files.md` that the change touches is
+  audited first by the independent reviewer and named under Flags, negative impact first.
 - Run the reviews on the draft, in this order:
   1. the independent reviewer (`.claude/agents/independent-reviewer.md`; cannot edit what it judges;
      "break it, don't confirm it");
   2. Claude's review (`/code-review`);
   3. a security review (`/security-review`), on every pull request.
 - The project reviewer's checklist for production-grade code, once it exists; until then the
-  independent reviewer works from its own brief.
+  independent reviewer's brief is the issue, `plan.md`, the branch's diff against `main` and a
+  scratch folder in the run folder.
 - Failed checks and reviewer change requests share one cap of 3 fix rounds, counted across Build,
-  Check and Review. Each round goes back to Build: first write the change request to `review.md`,
-  then append one line to `rounds.md` in the run folder (round number, `review`, the reason). Before
-  sending a fourth round back, stop and come to the developer with `rounds.md`.
+  Check and Review. Each round goes back to Build: first write the change request to `review.md`
+  and put a ready pull request back to draft, then append one line to `rounds.md` in the run folder
+  (round number, `review`, the reason). Before sending a fourth round back, stop and come to the
+  developer with `rounds.md`.
 - **Gate:** the pull request is marked ready; the developer reviews. A change request from the
   developer then is a fix round, sent back to Build like a reviewer's; a go moves the run to Merge.
 

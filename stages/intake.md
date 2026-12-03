@@ -31,7 +31,8 @@ and the lane the developer confirmed.
 Stop and show the developer the answer, the size, the suggested lane and any drafted comment.
 The developer confirms the lane by giving the issue its lane label (`lane: small`,
 `lane: ambiguous` or `lane: high risk`), changing it if need be. Read the label back
-(`gh issue view <issue> --json labels`) and write the confirmed lane to `intake.md`.
+(`gh issue view <issue> --json labels`) and write the confirmed lane to `intake.md`; with no lane
+label or more than one, stop and ask.
 Post a drafted comment only on the developer's word.
 
 If the confirmed lane is High risk, the issue keeps its `lane: high risk` label and the run ends: it

@@ -11,7 +11,8 @@ Read `plan.md` from the run folder (its path is given to you), then:
 
 - Name the branch the same as the run folder, `<issue number>-<short-slug>`, cut from the commit in
   the run folder's `stages-commit`.
-- Write the tests first and show each failing for the breakage the plan names; then the code.
+- Write the tests the plan names first and show each failing for the breakage it names; then the
+  code.
   Write the decision files and docs page `plan.md` names on the same branch.
   Keep to one concern only: anything else the work turns up becomes a note for the developer, in
   `build.md`.
