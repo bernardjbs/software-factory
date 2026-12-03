@@ -10,14 +10,15 @@
 Read `review.md` from the run folder (its path is given to you), then:
 
 - Wait: the developer merges. Never automatic; never merge it yourself.
-- Then wrap-up and the next-session note, in a hand run only, through the project's own wrap-up.
+- Then wrap-up and the next-session note, in a hand run only, through the wrap-up the project's
+  `CLAUDE.md` names; if it names none, say so.
 - An unattended run never writes memory or the handover: it writes only its run note, `run-note.md`.
 
 ## Produces
 
 In an unattended run, `run-note.md` in the run folder: the issue, the pull request, whether it
 merged, and anything left open, including Build's notes carried in `review.md`. Nothing else. In a
-hand run, what the project's own wrap-up writes.
+hand run, what that wrap-up writes, or nothing if `CLAUDE.md` names none.
 
 ## Gate
 

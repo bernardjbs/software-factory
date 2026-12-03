@@ -18,7 +18,13 @@ Read `intake.md` from the run folder (its path is given to you). Then write a pl
   - each test names the breakage that must make it fail;
   - two tests naming the same breakage means one goes;
   - a refactor needs no new tests: the existing ones should pass unchanged, and if they cannot, the
-    plan says the behaviour changes.
+    plan says the behaviour changes;
+  - a change with no code to test (docs, a skill, settings) names no new tests and says why; the
+    real path proves it.
+- The command for the full test suite, for types and for lint; "none in this project" for any the
+  project does not have.
+- Any decision the change makes (proposed as a file in the decisions folder the project's
+  `CLAUDE.md` names, after checking its index for one it replaces) and the docs page it updates.
 - How the work will be proved on the real path, read back from the backend. Where there is no
   backend (a docs or skill change), name how it will be used the way its reader or user would.
 
