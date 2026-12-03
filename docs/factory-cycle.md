@@ -72,8 +72,9 @@ For where the instructions live:
 ## The stages
 
 Each stage file says what the stage does, what it produces, where a factory gate stops it for the
-developer, and what it writes to the run log. The rules live there, not here. Why a stop is called
-a factory gate, and plain "gate" is a plan's check: [decision 0003](decisions/0003-factory-gate-and-gate.md).
+developer, and what it writes to the run log. The rules live there, not here. Why a stage's stop
+is called a factory gate, and plain "gate" is a plan's check:
+[decision 0003](decisions/0003-factory-gate-and-gate.md).
 
 1. [Intake](../stages/intake.md): whether the issue can be taken, its size and a suggested lane.
 2. [Plan](../stages/plan.md): the approach, the tests and how the work is proved, for approval.
