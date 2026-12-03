@@ -19,8 +19,7 @@ skill, its help page and the docs write "factory gate" wherever they wrote "gate
 stop. The skill's section naming its two labels (**Factory gate · <stage>:** and
 **Factory cycle stopped:**) is `## Stops`. Plain "gate" is left for a plan's check that proves one
 of the issue's "Done when" points. Each `## Factory gate` section holds only its stage's planned
-decision for the developer. Exception stops (an issue neither written by the developer nor
-labelled `ready`, a lane label missing or more than one, work that cannot follow the plan, a fourth
+decision for the developer. Exception stops (such as work that cannot follow the plan, or a fourth
 fix round) are not factory gates: each is written once in its stage's `## Does` and opens with
 **Factory cycle stopped:**, as decided in https://github.com/bernardjbs/software-factory/issues/12.
 

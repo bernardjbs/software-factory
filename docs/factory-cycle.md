@@ -71,9 +71,10 @@ For where the instructions live:
 
 ## The stages
 
-Each stage file says what the stage does, what it produces, where a factory gate stops it for the
-developer, and what it writes to the run log. The rules live there, not here. Why `## Gate`
-became `## Factory gate`, and plain "gate" is left for a plan's check:
+Each stage file says what the stage does (including any exception that stops it), what it
+produces, where a factory gate stops it for the developer, and what it writes to the run log. The
+rules live there, not here. Why `## Gate` became `## Factory gate`, plain "gate" is left for a
+plan's check, and exceptions are not factory gates:
 [decision 0003](decisions/0003-factory-gate-and-gate.md).
 
 1. [Intake](../stages/intake.md): whether the issue can be taken, its size and a suggested lane.
