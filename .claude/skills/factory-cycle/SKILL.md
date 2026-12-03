@@ -44,12 +44,12 @@ If `--help` appears anywhere in the user's invocation, read and display [help.md
 
    Give each stage the issue number and the run folder's path. If a stage has no `## Factory gate` or no
    `## Run log` section, stop and say so. When a stage sends work back, go where it says.
-4. **Stop at each stage's `## Factory gate`**, labelled as in Factory gates, until the developer decides; write the
+4. **Stop at each stage's `## Factory gate`**, labelled as in Stops, until the developer decides; write the
    decision and its reason where the stage says.
 5. **Follow each stage's `## Run log`.** If the project's `CLAUDE.md` names no run-log command, say
    so once at the start and go on.
 
-## Factory gates
+## Stops
 
 - The developer decides at the stages' own `## Factory gate` sections; this skill skips none. Its only own
   stops are the ones in What it does and below.
