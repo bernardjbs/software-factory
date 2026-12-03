@@ -66,3 +66,4 @@ carries both.
 |---|---|---|---|
 | [0001](0001-hand-run-folder.md) | Hand-run folder | Security | proposed |
 | [0002](0002-stage-files-pinned-per-run.md) | Stage files pinned per run | Security | proposed |
+| [0003](0003-factory-gate-and-gate.md) | Factory gate and gate | Workflow | proposed |

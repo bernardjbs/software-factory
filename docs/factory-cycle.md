@@ -17,7 +17,7 @@ merged pull request. It is written once, as one Markdown file per stage, and fol
 runners:
 
 - **A hand run:** a Claude Code session with the developer, using the `factory-cycle` skill. Claude
-  does each stage; the developer decides at the gates.
+  does each stage; the developer decides at the factory gates.
 - **The glue, later:** the factory's main program starts Claude headless in a sandbox, once per
   stage, and hands it that stage's file. It is not built yet.
 
@@ -71,8 +71,10 @@ For where the instructions live:
 
 ## The stages
 
-Each stage file says what the stage does, what it produces, where a gate stops it for the
-developer, and what it writes to the run log. The rules live there, not here.
+Each stage file says what the stage does, what it produces, where a factory gate stops it for the
+developer, and what it writes to the run log. The rules live there, not here. Why `## Gate`
+became `## Factory gate`, and plain "gate" is left for a plan's check:
+[decision 0003](decisions/0003-factory-gate-and-gate.md).
 
 1. [Intake](../stages/intake.md): whether the issue can be taken, its size and a suggested lane.
 2. [Plan](../stages/plan.md): the approach, the tests and how the work is proved, for approval.
@@ -104,7 +106,7 @@ runners use the same words.
 
 Intake suggests a lane (Small, Ambiguous or High risk) and the developer confirms it. What each
 lane means is in [Intake](../stages/intake.md); what it changes is in
-[Plan's gate](../stages/plan.md#gate).
+[Plan's factory gate](../stages/plan.md#factory-gate).
 
 ## Where things live
 
@@ -119,7 +121,7 @@ lane means is in [Intake](../stages/intake.md); what it changes is in
 | Each run's stage outputs | The run folder, outside the repo |
 
 The skill is a thin runner: it reads the stage files in order, runs them in the session and stops
-at each gate. It holds no stage rules of its own. Runs see only their own clone and the run folder
+at each factory gate. It holds no stage rules of its own. Runs see only their own clone and the run folder
 the runner passes in, so whatever else they need is in the repo. The stage files and the skill are
 themselves [protected files](../stages/protected-files.md).
 

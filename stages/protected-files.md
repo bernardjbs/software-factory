@@ -15,7 +15,7 @@
 | The push script | It gates what leaves the machine. |
 | The install allow list | It limits which packages a run may add. |
 | `stages/` | The stage files are the runner's instructions. |
-| `.claude/skills/factory-cycle/` | The skill that runs the stages in order and stops at each gate. |
+| `.claude/skills/factory-cycle/` | The skill that runs the stages in order and stops at each factory gate. |
 | `.claude/agents/independent-reviewer.md` | The reviewer that must not be able to edit what it judges. |
 
 ## How they change

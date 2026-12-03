@@ -2,7 +2,7 @@
 
 Runs one GitHub issue through the factory's cycle by hand: Intake, Plan, Build, Check, Review,
 Merge. Each stage is a file in `stages/`, read from one `origin/main` commit recorded in the run
-folder; the skill follows them in order and stops wherever a stage's `## Gate` says.
+folder; the skill follows them in order and stops wherever a stage's `## Factory gate` says.
 
 ## Usage
 
@@ -25,16 +25,16 @@ Start a new session after setting it. Unset, the skill asks for a folder at the 
 
 ## Where the run stops for you
 
-- Intake's gate.
-- Plan's gate.
-- Review's two gates: before each push, and the ready pull request.
-- Merge's gate.
+- Intake's factory gate.
+- Plan's factory gate.
+- Review's two factory gates: before each push, and the ready pull request.
+- Merge's factory gate.
 - Any stage, on an exception: an issue Intake cannot place, a plan Build cannot follow, or the
   fix-round cap.
 
-What each stop asks of you is in that stage file's `## Gate`; this list only names where they are.
+What each stop asks of you is in that stage file's `## Factory gate`; this list only names where they are.
 
-Every stop opens with **Factory gate · <stage>:** (a stage's gate) or **Factory cycle stopped:**
+Every stop opens with **Factory gate · <stage>:** (a stage's factory gate) or **Factory cycle stopped:**
 (anything else the run needs from you), so you can tell it from other questions in the session.
 
 To pick up a stage file fixed on `main` mid-run, delete `stages-commit` in the run folder.

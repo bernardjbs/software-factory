@@ -2,7 +2,7 @@
 
 - [Does](#does)
 - [Produces](#produces)
-- [Gate](#gate)
+- [Factory gate](#factory-gate)
 - [Run log](#run-log)
 
 ## Does
@@ -10,7 +10,7 @@
 Read `plan.md`, `build.md` (for the branch and Build's notes), `check.md` and `rounds.md` (absent
 if there were no rounds) from the run folder (its path is given to you), then:
 
-- **Gate:** every push waits for the developer's word, fix-round pushes included (until the push
+- **Factory gate:** every push waits for the developer's word, fix-round pushes included (until the push
   script exists). Write the word to `review.md`. On a no to a push, stop for the developer; the pass
   ends `rejected` (see Run log).
 - Check that the decision files (in the decisions folder the project's `CLAUDE.md` names) and the
@@ -36,7 +36,7 @@ if there were no rounds) from the run folder (its path is given to you), then:
   and put a ready pull request back to draft, then append one line to `rounds.md` in the run folder
   (round number, `review`, the reason). Before sending a fourth round back, stop and come to the
   developer with `rounds.md`.
-- **Gate:** the pull request is marked ready; the developer reviews. A change request from the
+- **Factory gate:** the pull request is marked ready; the developer reviews. A change request from the
   developer then is a fix round, sent back to Build like a reviewer's; a go moves the run to Merge.
 
 ## Produces
@@ -46,7 +46,7 @@ link, each reviewer's findings and how each was resolved, each change request se
 rounds used, the decisions proposed, and Build's notes from `build.md`. The same findings go in the
 pull request's "What the reviewers found".
 
-## Gate
+## Factory gate
 
 Two stops for the developer:
 

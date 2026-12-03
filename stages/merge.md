@@ -2,7 +2,7 @@
 
 - [Does](#does)
 - [Produces](#produces)
-- [Gate](#gate)
+- [Factory gate](#factory-gate)
 - [Run log](#run-log)
 
 ## Does
@@ -20,7 +20,7 @@ In an unattended run, `run-note.md` in the run folder: the issue, the pull reque
 merged, and anything left open, including Build's notes carried in `review.md`. Nothing else. In a
 hand run, what that wrap-up writes, or nothing if `CLAUDE.md` names none.
 
-## Gate
+## Factory gate
 
 The developer merges, or does not. Never automatic.
 
@@ -29,5 +29,5 @@ The developer merges, or does not. Never automatic.
 Only if the project's `CLAUDE.md` names a run-log command (`runlog` below stands for it):
 
 - At the start: `runlog <issue> merge start`
-- At the gate, with the developer's verdict and reason:
+- At the factory gate, with the developer's verdict and reason:
   `runlog <issue> merge end --verdict accepted|rejected --reason "..."`
