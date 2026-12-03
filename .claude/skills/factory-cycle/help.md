@@ -23,17 +23,21 @@ committed:
 
 Start a new session after setting it. Unset, the skill asks for a folder at the start of each run.
 
-## What you decide
+## Where the run stops for you
 
-- Intake: confirm the answer and the suggested lane, or change the lane.
-- Plan: approve the plan, or send it back with why.
-- Review: yes or no to each push; then review the pull request once it is marked ready.
-- Merge: you merge, or not.
+- Intake's gate.
+- Plan's gate.
+- Review's two gates: before each push, and the ready pull request.
+- Merge's gate.
+- Any stage, on an exception: an issue Intake cannot place, a plan Build cannot follow, or the
+  fix-round cap.
 
-The run also stops for you when Build cannot follow the plan and when the fix-round cap is reached.
+What each stop asks of you is in that stage file's `## Gate`; this list only names where they are.
+
+Every stop opens with **Factory gate · <stage>:** (a stage's gate) or **Factory cycle stopped:**
+(anything else the run needs from you), so you can tell it from other questions in the session.
+
 To pick up a stage file fixed on `main` mid-run, delete `stages-commit` in the run folder.
-
-Each stage file's `## Gate` section is the full rule.
 
 ## Where things land
 
