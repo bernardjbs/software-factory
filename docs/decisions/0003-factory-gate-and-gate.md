@@ -19,15 +19,15 @@ skill, its help page and the docs write "factory gate" wherever they wrote "gate
 stop. The skill's section naming its two labels (**Factory gate · <stage>:** and
 **Factory cycle stopped:**) is `## Stops`. Plain "gate" is left for a plan's check that proves one
 of the issue's "Done when" points. Each `## Factory gate` section holds only its stage's planned
-decision for the developer. Exception stops (an issue not labelled `ready` or a lane label missing
-or doubled, work that cannot follow the plan, a fourth fix round) are not factory gates: each is
-written once in its stage's `## Does` and opens with **Factory cycle stopped:**, as decided in
-https://github.com/bernardjbs/software-factory/issues/12.
+decision for the developer. Exception stops (an issue neither written by the developer nor
+labelled `ready`, a lane label missing or more than one, work that cannot follow the plan, a fourth
+fix round) are not factory gates: each is written once in its stage's `## Does` and opens with
+**Factory cycle stopped:**, as decided in https://github.com/bernardjbs/software-factory/issues/12.
 
 ## Consequences
-The developer can tell a planned decision from a run that hit a problem by the label alone. The
-section name is a contract: the skill stops a run whose stage files lack `## Factory gate` or
-`## Run log`. A run pinned before this change (see [0002](0002-stage-files-pinned-per-run.md))
-still has `## Gate`, so it stops when resumed with this skill until the developer deletes its
-`stages-commit`. Renaming either required heading again, with the skill's check, stops in-flight
-runs the same way.
+The developer can tell a stage's planned decision from anything else the run needs by the label
+alone. The section name is a contract: the skill stops a run whose stage files lack
+`## Factory gate` or `## Run log`. A run pinned before this change (see
+[0002](0002-stage-files-pinned-per-run.md)) still has `## Gate`, so it stops when resumed with this
+skill until the developer deletes its `stages-commit`. Renaming either required heading again, with
+the skill's check, stops in-flight runs the same way.

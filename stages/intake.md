@@ -19,8 +19,8 @@
   - **High risk** if it touches login, money, personal data or deleting data;
   - **Small** if it is clear what done is;
   - otherwise **Ambiguous**.
-- If the lane label read back at the factory gate is missing, or there is more than one, stop
-  and ask.
+- If the lane label read back is missing, or there is more than one, stop and ask; write no lane to
+  `intake.md`.
 
 ## Produces
 

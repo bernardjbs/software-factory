@@ -29,8 +29,9 @@ Start a new session after setting it. Unset, the skill asks for a folder at the 
 - Plan's factory gate.
 - Review's two factory gates: before each push, and the ready pull request.
 - Merge's factory gate.
-- Exceptions, in a stage's `## Does`: an issue not labelled `ready` or a lane label missing or
-  doubled (Intake), work that cannot follow the plan (Build), a fourth fix round (Check, Review).
+- Exceptions, in a stage's `## Does`: an issue neither written by the developer nor labelled
+  `ready`, or a lane label missing or more than one (Intake); work that cannot follow the plan
+  (Build); a fourth fix round (Check, Review).
 
 What each factory gate asks of you is in that stage file's `## Factory gate`, and each exception is
 in its `## Does`; this list only names where they are.
