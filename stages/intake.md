@@ -29,11 +29,12 @@ and the lane the developer confirmed.
 ## Gate
 
 Stop and show the developer the answer, the size, the suggested lane and any drafted comment.
-The developer confirms the lane by giving the issue its lane label (`lane: small`,
+On a go, the developer confirms the lane by giving the issue its lane label (`lane: small`,
 `lane: ambiguous` or `lane: high risk`), changing it if need be. Read the label back
 (`gh issue view <issue> --json labels`) and write the confirmed lane to `intake.md`; with no lane
 label or more than one, stop and ask.
-Post a drafted comment only on the developer's word.
+On any other answer the run ends at this gate, with no lane. Post a drafted comment only on the
+developer's word; a proposed split is the developer's to make.
 
 If the confirmed lane is High risk, the issue keeps its `lane: high risk` label and the run ends: it
 is done in the developer's own session until Check and Review both reach level 3 on that project.
