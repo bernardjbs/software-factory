@@ -9,7 +9,7 @@
 ## What goes here
 
 One short Markdown file for each decision that shapes this repo's code, wherever it was made, added in
-the pull request that makes it. Decisions about the plan itself live in the plan, outside this
+the pull request that makes it. Every other decision lives in the project plan, outside this
 repo. The issue says what was wanted, the pull request says what changed, and the decision file says
 what was decided and why it still holds.
 
@@ -26,8 +26,8 @@ header, then three short sections:
 
 - Status: proposed | accepted | replaced by [0009](0009-....md)
 - Area: Runtime
-- Issue: https://github.com/bernardjbs/software-factory/issues/12
-- Pull request: https://github.com/bernardjbs/software-factory/pull/14
+- Issue: https://github.com/bernardjbs/software-factory/issues/12 (then each amending issue's link)
+- Pull request: https://github.com/bernardjbs/software-factory/pull/14 (then each amending pull request's link)
 - Replaces: [0004](0004-....md) (only if it does)
 
 ## Context
@@ -60,10 +60,12 @@ The old file is never deleted, so the history stays readable.
 ## Amending a decision
 
 When a later issue changes a decision without replacing it, edit the file and add that issue and its
-pull request to the header, after the ones already there:
+pull request to the header, after the ones already there, comma-separated:
 
-- Issue: https://github.com/bernardjbs/software-factory/issues/9, https://github.com/bernardjbs/software-factory/issues/12
-- Pull request: https://github.com/bernardjbs/software-factory/pull/10, https://github.com/bernardjbs/software-factory/pull/13
+```markdown
+- Issue: https://github.com/bernardjbs/software-factory/issues/<first>, https://github.com/bernardjbs/software-factory/issues/<amending>
+- Pull request: https://github.com/bernardjbs/software-factory/pull/<first>, https://github.com/bernardjbs/software-factory/pull/<amending>
+```
 
 ## Index
 
