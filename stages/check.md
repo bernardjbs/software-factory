@@ -2,7 +2,7 @@
 
 - [Does](#does)
 - [Produces](#produces)
-- [Gate](#gate)
+- [Factory gate](#factory-gate)
 - [Run log](#run-log)
 
 ## Does
@@ -31,7 +31,7 @@ cap of 3 fix rounds; before sending a fourth round back, stop and come to the de
 `check.md` in the run folder: each check, the command run, and its result (exit code, counts), the
 real-path evidence read back, and for each new test the break made and the failure it gave.
 
-## Gate
+## Factory gate
 
 None, except the cap: before sending a fourth fix round back, stop and come to the developer with
 `rounds.md`.

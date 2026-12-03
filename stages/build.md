@@ -2,7 +2,7 @@
 
 - [Does](#does)
 - [Produces](#produces)
-- [Gate](#gate)
+- [Factory gate](#factory-gate)
 - [Run log](#run-log)
 
 ## Does
@@ -36,7 +36,7 @@ Commits on the branch, and `build.md` in the run folder: the branch name, the co
 test's failing run (the command and the failure), and the notes for the developer (what "one
 concern" set aside). Check and Review read `build.md` for the branch.
 
-## Gate
+## Factory gate
 
 None by default: the plan was approved. Stop for the developer only if the work cannot follow the
 plan; say what differs and why.

@@ -2,7 +2,7 @@
 
 - [Does](#does)
 - [Produces](#produces)
-- [Gate](#gate)
+- [Factory gate](#factory-gate)
 - [Run log](#run-log)
 
 ## Does
@@ -34,7 +34,7 @@ Read `intake.md` from the run folder (its path is given to you). Then write a pl
 the plan above, and the developer's verdict with its reason. Plans can hold detail that must not go
 public, so it stays in the run folder, never in the repo.
 
-## Gate
+## Factory gate
 
 Stop and show the developer the plan. The developer approves the plan, or sends it back with why;
 sent back, revise it and stop again.
@@ -54,5 +54,5 @@ During the hand runs every plan is approved, so the lane is recorded and changes
 Only if the project's `CLAUDE.md` names a run-log command (`runlog` below stands for it):
 
 - At the start: `runlog <issue> plan start`
-- At the gate, with the developer's verdict and reason:
+- At the factory gate, with the developer's verdict and reason:
   `runlog <issue> plan end --verdict accepted|rejected --reason "..."`

@@ -2,7 +2,7 @@
 
 - [Does](#does)
 - [Produces](#produces)
-- [Gate](#gate)
+- [Factory gate](#factory-gate)
 - [Run log](#run-log)
 
 ## Does
@@ -11,7 +11,7 @@
 - Answer one of:
   - **go**;
   - **needs info**: draft an issue comment asking the author what is missing; it is posted only at
-    the gate, on the developer's word;
+    the factory gate, on the developer's word;
   - **reject**: say why;
   - **too big**: propose a split into smaller issues.
 - Guess the size: small, medium or large.
@@ -26,14 +26,14 @@
 (go, needs info, reject or too big) with its reason, the size, the suggested lane with its reason,
 and the lane the developer confirmed.
 
-## Gate
+## Factory gate
 
 Stop and show the developer the answer, the size, the suggested lane and any drafted comment.
 On a go, the developer confirms the lane by giving the issue its lane label (`lane: small`,
 `lane: ambiguous` or `lane: high risk`), changing it if need be. Read the label back
 (`gh issue view <issue> --json labels`) and write the confirmed lane to `intake.md`; with no lane
 label or more than one, stop and ask.
-On any other answer the run ends at this gate, with no lane. Post a drafted comment only on the
+On any other answer the run ends at this factory gate, with no lane. Post a drafted comment only on the
 developer's word; a proposed split is the developer's to make.
 
 If the confirmed lane is High risk, the issue keeps its `lane: high risk` label and the run ends: it
@@ -45,7 +45,7 @@ Only a "go" with a lane other than High risk goes on to Plan.
 Only if the project's `CLAUDE.md` names a run-log command (`runlog` below stands for it):
 
 - At the start: `runlog <issue> intake start`
-- At the gate, once. `accepted` when the run goes on to Plan (a go in a lane other than High risk,
+- At the factory gate, once. `accepted` when the run goes on to Plan (a go in a lane other than High risk,
   whether the developer kept Intake's lane or changed it), with the confirmed lane and Intake's
   size:
   `runlog <issue> intake end --verdict accepted --lane small|ambiguous|high-risk --size small|medium|large`

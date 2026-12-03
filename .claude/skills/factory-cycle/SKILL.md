@@ -1,12 +1,12 @@
 ---
 name: factory-cycle
-description: Run one GitHub issue through the factory's six-stage cycle by hand, in this session, stopping at every gate for the developer. Reads the stage files in `stages/` in order and follows them; adds no stage rules of its own. Use when the developer says "/factory-cycle <issue>", "run issue <n> through the cycle", "hand run issue <n>" or "take issue <n> to a PR".
+description: Run one GitHub issue through the factory's six-stage cycle by hand, in this session, stopping at every factory gate for the developer. Reads the stage files in `stages/` in order and follows them; adds no stage rules of its own. Use when the developer says "/factory-cycle <issue>", "run issue <n> through the cycle", "hand run issue <n>" or "take issue <n> to a PR".
 user-invocable: true
 ---
 
 # factory-cycle
 
-Take one issue from Intake to Merge by following the stage files, stopping at every gate.
+Take one issue from Intake to Merge by following the stage files, stopping at every factory gate.
 
 ## Usage
 
@@ -42,18 +42,18 @@ If `--help` appears anywhere in the user's invocation, read and display [help.md
    - `stages/review.md`
    - `stages/merge.md`
 
-   Give each stage the issue number and the run folder's path. If a stage has no `## Gate` or no
+   Give each stage the issue number and the run folder's path. If a stage has no `## Factory gate` or no
    `## Run log` section, stop and say so. When a stage sends work back, go where it says.
-4. **Stop at each stage's `## Gate`**, labelled as in Gates, until the developer decides; write the
+4. **Stop at each stage's `## Factory gate`**, labelled as in Factory gates, until the developer decides; write the
    decision and its reason where the stage says.
 5. **Follow each stage's `## Run log`.** If the project's `CLAUDE.md` names no run-log command, say
    so once at the start and go on.
 
-## Gates
+## Factory gates
 
-- The developer decides at the stages' own `## Gate` sections; this skill skips none. Its only own
+- The developer decides at the stages' own `## Factory gate` sections; this skill skips none. Its only own
   stops are the ones in What it does and below.
-- Label every stop, so it stands apart from any other question in the session: open a stage's gate
+- Label every stop, so it stands apart from any other question in the session: open a stage's factory gate
   with **Factory gate · <stage>:** and what the developer decides; open any other stop or question
   from this run with **Factory cycle stopped:** and why.
 - Refuse a run folder inside the repo.
