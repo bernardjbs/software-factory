@@ -3,7 +3,7 @@
 - Status: proposed
 - Area: Quality
 - Issue: https://github.com/bernardjbs/software-factory/issues/11
-- Pull request: (filled when the pull request opens)
+- Pull request: https://github.com/bernardjbs/software-factory/pull/16
 
 ## Context
 After every fix round, Review ran all three reviews on the whole pull request again. On pull request
