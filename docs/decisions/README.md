@@ -3,12 +3,13 @@
 - [What goes here](#what-goes-here)
 - [Writing a decision](#writing-a-decision)
 - [Replacing a decision](#replacing-a-decision)
+- [Amending a decision](#amending-a-decision)
 - [Index](#index)
 
 ## What goes here
 
 One short Markdown file for each decision that shapes this repo's code, wherever it was made, added in
-the pull request that makes it. Decisions about the plan itself live in the blueprint, outside this
+the pull request that makes it. Decisions about the plan itself live in the plan, outside this
 repo. The issue says what was wanted, the pull request says what changed, and the decision file says
 what was decided and why it still holds.
 
@@ -55,6 +56,14 @@ related. If the new decision replaces one:
 - both index lines are updated.
 
 The old file is never deleted, so the history stays readable.
+
+## Amending a decision
+
+When a later issue changes a decision without replacing it, edit the file and add that issue and its
+pull request to the header, after the ones already there:
+
+- Issue: https://github.com/bernardjbs/software-factory/issues/9, https://github.com/bernardjbs/software-factory/issues/12
+- Pull request: https://github.com/bernardjbs/software-factory/pull/10, https://github.com/bernardjbs/software-factory/pull/13
 
 ## Index
 
