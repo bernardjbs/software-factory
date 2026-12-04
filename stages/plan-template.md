@@ -1,7 +1,7 @@
 # Plan template
 
 The fixed layout for `plan.md` in the run folder. Plan fills it in; what goes in each part is in
-[`plan.md`](plan.md).
+[`plan.md`](plan.md). Replace each `<…>` whole, its backticks included.
 
 - [Summary](#summary)
 - [Issue](#issue)
@@ -20,16 +20,16 @@ A few plain sentences.
 
 ## Issue
 
-#<issue>, <title>. Lane: <the confirmed lane, from `intake.md`>.
+`#<issue>`, `<title>`. Lane: `<the confirmed lane, from intake.md>`.
 
 ## Gates
 
 | Point, in plain words | Check that proves it, in plain words |
 |---|---|
-| <a "Done when" point> | G1: <what the check shows> |
-| <a point with two checks> | G2: <what the first shows>; G3: <what the second shows> |
+| `<a "Done when" point>` | G1: `<what the check shows>` |
+| `<a point with two checks>` | G2: `<what the first shows>`; G3: `<what the second shows>` |
 
-G1 must give <the result> (or: must show <what>):
+G1 must give `<the result>` (or: must show `<what>`):
 
 ```
 <the command to run, or what to read>
@@ -51,7 +51,7 @@ The tests that already cover the changed files, then each test to write.
 
 ## Commands
 
-Full test suite: <command>. Types: <command>. Lint: <command>.
+Full test suite: `<command>`. Types: `<command>`. Lint: `<command>`.
 
 ## Decisions and docs
 
