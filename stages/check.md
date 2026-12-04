@@ -13,9 +13,8 @@ yet) from the run folder (its path is given to you) and check the branch.
 Run the commands `plan.md` names; record one the plan marks "none in this project" as none, not as
 a pass or a failure:
 
-- Each of the plan's gates: run or read each id's check as written under the gates table, and
-  compare what it gives with the result written next to that id. A point holds only when every
-  check its row names passes.
+- Each of the plan's gates: run or read each id's check as written, and compare what it gives with
+  the result next to that id. A point holds only when every check its row names passes.
 - The full test suite, not only the new tests.
 - The real path, with the result read back from the backend, not the screen. Where there is no
   backend (a docs or skill change), the real path is using it the way its reader or user would; the

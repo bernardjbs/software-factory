@@ -29,13 +29,13 @@ A few plain sentences.
 | <a "Done when" point> | G1: <what the check shows> |
 | <a point with two checks> | G2: <what the first shows>; G3: <what the second shows> |
 
-G1 must give <the result, or what it must show>:
+G1 must give <the result> (or: must show <what>):
 
 ```
 <the command to run, or what to read>
 ```
 
-And so on, one entry for each id.
+One entry for each id.
 
 ## Protected files
 
