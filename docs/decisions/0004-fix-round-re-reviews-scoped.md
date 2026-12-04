@@ -2,8 +2,8 @@
 
 - Status: proposed
 - Area: Quality
-- Issue: https://github.com/bernardjbs/software-factory/issues/11
-- Pull request: https://github.com/bernardjbs/software-factory/pull/16
+- Issue: https://github.com/bernardjbs/software-factory/issues/11, https://github.com/bernardjbs/software-factory/issues/17
+- Pull request: https://github.com/bernardjbs/software-factory/pull/16, https://github.com/bernardjbs/software-factory/pull/18
 
 ## Context
 Review's stage file had all three reviews run on the whole pull request again after every fix round.
@@ -22,9 +22,9 @@ place of the whole branch's. `/code-review` and `/security-review` are skipped o
 changed path, renames counted at both ends, is on Review's skip list; when they run, one that cannot
 be given the range runs on the whole pull request. An empty diff, or a tip lost to a rebase, means a
 full pass. Either way, the independent reviewer also confirms that the change requests sent back
-since the last review pass are fixed. A path joins only with a stated reason it cannot hold code,
-configuration or run instructions, ruled by the developer in a reviewed pull request; never because
-past reviews found nothing. A secret can sit in any file, so it is left to gitleaks and the
+by the last review pass and since are fixed. A path joins only with a stated reason it cannot hold
+code, configuration or run instructions, ruled by the developer in a reviewed pull request; never
+because past reviews found nothing. A secret can sit in any file, so it is left to gitleaks and the
 independent reviewer, which run on every round. Each fix-round review records its reviewer, what it
 covered and the tokens used; a skipped one is recorded as skipped.
 

@@ -78,8 +78,8 @@ plan's check, and exceptions are not factory gates:
 [decision 0003](decisions/0003-factory-gate-and-gate.md).
 
 1. [Intake](../stages/intake.md): whether the issue can be taken, its size and a suggested lane.
-2. [Plan](../stages/plan.md): the gates, the approach, the tests and how the work is proved, for
-   approval.
+2. [Plan](../stages/plan.md): a plain summary, the gates, the approach, the tests and how the work is
+   proved, for approval.
 3. [Build](../stages/build.md): a branch, the tests first, then the code, then a tidy-up pass.
 4. [Check](../stages/check.md): the plan's gates, the full suite, the real path, new tests proved
    able to fail.
