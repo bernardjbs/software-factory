@@ -22,20 +22,27 @@ Read `plan.md` from the run folder (its path is given to you), then:
 - Stop for the developer only if the work cannot follow the plan; say what differs and why.
 - End with a tidy-up pass (`/simplify`), so the checks and every reviewer see the code in its final
   shape.
-- Run `gitleaks git --staged` before each commit; a reported leak stops the commit.
+- Run `gitleaks git --staged` before each commit. A reported leak stops the commit and the run: stop
+  for the developer with the report. Never remove the secret and retry; only the developer can tell
+  whether it must be rotated.
 
-A fix round (a failed check or a reviewer's change request) comes back here.
-It goes Build, then Check, then Review again. Also read `build.md` for the branch, `rounds.md`, and
-the round's cause: `check.md` for a failed check, `review.md` for a change request. Make the fix,
-then run the tidy-up again, so it also runs on the fixes. Add the round's commits and notes
-to `build.md`, keeping the earlier ones. Failed checks and change requests share one
-cap of 3 fix rounds, counted in `rounds.md`; the stage that sends a round back logs it.
+A fix round (a failed check or a reviewer's change request) comes back here. It goes Build, then
+Check, then Review again. Also read `build.md` for the branch, `rounds.md`, and the round's cause:
+`check.md` for a failed check, `review.md` for a change request. Before making the fix, check the
+whole of each file a finding touches for the same kind of problem, and fix every instance in that
+round. Then run the tidy-up again, so it also runs on the fixes. Before the round's commit, check
+the round's new text, the tidy-up's included, the same way, and, if a pull request is open, check
+its description against the branch and list in `build.md` what is now stale, for Review to correct.
+Add the round's commits and notes to `build.md`, keeping the earlier ones. Failed checks and change
+requests share one cap of 3 fix rounds, counted in `rounds.md`; the stage that sends a round back
+logs it.
 
 ## Produces
 
 Commits on the branch, and `build.md` in the run folder: the branch name, the commits, each new
-test's failing run (the command and the failure), and the notes for the developer (what "one
-concern" set aside). Check and Review read `build.md` for the branch.
+test's failing run (the command and the failure), the notes for the developer (what "one concern"
+set aside), and in a fix round what is stale in the pull request's description, for Review. Check
+and Review read `build.md` for the branch.
 
 ## Factory gate
 
