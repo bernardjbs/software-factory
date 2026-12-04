@@ -10,7 +10,7 @@
 Read `intake.md` from the run folder (its path is given to you). Then write a plan that reads plainly
 on the surface, with technical depth only where a step needs it, holding:
 
-- A summary: in a few plain sentences, what is wrong, what will change, and how it is proved.
+- A summary: in a few sentences, what is wrong, what will change, and how it is proved.
 - The gates, as a table: for each of the issue's "Done when" points, the point in plain words, then
   the check that proves it. A check is a command with the result it must give, or what to read and
   what it must show. Check runs each one.

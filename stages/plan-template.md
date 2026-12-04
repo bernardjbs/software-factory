@@ -16,7 +16,7 @@ The fixed layout for `plan.md` in the run folder. Plan fills it in; what goes in
 
 ## Summary
 
-In a few plain sentences: what is wrong, what will change, and how it is proved.
+A few sentences.
 
 ## Issue
 
