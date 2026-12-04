@@ -24,9 +24,15 @@ A few plain sentences.
 
 ## Gates
 
-| Point, in plain words | Check that proves it |
+| Point, in plain words | Check that proves it, in plain words |
 |---|---|
-| <a "Done when" point, in plain words> | <the check> |
+| <a "Done when" point> | <G1: what the check shows> |
+
+G1:
+
+```
+<the command and the result it must give, or what to read and what it must show>
+```
 
 ## Protected files
 
