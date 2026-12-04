@@ -26,7 +26,7 @@ A few plain sentences.
 
 | Point, in plain words | Check that proves it |
 |---|---|
-| <a "Done when" point> | <the check> |
+| <a "Done when" point, in plain words> | <the check> |
 
 ## Protected files
 
