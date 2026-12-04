@@ -45,8 +45,8 @@ path is given to you), then:
     brief with that diff in place of the whole branch's, and `/code-review` and `/security-review`
     are skipped only when every path on the list is on the skip list (below); when they run, each
     is given the diff's range as its target, or runs on the whole pull request if it takes none.
-  - Either way, the independent reviewer is also given the change requests sent back since the last
-    review pass, to confirm fixed, and asked to look for any leaked secret.
+  - Either way, the independent reviewer is also given the change requests sent back by the last
+    review pass and since, to confirm fixed, and asked to look for any leaked secret.
   - For each review, `review.md` records the reviewer, what it covered (the paths, or the whole pull
     request) and the tokens used, as the runner reports them ("not reported" where it gives none);
     a skipped review is recorded as skipped, with the paths, there and in the pull request's "What
