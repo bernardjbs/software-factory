@@ -30,11 +30,12 @@ A fix round (a failed check or a reviewer's change request) comes back here. It 
 Check, then Review again. Also read `build.md` for the branch, `rounds.md`, and the round's cause:
 `check.md` for a failed check, `review.md` for a change request. Before making the fix, check the
 whole of each file a finding touches for the same kind of problem, and fix every instance in that
-round; check the new text the same way. If a pull request is open, check its description against the
-branch the same way and list what is stale in `build.md` for Review to correct. Then run the tidy-up
-again, so it also runs on the fixes. Add the round's commits and notes to `build.md`, keeping the
-earlier ones. Failed checks and change requests share one cap of 3 fix rounds, counted in
-`rounds.md`; the stage that sends a round back logs it.
+round. Then run the tidy-up again, so it also runs on the fixes. Before the round's commit, check
+the round's new text, the tidy-up's included, the same way, and, if a pull request is open, check
+its description against the branch and list in `build.md` what is now stale, for Review to correct.
+Add the round's commits and notes to `build.md`, keeping the earlier ones. Failed checks and change
+requests share one cap of 3 fix rounds, counted in `rounds.md`; the stage that sends a round back
+logs it.
 
 ## Produces
 

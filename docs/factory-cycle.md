@@ -94,11 +94,8 @@ Three more files in `stages/` are read by the stages: the
 A run reads its stage files from one commit of `main`, pinned when the run starts, so it cannot
 change the stage files it follows: [decision 0002](decisions/0002-stage-files-pinned-per-run.md).
 
-Review's first review pass covers the whole pull request. After a fix round, Review looks at what
-changed since its last review pass: the independent reviewer checks those changes and confirms the
-earlier findings are fixed, and `/code-review` and `/security-review` are skipped only when
-something changed and every changed path is on Review's skip list:
-[decision 0004](decisions/0004-fix-round-re-reviews-scoped.md).
+After a fix round, Review re-reviews what changed since its last review pass, and may skip the two
+Claude reviews: [decision 0004](decisions/0004-fix-round-re-reviews-scoped.md).
 
 ## How the stages hand over
 

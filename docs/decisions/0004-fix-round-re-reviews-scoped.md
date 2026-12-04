@@ -17,14 +17,16 @@ after wording rounds.
 ## Decision
 The first review pass is unchanged and always covers the whole pull request. Each review pass
 records the branch tip it reviewed. After a fix round that follows one, the reviews cover the diff
-since that tip: the independent reviewer gets its usual brief with that diff in place of the whole
-branch's, plus the earlier findings to confirm fixed. `/code-review` and `/security-review` are
-skipped only when every changed path, renames counted at both ends, is on Review's skip list; an
-empty diff, or a tip lost to a rebase, means a full pass. A path joins only with a stated reason it
-cannot hold code, configuration or run instructions, ruled by the developer in a reviewed pull
-request; never because past reviews found nothing. A secret can sit in any file, so it is left to
-gitleaks and the independent reviewer, which run on every round. Each fix-round review records its
-reviewer, the paths and the tokens used; a skipped one is recorded as skipped.
+since the last review pass's tip: the independent reviewer gets its usual brief with that diff in
+place of the whole branch's. `/code-review` and `/security-review` are skipped only when every
+changed path, renames counted at both ends, is on Review's skip list; when they run, one that cannot
+be given the range runs on the whole pull request. An empty diff, or a tip lost to a rebase, means a
+full pass. Either way, the independent reviewer also confirms that the change requests sent back
+since the last review pass are fixed. A path joins only with a stated reason it cannot hold code,
+configuration or run instructions, ruled by the developer in a reviewed pull request; never because
+past reviews found nothing. A secret can sit in any file, so it is left to gitleaks and the
+independent reviewer, which run on every round. Each fix-round review records its reviewer, what it
+covered and the tokens used; a skipped one is recorded as skipped.
 
 ## Consequences
 A wording round is expected to cost a fraction of a full pass. A problem the changes create
