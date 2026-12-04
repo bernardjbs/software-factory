@@ -25,7 +25,7 @@ if there were no rounds) from the run folder (its path is given to you), then:
 - A leak `gitleaks` reports stops the commit and the run: stop for the developer with the report.
   Never remove the secret and retry; only the developer can tell whether it must be rotated.
 - Run the reviews on the draft. The first pass runs all three, in this order, on the whole pull
-  request:
+  request, whatever rounds Check sent back before it:
   1. the independent reviewer (`.claude/agents/independent-reviewer.md`; cannot edit what it judges;
      "break it, don't confirm it");
   2. Claude's review (`/code-review`);
@@ -33,13 +33,16 @@ if there were no rounds) from the run folder (its path is given to you), then:
 - The independent reviewer's brief is the issue, `plan.md`, the branch's diff from the commit in
   `stages-commit` and a scratch folder in the run folder; it also works from the project reviewer's
   checklist for production-grade code once that exists.
-- After a fix round, the reviews look at what the round changed:
-  - the independent reviewer's brief is the round's commits (the diff from the commit before the
-    round to the branch), the earlier findings to confirm fixed, and the scratch folder;
-  - `/code-review` and `/security-review` are skipped only when every file the round changed is on
-    the skip list (below); any other file runs both;
-  - for each review, `review.md` records the reviewer, the paths the round changed and the tokens
-    used, as the runner reports them ("not reported" where it gives none).
+- Each pass records in `review.md` the branch tip it reviewed.
+- After a fix round that follows a pass, the reviews look at the changes since that pass: the diff
+  from the tip it recorded to the branch, its paths listed by `git diff --no-renames --name-only`:
+  - the independent reviewer gets the first pass's brief with that diff in place of the whole
+    branch's, plus the earlier findings to confirm fixed;
+  - `/code-review` and `/security-review` are skipped only when that list is not empty and every
+    path on it is on the skip list (below); otherwise both run;
+  - for each review, `review.md` records the reviewer, the paths and the tokens used, as the runner
+    reports them ("not reported" where it gives none); a skipped review is recorded as skipped,
+    with the paths, there and in the pull request's "What the reviewers found".
 - Failed checks and reviewer change requests share one cap of 3 fix rounds, counted across Build,
   Check and Review. Each round goes back to Build: first write the change request to `review.md`
   and put a ready pull request back to draft, then append one line to `rounds.md` in the run folder
@@ -49,22 +52,25 @@ if there were no rounds) from the run folder (its path is given to you), then:
 
 ## Skip list
 
-After a fix round, a change to these paths alone skips `/code-review` and `/security-review`:
+After a fix round that follows a pass, changes to these paths alone skip `/code-review` and
+`/security-review`. Paths are matched from the repo root.
 
-| Path | Why it cannot hold code, configuration, secrets or run instructions |
+| Path | Why it cannot hold code, configuration or run instructions |
 |---|---|
-| `docs/**` | Pages for people to read; nothing runs, loads or obeys them. |
+| `docs/**/*.md`, except any `CLAUDE.md` | Pages for people to read; nothing runs or loads them. |
 
-A path joins only with that reason stated, ruled by the developer in a reviewed pull request; never
-because past reviews found nothing there.
+A `CLAUDE.md` is left out because Claude Code loads it as instructions. A path joins only with that
+reason stated, ruled by the developer in a reviewed pull request; never because past reviews found
+nothing there. A secret can sit in any file: gitleaks and the independent reviewer, which run on
+every round, are there to catch it.
 
 ## Produces
 
 `review.md` in the run folder: the issue number, the developer's word on each push, the pull request
 link, each reviewer's findings and how each was resolved, each change request sent back, the fix
-rounds used, for each fix-round review, the reviewer, the paths the round changed and the tokens
-used, the decisions proposed, and Build's notes from `build.md`. The same findings go in the pull
-request's "What the reviewers found".
+rounds used, the branch tip each pass reviewed, for each fix-round review the reviewer (or that it
+was skipped), the paths and the tokens used, the decisions proposed, and Build's notes from
+`build.md`. The same findings go in the pull request's "What the reviewers found".
 
 ## Factory gate
 
@@ -83,5 +89,6 @@ Once per pass:
 - When the pass starts: `runlog <issue> review start`
 - When it ends: `runlog <issue> review end --verdict accepted|rejected --reason "..."`: `accepted`
   when the pull request is marked ready, `rejected` when it sends a fix round back or stops (the
-  cap, or the developer says no to a push). The word on a push goes in `review.md`, not the run log.
+  cap, the developer says no to a push, or a leak `gitleaks` reports). The word on a push goes in
+  `review.md`, not the run log.
 - For every fix round it sends back: `runlog <issue> review round <n> --reason "..."`
