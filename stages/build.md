@@ -16,8 +16,8 @@ Read `plan.md` from the run folder (its path is given to you), then:
   Write the decision files and docs page `plan.md` names on the same branch.
   Keep to one concern only: anything else the work turns up becomes a note for the developer, in
   `build.md`.
-- Never edit a file listed in `stages/protected-files.md` unless `plan.md` names it (Plan names one
-  only when the issue asks for it); Review flags it.
+- Never edit a file listed in `stages/protected-files.md` unless the plan's Protected files part lists
+  it (Plan lists one only when the issue asks for it); Review flags it.
 - No per-change approval: the developer saw the plan and will read the PR.
 - Stop for the developer only if the work cannot follow the plan; say what differs and why.
 - End with a tidy-up pass (`/simplify`), so the checks and every reviewer see the code in its final
