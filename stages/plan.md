@@ -13,9 +13,10 @@ plainly on the surface, with technical depth only where a step needs it, holding
 - A summary: in a few plain sentences, what the issue asks, what will change, and how it is proved.
 - The gates, as a table in plain words: each of the issue's "Done when" points (never narrower than
   the issue's), then the check that proves it, with an id (G1, G2 and so on); a point may need more
-  than one. Each row is one line, with no command in it. Under the table, each id with its check in
-  a fenced block: a command with the result it must give, or what to read and what it must show.
-  Check runs each one.
+  than one, named in the same row. Each row is one line, with no `|` in it and no command in it
+  unless the issue's own words for the point hold one. Under the table, each id with the result its
+  check must give (or what it must show), then a fenced block holding only the command to run or
+  what to read; a check holding three backticks goes in a longer fence (four). Check runs each one.
 - The protected files: each file in `stages/protected-files.md` the issue asks to change, or
   "None".
 - The approach, which files it touches, and which existing code it reuses (found by searching
