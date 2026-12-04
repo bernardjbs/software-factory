@@ -3,6 +3,7 @@
 The fixed layout for `plan.md` in the run folder. Plan fills it in; what goes in each part is in
 [`plan.md`](plan.md).
 
+- [Summary](#summary)
 - [Issue](#issue)
 - [Gates](#gates)
 - [Protected files](#protected-files)
@@ -13,13 +14,19 @@ The fixed layout for `plan.md` in the run folder. Plan fills it in; what goes in
 - [Proof on the real path](#proof-on-the-real-path)
 - [Verdict](#verdict)
 
+## Summary
+
+In a few plain sentences: what is wrong, what will change, and how it is proved.
+
 ## Issue
 
 #<issue>, <title>. Lane: <the confirmed lane, from `intake.md`>.
 
 ## Gates
 
-- <a "Done when" point>: <the check that proves it>
+| Point, in plain words | Check that proves it |
+|---|---|
+| <a "Done when" point> | <the check> |
 
 ## Protected files
 

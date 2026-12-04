@@ -7,10 +7,12 @@
 
 ## Does
 
-Read `intake.md` from the run folder (its path is given to you). Then write a plan holding:
+Read `intake.md` from the run folder (its path is given to you). Then write a plan that reads plainly
+on the surface, with technical depth only where a step needs it, holding:
 
-- The gates: for each of the issue's "Done when" points, the check that proves it, one line each
-  (`<point>: <check>`). A check is a command with the result it must give, or what to read and
+- A summary: in a few plain sentences, what is wrong, what will change, and how it is proved.
+- The gates, as a table: for each of the issue's "Done when" points, the point in plain words, then
+  the check that proves it. A check is a command with the result it must give, or what to read and
   what it must show. Check runs each one.
 - The protected files: each file in `stages/protected-files.md` the issue asks to change, or
   "None".
