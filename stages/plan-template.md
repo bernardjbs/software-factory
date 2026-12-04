@@ -26,13 +26,16 @@ A few plain sentences.
 
 | Point, in plain words | Check that proves it, in plain words |
 |---|---|
-| <a "Done when" point> | <G1: what the check shows> |
+| <a "Done when" point> | G1: <what the check shows> |
+| <a point with two checks> | G2: <what the first shows>; G3: <what the second shows> |
 
-G1:
+G1 must give <the result, or what it must show>:
 
 ```
-<the command and the result it must give, or what to read and what it must show>
+<the command to run, or what to read>
 ```
+
+And so on, one entry for each id.
 
 ## Protected files
 
