@@ -1,7 +1,8 @@
 # Plan template
 
 The fixed layout for `plan.md` in the run folder. Plan fills it in; what goes in each part is in
-[`plan.md`](plan.md). Replace each `<…>` whole, its backticks included.
+[`plan.md`](plan.md). Replace each `<…>` with its text, keeping the backticks only round code (a
+command or a result).
 
 - [Summary](#summary)
 - [Issue](#issue)
@@ -29,10 +30,16 @@ A few plain sentences.
 | `<a "Done when" point>` | G1: `<what the check shows>` |
 | `<a point with two checks>` | G2: `<what the first shows>`; G3: `<what the second shows>` |
 
-G1 must give `<the result>` (or: must show `<what>`):
+G1 must print `<the result>`:
 
 ```
-<the command to run, or what to read>
+<the command to run>
+```
+
+G2 must show `<what the reading shows>`:
+
+```
+<what to read>
 ```
 
 One entry for each id.

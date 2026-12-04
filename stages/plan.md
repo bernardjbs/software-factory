@@ -13,11 +13,12 @@ plainly on the surface, with technical depth only where a step needs it, holding
 - A summary: in a few plain sentences, what the issue asks, what will change, and how it is proved.
 - The gates, as a table in plain words: each of the issue's "Done when" points (never narrower than
   the issue's), then the check that proves it, with an id (G1, G2 and so on); a point may need more
-  than one, named in the same row. Each row is one line, with no `|` in it and no command in it
-  unless the issue's own wording of the point holds a command. Under the table, each id with the
-  result its check must give (or what it must show), then a fenced block holding only the command to
-  run or what to read; a check holding three or more backticks goes in a fence longer than any run of
-  backticks in it. Check runs each one.
+  than one, named in the same row. Each row is one line with no `|` in either cell; it holds a
+  command only where the issue's point does, naming one that holds `|` in words. Under the table,
+  each id with its expected result (what the command prints, or its exit code when it prints
+  nothing, or what the reading must show), then a fenced block holding only the command to run or
+  what to read, its fence longer than any run of backticks inside it (four round a check holding
+  three). Check runs each one.
 - The protected files: each file in `stages/protected-files.md` the issue asks to change, or
   "None".
 - The approach, which files it touches, and which existing code it reuses (found by searching
