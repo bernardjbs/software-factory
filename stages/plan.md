@@ -45,8 +45,9 @@ plainly on the surface, with technical depth only where a step needs it, holding
 - How the work will be proved on the real path, read back from the backend. Where there is no
   backend (a docs or skill change), name how it will be used the way its reader or user would.
 
-Then read the gates against Check's list of faults in the plan ([`check.md`](check.md)) and fix any
-it finds; again after each revision.
+Then run the plan checker on the plan from the commit in `stages-commit`:
+`git show <commit>:tools/plan-check/check.mjs | node --input-type=module - <run folder>/plan.md`.
+Fix what it refuses, and run it again after each revision, until it exits 0.
 
 ## Produces
 
