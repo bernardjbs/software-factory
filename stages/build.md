@@ -21,7 +21,8 @@ Read `plan.md` from the run folder (its path is given to you), then:
 - No per-change approval: the developer saw the plan and will read the PR.
 - Stop for the developer only if the work cannot follow the plan; say what differs and why.
 - End with a tidy-up pass, so the checks and every reviewer see the work in its final shape:
-  `/simplify` on code; on text, a re-wrap only (line breaks moved, no word changed).
+  `/simplify` on code; on text, a re-wrap only (line breaks moved, no word changed, in prose only,
+  never inside a table row or a fenced block).
 - Run `gitleaks git --staged` before each commit. A reported leak stops the commit and the run: stop
   for the developer with the report. Never remove the secret and retry; only the developer can tell
   whether it must be rotated.

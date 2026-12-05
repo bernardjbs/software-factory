@@ -67,11 +67,15 @@ path is given to you), then:
   finding touches, and the pull request's description, for the same kind of problem, and put every
   instance in the change request; then write the change request to `review.md` and put a ready pull
   request back to draft, then append one line to `rounds.md` in the run folder (round number,
-  `review`, the reason). At the cap, if every point in `check.md` held and no `/security-review`
-  finding is left, send one last round for the likely-case findings whose fix is known, and record
-  the rest as "not fixed: for the developer"; after it, the next review pass records whatever it
-  finds the same way and the reviews pass, unless it is a `/security-review` finding. Otherwise,
-  before sending a fourth round back, stop and come to the developer with `rounds.md`.
+  `review`, the reason). When `rounds.md` holds 3 rounds, every point in `check.md` held and no
+  `/security-review` finding is left: send one last round for the likely-case findings whose fix is
+  known, its `rounds.md` reason starting "last round", and record the rest as "not fixed: for the
+  developer"; if none has a known fix, record them all and the reviews pass. The pass after the
+  last round records whatever it finds the same way and the reviews pass, unless a
+  `/security-review` finding is left. Otherwise, before sending back a round past the third, stop
+  and come to the developer with `rounds.md`, who decides: more rounds, a changed issue, or the run
+  dropped. Write the ruling to `rounds.md`, with the rounds it allows; send those without stopping
+  again.
 - When the reviews pass, mark the pull request ready and stop at the factory gate (below).
 
 ## Skip list

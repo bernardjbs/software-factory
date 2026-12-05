@@ -24,11 +24,11 @@ the reviews pass when none is left. The rest are recorded, labelled, as "not fix
 developer", in `review.md` and the pull request. A fix round also checks its new text against the
 rest of each file it changes, every file that names or uses it and every file a search for its
 changed terms finds, fixing a contradiction in its own files and noting one elsewhere for Review; it
-runs no tidy-up, only a re-wrap of text. At the cap of 3 rounds, if every point Check proves held
-and no `/security-review` finding is left, one last round fixes the likely cases whose fix is known
-and the rest are recorded; after it the reviews pass, recording what they find, unless a
-`/security-review` finding is left. Otherwise the developer decides at the cap: more rounds, a
-changed issue, or the run dropped.
+runs no tidy-up, only a re-wrap of text. After 3 rounds, if every point Check proves held and no
+`/security-review` finding is left, one last round fixes the likely cases whose fix is known and the
+rest are recorded; after it the reviews pass, recording what they find, unless a `/security-review`
+finding is left. Otherwise the developer decides at the cap: more rounds, a changed issue, or the
+run dropped.
 
 ## Consequences
 Rounds go to defects a run will meet, so the cap is spent where it matters. An event or cosmetic
@@ -37,7 +37,7 @@ would too, which is why the reviewer labels and the runner can only raise. The c
 costs one read of the files a fix touches, and a search of its changed terms, before each fix-round
 commit. Amended after issue 19's fix round 3: `/code-review`'s agent labelled 9 of 10 findings
 likely case, so the label now needs a named run; a tidy-up that widened a fix there caused the next
-pass's main finding. Amended after issue 19 merged (six rounds): tidy-up edits on fix rounds caused
-6 of its 21 likely-case findings, at about 190k tokens a round, so fix rounds run none; and each
-round past the cap found new edge cases in rule text, so the cap ends in one last round for known
-fixes.
+pass's main finding. Amended after issue 19 merged (six rounds): tidy-up edits caused 6 of its 21
+likely-case findings, 5 of them on fix rounds, at about 190k tokens a round, so fix rounds run none;
+and each round past the cap found new edge cases in rule text, so 3 rounds are followed by one last
+round for known fixes.
