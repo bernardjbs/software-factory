@@ -1,7 +1,9 @@
 # Plan template
 
 The fixed layout for `plan.md` in the run folder. Plan fills it in; what goes in each part is in
-[`plan.md`](plan.md).
+[`plan.md`](plan.md). Replace each `<…>` with its text. The backticks round a placeholder are
+there so GitHub shows it: keep them only round text that must match exactly (a command, its
+output, an exit code).
 
 - [Summary](#summary)
 - [Issue](#issue)
@@ -20,19 +22,47 @@ A few plain sentences.
 
 ## Issue
 
-#<issue>, <title>. Lane: <the confirmed lane, from `intake.md`>.
+`#<issue>`, `<title>`. Lane: `<the confirmed lane, from intake.md>`.
 
 ## Gates
 
 | Point, in plain words | Check that proves it, in plain words |
 |---|---|
-| <a "Done when" point> | <G1: what the check shows> |
+| `<a "Done when" point>` | G1: `<what the check shows>` |
+| `<a point with two checks>` | G2: `<what the first shows>`; G3: `<what the second shows>` |
+| `<a point whose check prints several lines>` | G4: `<what the check shows>` |
 
-G1:
+G1 must print `<the result>`:
 
 ```
-<the command and the result it must give, or what to read and what it must show>
+<the command to run>
 ```
+
+G2 must show `<what the reading shows>`:
+
+```
+<what to read>
+```
+
+G3 must exit `<the exit code>`:
+
+```
+<the command to run>
+```
+
+G4 must print:
+
+```
+<the result, over several lines>
+```
+
+```
+<the command to run>
+```
+
+One entry for each id. Where the output changes between runs, such as timings, write "must contain"
+in place of "must print"; where the command prints nothing, write "must print nothing", with no
+result.
 
 ## Protected files
 
@@ -48,7 +78,7 @@ The tests that already cover the changed files, then each test to write.
 
 ## Commands
 
-Full test suite: <command>. Types: <command>. Lint: <command>.
+Full test suite: `<command>`. Types: `<command>`. Lint: `<command>`.
 
 ## Decisions and docs
 

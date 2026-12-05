@@ -17,7 +17,18 @@ round; a second miss stops for the developer.
 Run the commands `plan.md` names; record one the plan marks "none in this project" as none, not as
 a pass or a failure:
 
-- Each of the plan's gates, recording whether its point holds.
+- Before anything runs, read the gates table and the entries under it. A row naming no id, a row
+  with a `|` in a cell, an id missing from the table or from the entries, an id with two entries, an
+  entry without one of the forms below and its result ("must print nothing" holds both), an entry
+  with no block to run or read or with more than two, or a block that does not close is a fault in
+  the plan: stop for the developer, not a fix round.
+- Each of the plan's gates: run or read each id's check as written (the last fenced block under the
+  id; a block before it is the result) and compare it with the result next to that id, as its entry
+  says: "must print", the whole output, warnings and errors included, and none at all for "must
+  print nothing"; "must contain", that the output holds the result; "must exit", the exit code;
+  "must show", what the reading shows. A check that could not run as written, or a result Check is
+  unsure of, stops for the developer, not a fix round. A point holds only when every check its row
+  names passes.
 - The full test suite, not only the new tests.
 - The real path, with the result read back from the backend, not the screen. Where there is no
   backend (a docs or skill change), the real path is using it the way its reader or user would; the
@@ -33,9 +44,9 @@ cap of 3 fix rounds; before sending a fourth round back, stop and come to the de
 
 ## Produces
 
-`check.md` in the run folder: each gate and whether its point held, each check, the command run,
-and its result (exit code, counts), the real-path evidence read back, and for each new test the
-break made and the failure it gave.
+`check.md` in the run folder: each gate and whether its point held, each check under its id, the
+command run, and its result (exit code, counts), the real-path evidence read back, and for each new
+test the break made and the failure it gave. If Check stopped for the developer, why.
 
 ## Factory gate
 
