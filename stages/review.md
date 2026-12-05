@@ -51,6 +51,11 @@ path is given to you), then:
     request) and the tokens used, as the runner reports them ("not reported" where it gives none);
     a skipped review is recorded as skipped, with the paths, there and in the pull request's "What
     the reviewers found".
+- Label each finding: **likely case** (it changes what the change does in a case that will come
+  up), **event** (real only once something happens; name it) or **cosmetic**. Only likely-case
+  findings go back as a change request, and the reviews pass when none is left. The others do not
+  hold the pull request: record them, labelled, in `review.md` and the pull request's "What the
+  reviewers found", for the developer.
 - Failed checks and reviewer change requests share one cap of 3 fix rounds, counted across Build,
   Check and Review. Each round goes back to Build: first check the whole of each file a finding
   touches, and the pull request's description, for the same kind of problem, and put every instance
