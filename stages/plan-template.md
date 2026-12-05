@@ -50,17 +50,19 @@ G3 must exit `<the exit code>`:
 <the command to run>
 ```
 
-G4 must contain:
+G4 must print:
 
 ```
-<the lines the output holds>
+<the result, over several lines>
 ```
 
 ```
 <the command to run>
 ```
 
-One entry for each id.
+One entry for each id. Where the output changes between runs, such as timings, write "must contain"
+in place of "must print"; where the command prints nothing, write "must print nothing", with no
+result.
 
 ## Protected files
 
