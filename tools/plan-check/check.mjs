@@ -66,12 +66,18 @@ const FORM = new RegExp(`^must (${FORMS.join('|')})\\b\\s*(.*)$`);
 // The one rule that reads a command, not the layout: "must print nothing" cannot fail over a command
 // that prints nothing whether it passes or fails. It refuses only a block that is one simple command
 // (comments dropped; with its quoted text blanked, no `;`, `&`, `|`, `\`, backtick, bracket or brace)
-// starting with one of the commands below. Anything compound is left to the AI and the reviewers.
-const SILENT = /^(!\s*)?(test|\[\[?)\s|^grep\s+(-\S+\s+)*(-[A-Za-z]*q|--quiet|--silent)\b|^cmp\s+(-\S+\s+)*(-s|--quiet|--silent)\b|^git\s+diff\b.*\s--quiet\b/;
+// starting with one of the commands below, after any `VAR=value`, `!` or path. Anything compound is
+// left to the AI and the reviewers.
+const SILENT = new RegExp('^(\\w+=\\S*\\s+)*(!\\s*)?(\\S*/)?(' + [
+  '(test|\\[\\[?)\\s',
+  'grep\\s+(-\\S+\\s+)*(-[A-Za-z]*q[A-Za-z]*|--quiet|--silent)\\b',
+  'cmp\\s+(-\\S+\\s+)*(-s|--quiet|--silent)\\b',
+  'git\\s+(-C\\s+\\S+\\s+|--no-pager\\s+)*diff\\b.*\\s--quiet\\b',
+].join('|') + ')');
 const silentBlock = body => {
   const lines = body.map(l => l.trim()).filter(l => l && !l.startsWith('#'));
   if (lines.length !== 1) return false;
-  const bare = lines[0].replace(/'[^']*'|"(\\.|[^"\\])*"/g, "''");
+  const bare = lines[0].replace(/'[^']*'|"(\\.|[^"\\])*"/g, "''").replace(/(^|\s)#.*$/, '').trim();
   return !/[;&|\\`(){}]/.test(bare) && SILENT.test(bare);
 };
 
