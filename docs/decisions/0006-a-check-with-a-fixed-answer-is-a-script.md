@@ -3,7 +3,7 @@
 - Status: proposed
 - Area: Quality
 - Issue: none (the developer's own change, after issue 19)
-- Pull request:
+- Pull request: https://github.com/bernardjbs/software-factory/pull/23
 
 ## Context
 Issue 19 took six fix rounds on how a plan writes its gate entries. Each rule was English that the

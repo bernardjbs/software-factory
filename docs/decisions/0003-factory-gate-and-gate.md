@@ -3,7 +3,7 @@
 - Status: proposed
 - Area: Workflow
 - Issue: https://github.com/bernardjbs/software-factory/issues/9, https://github.com/bernardjbs/software-factory/issues/12
-- Pull request: https://github.com/bernardjbs/software-factory/pull/10, https://github.com/bernardjbs/software-factory/pull/13
+- Pull request: https://github.com/bernardjbs/software-factory/pull/10, https://github.com/bernardjbs/software-factory/pull/13, https://github.com/bernardjbs/software-factory/pull/23
 
 ## Context
 The stage files named each stage's section on stopping for the developer `## Gate`. In the
