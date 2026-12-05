@@ -64,11 +64,19 @@ if (tableAt < 0) {
 const FORMS = ['print', 'contain', 'exit', 'show'];
 const FORM = new RegExp(`^must (${FORMS.join('|')})\\b\\s*(.*)$`);
 // The one rule that reads a command, not the layout: a block that prints nothing whether it passes or
-// fails cannot prove "must print nothing": one holding a silent command and no echo or printf. It
-// covers only the commands listed here.
-const SILENT = [/(^|&&|\|\||;|!)\s*(test|\[\[?)\s/m, /\bgrep\s+(-\S+\s+)*(-[A-Za-z]*q|--silent)/,
-  /\bcmp\s+(-\S+\s+)*-s\b/, /--quiet\b/];
-const PRINTS = /\b(echo|printf)\b/;
+// fails cannot prove "must print nothing". A line is silent when, with its quoted text blanked, it holds
+// a silent command and no `||` or `&&` after it; a block is refused when any line is. It covers only
+// the commands listed here.
+const SILENT = [/(^|&&|\|\||;|!)\s*(test|\[\[?)\s/, /\bgrep\s+(-\S+\s+)*(-[A-Za-z]*q|--silent)/,
+  /\bcmp\s+(-\S+\s+)*-s\b/, /--(quiet|silent)\b/];
+const silentLine = line => {
+  const l = line.replace(/'[^']*'|"(\\.|[^"\\])*"/g, "''");
+  if (/^\s*#/.test(l)) return false;
+  return SILENT.some(re => {
+    const m = re.exec(l);
+    return m && !/&&|\|\|/.test(l.slice(m.index + m[0].length));
+  });
+};
 
 const entries = [];
 let fence = null;   // the open block: { mark, body }
@@ -109,8 +117,7 @@ for (const { id, rest, blocks } of entries) {
   else if (!result && blocks.length === 1) fault(id, 'no result');
 
   if (kind === 'print' && result === 'nothing' && blocks.length === 1) {
-    const cmd = blocks[0].body.join('\n');
-    if (!PRINTS.test(cmd) && SILENT.some(re => re.test(cmd))) fault(id, '"must print nothing" over a command that is silent either way; use must exit');
+    if (blocks[0].body.some(silentLine)) fault(id, '"must print nothing" over a command that is silent either way; use must exit');
   }
 }
 for (const id of tableIds) {

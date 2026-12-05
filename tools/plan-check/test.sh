@@ -133,8 +133,42 @@ f=$work/gates-in-a-block-before.md
 { printf '# Plan: issue 0\n\n## Summary\n\n```\n## Gates\n| not | the table |\n```\n\n'
   sed -n '/^## Gates/,$p' "$work/every-form.md"; } > "$f"
 passes "## Gates and a | line in a block before the Gates part" "$f"
+f=$work/table-after-entries.md
+cat > "$f" <<'EOF'
+# Plan: issue 0
+
+## Gates
+
+G1 must print:
+
+```
+| a | b |
+```
+
+```
+cat t
+```
+
+| Point | Check |
+|---|---|
+| A point | G1: a table row |
+EOF
+passes "a | line in a block inside the Gates part, before the table" "$f"
+f=$(one nested-fence 'G1 must print:
+
+````
+```
+inner
+```
+````
+
+```
+cat f
+```')
+passes "a shorter fence inside a longer one" "$f"
 i=0
-for cmd in 'test -e docs/new.md || echo missing' 'git diff --quiet || echo changed' "grep -q 'x' f && printf 'found\n'"; do
+for cmd in 'test -e docs/new.md || echo missing' 'git diff --quiet || echo changed' "grep -q 'x' f && printf 'found\n'" \
+  'test ! -e old.md || ls old.md' "grep -n '&& test -e' stages/plan.md"; do
   i=$((i + 1))
   f=$(one "prints-on-failure-$i" "G1 must print nothing:
 
@@ -283,7 +317,8 @@ echo x ``` y
 refuses "a fence no longer than a run inside it" "G1: a fence no longer than a run of backticks inside it" "$f"
 i=0
 for cmd in 'test ! -e docs/old.md' '[ -e docs/new.md ]' '[[ -e docs/new.md ]]' '! test -e x' 'cd stages && test ! -e old.md' \
-  "grep -q 'phrase' stages/check.md" "grep -F -q 'phrase' f" 'cmp -s a b' 'git diff --quiet'; do
+  "grep -q 'phrase' stages/check.md" "grep -F -q 'phrase' f" 'cmp -s a b' 'cmp --silent a b' 'git diff --quiet' \
+  "grep -q 'echo' docs/x.md" $'grep -q x a || echo missing\ntest ! -e old.md'; do
   i=$((i + 1))
   f=$(one "silent-$i" "G1 must print nothing:
 
