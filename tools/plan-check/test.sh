@@ -168,7 +168,7 @@ cat f
 passes "a shorter fence inside a longer one" "$f"
 i=0
 for cmd in 'test -e docs/new.md || echo missing' 'git diff --quiet || echo changed' "grep -q 'x' f && printf 'found\n'" \
-  'test ! -e old.md || ls old.md' "grep -n '&& test -e' stages/plan.md"; do
+  'test ! -e old.md || ls old.md' "grep -n '&& test -e' stages/plan.md" $'# not git diff --quiet: it prints nothing either way\ngit status --porcelain'; do
   i=$((i + 1))
   f=$(one "prints-on-failure-$i" "G1 must print nothing:
 
