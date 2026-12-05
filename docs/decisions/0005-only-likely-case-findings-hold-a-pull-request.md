@@ -3,7 +3,7 @@
 - Status: proposed
 - Area: Quality
 - Issue: none (the developer's own change, after issue 19's review pass 2)
-- Pull request: PULL_REQUEST
+- Pull request: https://github.com/bernardjbs/software-factory/pull/21
 
 ## Context
 Every reviewer finding went back to Build as a fix round, whatever its kind, and every round spends
