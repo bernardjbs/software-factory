@@ -63,19 +63,16 @@ if (tableAt < 0) {
 // until it closes.
 const FORMS = ['print', 'contain', 'exit', 'show'];
 const FORM = new RegExp(`^must (${FORMS.join('|')})\\b\\s*(.*)$`);
-// The one rule that reads a command, not the layout: a block that prints nothing whether it passes or
-// fails cannot prove "must print nothing". A line is silent when, with its quoted text blanked, it holds
-// a silent command and no `||` or `&&` after it; a block is refused when any line is. It covers only
-// the commands listed here.
-const SILENT = [/(^|&&|\|\||;|!)\s*(test|\[\[?)\s/, /\bgrep\s+(-\S+\s+)*(-[A-Za-z]*q|--silent)/,
-  /\bcmp\s+(-\S+\s+)*-s\b/, /--(quiet|silent)\b/];
-const silentLine = line => {
-  const l = line.replace(/'[^']*'|"(\\.|[^"\\])*"/g, "''");
-  if (/^\s*#/.test(l)) return false;
-  return SILENT.some(re => {
-    const m = re.exec(l);
-    return m && !/&&|\|\|/.test(l.slice(m.index + m[0].length));
-  });
+// The one rule that reads a command, not the layout: "must print nothing" cannot fail over a command
+// that prints nothing whether it passes or fails. It refuses only a block that is one simple command
+// (comments dropped; with its quoted text blanked, no `;`, `&`, `|`, `\`, backtick, bracket or brace)
+// starting with one of the commands below. Anything compound is left to the AI and the reviewers.
+const SILENT = /^(!\s*)?(test|\[\[?)\s|^grep\s+(-\S+\s+)*(-[A-Za-z]*q|--quiet|--silent)\b|^cmp\s+(-\S+\s+)*(-s|--quiet|--silent)\b|^git\s+diff\b.*\s--quiet\b/;
+const silentBlock = body => {
+  const lines = body.map(l => l.trim()).filter(l => l && !l.startsWith('#'));
+  if (lines.length !== 1) return false;
+  const bare = lines[0].replace(/'[^']*'|"(\\.|[^"\\])*"/g, "''");
+  return !/[;&|\\`(){}]/.test(bare) && SILENT.test(bare);
 };
 
 const entries = [];
@@ -117,7 +114,7 @@ for (const { id, rest, blocks } of entries) {
   else if (!result && blocks.length === 1) fault(id, 'no result');
 
   if (kind === 'print' && result === 'nothing' && blocks.length === 1) {
-    if (blocks[0].body.some(silentLine)) fault(id, '"must print nothing" over a command that is silent either way; use must exit');
+    if (silentBlock(blocks[0].body)) fault(id, '"must print nothing" over a command that is silent either way; use must exit');
   }
 }
 for (const id of tableIds) {

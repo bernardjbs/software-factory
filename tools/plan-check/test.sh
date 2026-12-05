@@ -168,7 +168,8 @@ cat f
 passes "a shorter fence inside a longer one" "$f"
 i=0
 for cmd in 'test -e docs/new.md || echo missing' 'git diff --quiet || echo changed' "grep -q 'x' f && printf 'found\n'" \
-  'test ! -e old.md || ls old.md' "grep -n '&& test -e' stages/plan.md" $'# not git diff --quiet: it prints nothing either way\ngit status --porcelain'; do
+  'test ! -e old.md || ls old.md' "grep -n '&& test -e' stages/plan.md" $'# not git diff --quiet: it prints nothing either way\ngit status --porcelain' \
+  'npm run --silent lint'; do
   i=$((i + 1))
   f=$(one "prints-on-failure-$i" "G1 must print nothing:
 
@@ -176,6 +177,18 @@ for cmd in 'test -e docs/new.md || echo missing' 'git diff --quiet || echo chang
 $cmd
 \`\`\`")
   passes "\"must print nothing\" over a block that prints: $cmd" "$f"
+done
+
+i=0
+for cmd in 'cd stages && test ! -e old.md' 'test ! -e a && test ! -e b' $'grep -q x a || echo missing\ntest ! -e old.md' \
+  'if ! grep -q x f; then echo missing; fi' $'test -e docs/new.md \\\n  || echo missing'; do
+  i=$((i + 1))
+  f=$(one "compound-$i" "G1 must print nothing:
+
+\`\`\`
+$cmd
+\`\`\`")
+  passes "\"must print nothing\" over a compound block, left to the AI: $cmd" "$f"
 done
 
 echo "2. faults the checker refuses"
@@ -316,9 +329,9 @@ echo x ``` y
 ```')
 refuses "a fence no longer than a run inside it" "G1: a fence no longer than a run of backticks inside it" "$f"
 i=0
-for cmd in 'test ! -e docs/old.md' '[ -e docs/new.md ]' '[[ -e docs/new.md ]]' '! test -e x' 'cd stages && test ! -e old.md' \
+for cmd in 'test ! -e docs/old.md' '[ -e docs/new.md ]' '[[ -e docs/new.md ]]' '! test -e x' \
   "grep -q 'phrase' stages/check.md" "grep -F -q 'phrase' f" 'cmp -s a b' 'cmp --silent a b' 'git diff --quiet' \
-  "grep -q 'echo' docs/x.md" $'grep -q x a || echo missing\ntest ! -e old.md'; do
+  "grep -q 'echo' docs/x.md" "grep -q 'a|b' f"; do
   i=$((i + 1))
   f=$(one "silent-$i" "G1 must print nothing:
 
