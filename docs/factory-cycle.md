@@ -96,7 +96,7 @@ change the stage files it follows: [decision 0002](decisions/0002-stage-files-pi
 
 After a fix round, Review re-reviews what changed since its last review pass, and may skip the two
 Claude reviews: [decision 0004](decisions/0004-fix-round-re-reviews-scoped.md). Only likely-case
-findings send a fix round back: [decision 0005](decisions/0005-only-likely-case-findings-hold-a-pull-request.md).
+reviewer findings hold the pull request: [decision 0005](decisions/0005-only-likely-case-findings-hold-a-pull-request.md).
 
 ## How the stages hand over
 

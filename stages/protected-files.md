@@ -20,7 +20,7 @@
 
 ## How they change
 
-Only through a reviewed pull request. A pull request that changes one is audited by the
-independent reviewer, then named at the top under Flags in `stages/pr-template.md`: which files,
-why, and the impact, negative impact first. The developer reads every line of it, and it
+Only through a reviewed pull request. A pull request that changes one is audited by the independent
+reviewer in the review pass and named at the top under Flags in `stages/pr-template.md`: which
+files, why, and the impact, negative impact first. The developer reads every line of it, and it
 never merges automatically. The push script will enforce this; until it exists, Review does.

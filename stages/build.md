@@ -29,27 +29,27 @@ Read `plan.md` from the run folder (its path is given to you), then:
 A fix round (a failed check or a reviewer's change request) comes back here. It goes Build, then
 Check, then Review again. Also read `build.md` for the branch, `rounds.md`, and the round's cause:
 `check.md` for a failed check, `review.md` for a change request. Before making the fix, check the
-whole of each file the failed check or a finding in the change request touches for the same kind
-of problem, statement by statement, and write it to `audit-round<n>.md` in the run folder (each
-statement, its status and the evidence); then fix every instance in that round. Then run the
-tidy-up again, so it also runs on the fixes; in a fix round it only shortens wording, never widening
-or narrowing what a fix covers. Before the round's commit, check the round's new text, the
+whole of each file the failed check or a finding in the change request touches for the same kind of
+problem, statement by statement, and write it to `audit-round<n>.md` in the run folder (each
+statement, its status and the evidence; "no file touched" when the cause touches none); then fix
+every instance in that round. Then run the tidy-up again, so it also runs on the fixes; in a fix
+round it changes only the form of the round's own new text (shorter wording, or code that behaves
+the same), never what a fix covers. Before the round's commit, check the round's new text, the
 tidy-up's included, the same way, and against the rest of each file it changes, every file that
 names or uses what it changes, and every file a search for its changed terms finds (the words of a
 rule, a function's or value's name), for anything it now contradicts: fix that in the round's own
-files; one in any other file becomes a note in `build.md` for Review. If a pull request is open,
-check its description against the branch and list in `build.md` what is now stale, for Review to
-correct.
-Add the round's commits and notes to `build.md`, keeping the earlier ones. Failed checks and change
-requests share one cap of 3 fix rounds, counted in `rounds.md`; the stage that sends a round back
-logs it.
+files, then check those fixes the same way until none is found; one in any other file becomes a note
+in `build.md` for Review. If a pull request is open, check its description against the branch and
+list in `build.md` what is now stale, for Review to correct. Add the round's commits and notes to
+`build.md`, keeping the earlier ones. Failed checks and change requests share one cap of 3 fix
+rounds, counted in `rounds.md`; the stage that sends a round back logs it.
 
 ## Produces
 
 Commits on the branch, and `build.md` in the run folder: the branch name, the commits, each new
 test's failing run (the command and the failure), the notes for the developer (what "one concern"
-set aside), and in a fix round what is stale in the pull request's description, for Review. Check
-and Review read `build.md` for the branch.
+set aside), and in a fix round what is stale in the pull request's description, for Review, and
+`audit-round<n>.md` in the run folder. Check and Review read `build.md` for the branch.
 
 ## Factory gate
 

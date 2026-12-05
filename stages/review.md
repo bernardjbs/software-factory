@@ -20,21 +20,20 @@ path is given to you), then:
   `stages/pr-template.md`: flags (protected files with reason and impact, changed existing tests
   with why, new packages), what the issue asked and what changed, what was checked, decisions this
   change makes that the issue did not ask for, what the reviewers found and how each was resolved;
-  then the full diff. Add the pull request's link to the `Pull request:` line of each decision file
-  the change adds or amends, run `gitleaks git --staged` before that commit, and list the commit in
-  `review.md`; it is pushed like any other. A file listed in `stages/protected-files.md` that the
-  change touches is audited by the independent reviewer and named under Flags, negative impact
-  first.
+  then the full diff. Add the pull request's link, if absent, to the `Pull request:` line of each
+  decision file the change adds or amends (a status change included), run `gitleaks git --staged`
+  before that commit, and list the commit in `review.md`; it is pushed like any other. A file listed
+  in `stages/protected-files.md` that the change touches is audited by the independent reviewer in
+  the review pass and named under Flags, negative impact first.
 - A leak `gitleaks` reports stops the commit and the run: stop for the developer with the report.
   Never remove the secret and retry; only the developer can tell whether it must be rotated.
 - Run the reviews on the draft, in parallel: all three are read-only and need nothing from each
-  other. `/code-review` and `/security-review` each run in a fresh agent given only its target,
-  never a fork of the runner's session, which would carry the whole session's tokens. The first
-  review pass runs all three on the whole pull request, whatever rounds came before it:
-  1. the independent reviewer (`.claude/agents/independent-reviewer.md`; cannot edit what it judges;
-     "break it, don't confirm it");
-  2. Claude's review (`/code-review`);
-  3. a security review (`/security-review`), on every pull request.
+  other. `/code-review` and `/security-review` each run in a fresh agent given only its target and
+  the labelling rule below, never a fork of the runner's session, which would carry the whole
+  session's tokens. The first review pass runs all three on the whole pull request, whatever rounds
+  came before it: 1. the independent reviewer (`.claude/agents/independent-reviewer.md`; cannot edit
+  what it judges; "break it, don't confirm it"); 2. Claude's review (`/code-review`); 3. a security
+  review (`/security-review`), on every pull request.
 - The independent reviewer's brief is the issue, `plan.md`, the branch's diff from the commit in
   `stages-commit` and a scratch folder in the run folder; it also works from the project reviewer's
   checklist for production-grade code once that exists.
@@ -57,20 +56,19 @@ path is given to you), then:
 - Each reviewer is asked to label each finding: **likely case** (it changes what the change does, or
   what a check or test proves, in a case that will come up), **event** (real only once something
   happens; name it) or **cosmetic**. A finding is a likely case only when it names a run that will
-  hit it, as plain inputs or steps; one that names none is an event. A finding that fits two labels
-  takes the higher, and every `/security-review` finding is a likely case. The runner labels any
-  finding left unlabelled and may raise a label, never lower one. Only likely-case findings go back
-  as a change request, and the reviews pass when none is left. The others do not hold the pull
-  request: record each, labelled, as "not fixed: for the developer", in `review.md` and the pull
-  request's "What the reviewers found".
+  hit it, as plain inputs or steps; one that names none is an event, and applying that test is not
+  lowering a label. A finding that fits two labels takes the higher, and every `/security-review`
+  finding is a likely case, named run or not. The runner labels any finding left unlabelled and may
+  raise a label, never lower one. Only likely-case findings go back as a change request, and the
+  reviews pass when none is left. The others do not hold the pull request: record each, labelled, as
+  "not fixed: for the developer", in `review.md` and the pull request's "What the reviewers found".
 - Failed checks and reviewer change requests share one cap of 3 fix rounds, counted across Build,
   Check and Review. Each round goes back to Build: first check the whole of each file a likely-case
   finding touches, and the pull request's description, for the same kind of problem, and put every
   instance in the change request; then write the change request to `review.md` and put a ready pull
   request back to draft, then append one line to `rounds.md` in the run folder (round number,
   `review`, the reason). Before sending a fourth round back, stop and come to the developer with
-  `rounds.md`. A fix round with no `audit-round<n>.md` in the run folder goes back to Build, the
-  same round.
+    `rounds.md`.
 - When the reviews pass, mark the pull request ready and stop at the factory gate (below).
 
 ## Skip list
