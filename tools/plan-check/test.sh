@@ -181,7 +181,7 @@ done
 
 i=0
 for cmd in 'cd stages && test ! -e old.md' 'test ! -e a && test ! -e b' $'grep -q x a || echo missing\ntest ! -e old.md' \
-  'if ! grep -q x f; then echo missing; fi' $'test -e docs/new.md \\\n  || echo missing'; do
+  'if ! grep -q x f; then echo missing; fi' $'test -e docs/new.md \\\n  || echo missing' $'test ! -e old.md\necho checked'; do
   i=$((i + 1))
   f=$(one "compound-$i" "G1 must print nothing:
 
@@ -331,7 +331,7 @@ refuses "a fence no longer than a run inside it" "G1: a fence no longer than a r
 i=0
 for cmd in 'test ! -e docs/old.md' '[ -e docs/new.md ]' '[[ -e docs/new.md ]]' '! test -e x' \
   "grep -q 'phrase' stages/check.md" "grep -F -q 'phrase' f" 'cmp -s a b' 'cmp --silent a b' 'git diff --quiet' \
-  "grep -q 'echo' docs/x.md" "grep -q 'a|b' f"; do
+  "grep -q 'echo' docs/x.md" "grep -q 'a|b' f" $'# the old page is gone\ntest ! -e docs/old.md'; do
   i=$((i + 1))
   f=$(one "silent-$i" "G1 must print nothing:
 
