@@ -17,7 +17,8 @@ The developer reads this before the diff, so it must scan in seconds:
 
 - One fact per bullet, plain words first; a path or command only where the reader needs it.
 - No line breaks inside a sentence: GitHub shows each one.
-- A list of results is a table; each finding is one line, what was wrong, then what changed.
+- A list of results is a table; each finding is one line: its label, what was wrong, then what
+  changed (or "not fixed: for the developer").
 - Commit hashes go last, never mid-sentence.
 
 ## Flags
@@ -47,5 +48,5 @@ folder.
 
 ## What the reviewers found
 
-Each finding from the independent reviewer, `/code-review` and `/security-review`, and how each was
-resolved.
+Each finding from the independent reviewer, `/code-review` and `/security-review`, its label, and
+how each was resolved.
