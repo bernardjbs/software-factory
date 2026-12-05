@@ -16,7 +16,8 @@ plainly on the surface, with technical depth only where a step needs it, holding
   than one, named in the same row. Each row is one line with no `|` in either cell; it holds a
   command only where the issue's point does, naming one that holds `|` in words. Under the table,
   one entry for each id, opening with how Check compares and the result: "must print" and the whole
-  output, warnings and errors included ("must print nothing" where it prints none); "must contain"
+  output, warnings and errors included ("must print nothing" where it prints none, never over a
+  command that prints nothing whether it passes or fails, which takes "must exit"); "must contain"
   and what the output holds, which suits output that changes between runs, such as timings; "must
   exit" and the exit code; or "must show" and what the reading shows. A result over several lines,
   or holding a backtick, goes in a fenced block of its own. Then a fenced block holding only the
@@ -45,8 +46,14 @@ plainly on the surface, with technical depth only where a step needs it, holding
 - How the work will be proved on the real path, read back from the backend. Where there is no
   backend (a docs or skill change), name how it will be used the way its reader or user would.
 
-Then read the gates against Check's list of faults in the plan ([`check.md`](check.md)) and fix any
-it finds; again after each revision.
+Then run the plan checker on the plan, read from the commit in `stages-commit` into the run folder
+first, so the command fails if that read fails, from whatever folder it runs in:
+
+```
+git -C <repo root> show <commit>:tools/plan-check/check.mjs > <run folder>/plan-check.mjs && node <run folder>/plan-check.mjs <run folder>/plan.md
+```
+
+Fix what it refuses, and run it again after each revision, until it exits 0.
 
 ## Produces
 

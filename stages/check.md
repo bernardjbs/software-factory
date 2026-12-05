@@ -17,11 +17,10 @@ round; a second miss stops for the developer.
 Run the commands `plan.md` names; record one the plan marks "none in this project" as none, not as
 a pass or a failure:
 
-- Before anything runs, read the gates table and the entries under it. A row naming no id, a row
-  with a `|` in a cell, an id missing from the table or from the entries, an id with two entries, an
-  entry without one of the forms below and its result ("must print nothing" holds both), an entry
-  with no block to run or read or with more than two, or a block that does not close is a fault in
-  the plan: stop for the developer, not a fix round.
+- Before anything runs, run the plan checker on the run's `plan.md` from the commit in
+  `stages-commit`, with the command the Plan stage file gives ([`stages/plan.md`](plan.md)). If it
+  does not exit 0 (a refusal prints one line per fault in the plan), stop for the developer with what
+  it printed, not a fix round.
 - Each of the plan's gates: run or read each id's check as written (the last fenced block under the
   id; a block before it is the result) and compare it with the result next to that id, as its entry
   says: "must print", the whole output, warnings and errors included, and none at all for "must

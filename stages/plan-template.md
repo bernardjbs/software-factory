@@ -62,7 +62,8 @@ G4 must print:
 
 One entry for each id. Where the output changes between runs, such as timings, write "must contain"
 in place of "must print"; where the command prints nothing, write "must print nothing", with no
-result.
+result. A command that prints nothing whether it passes or fails (`test`, `grep -q`, `git diff
+--quiet`) proves nothing there: write "must exit" instead.
 
 ## Protected files
 

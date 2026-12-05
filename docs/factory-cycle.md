@@ -100,6 +100,18 @@ reviewer findings hold the pull request: [decision 0005](decisions/0005-only-lik
 A check with a fixed answer is a script, and the AI judges the rest:
 [decision 0006](decisions/0006-a-check-with-a-fixed-answer-is-a-script.md).
 
+The first is the plan checker, `tools/plan-check/check.mjs`: it refuses a plan whose gates are
+written wrong (a row with no id or a `|` in a cell, an id without exactly one entry, an entry with
+no form or result, the wrong number of blocks, a fence that does not close) and passes one written
+right. Plan runs it before its factory gate, and Check before anything runs, each from the run's
+pinned commit, read into the run folder first so that a failed read stops the command:
+
+```
+git -C <repo root> show <commit>:tools/plan-check/check.mjs > <run folder>/plan-check.mjs && node <run folder>/plan-check.mjs <run folder>/plan.md
+```
+
+Its tests: `bash tools/plan-check/test.sh <empty folder>`.
+
 ## How the stages hand over
 
 In a hand run the session carries everything. The glue will start a fresh Claude for each stage, so
