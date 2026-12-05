@@ -95,13 +95,15 @@ A run reads its stage files from one commit of `main`, pinned when the run start
 change the stage files it follows: [decision 0002](decisions/0002-stage-files-pinned-per-run.md).
 
 After a fix round, Review re-reviews what changed since its last review pass, and may skip the two
-Claude reviews: [decision 0004](decisions/0004-fix-round-re-reviews-scoped.md).
+Claude reviews: [decision 0004](decisions/0004-fix-round-re-reviews-scoped.md). Only likely-case
+findings send a fix round back: [decision 0005](decisions/0005-only-likely-case-findings-hold-a-pull-request.md).
 
 ## How the stages hand over
 
 In a hand run the session carries everything. The glue will start a fresh Claude for each stage, so
 each stage writes what it produced to a file in the run's own folder, and the next stage reads it:
-`intake.md`, `plan.md`, `build.md`, `check.md`, `rounds.md` (fix rounds), `review.md` and
+`intake.md`, `plan.md`, `build.md`, `check.md`, `rounds.md` (fix rounds), `audit-round<n>.md` (each
+fix round's audit, written before the fix), `review.md` and
 `run-note.md` (unattended runs only). The folder also holds `stages-commit`, the pinned commit.
 
 The runner passes the folder's path to each stage. It sits outside the repo, since plans and other
