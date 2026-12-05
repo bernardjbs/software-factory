@@ -17,11 +17,9 @@ round; a second miss stops for the developer.
 Run the commands `plan.md` names; record one the plan marks "none in this project" as none, not as
 a pass or a failure:
 
-- Before anything runs, run the plan checker on `plan.md` from the commit in `stages-commit`, as
-  Plan does:
-  `git show <commit>:tools/plan-check/check.mjs | node --input-type=module - <run folder>/plan.md`.
-  If it does not exit 0 (a refusal prints one line per fault in the plan), stop for the developer
-  with what it printed, not a fix round.
+- Before anything runs, run the plan checker on `plan.md` from the commit in `stages-commit`, with
+  the command in [`plan.md`](plan.md). If it does not exit 0 (a refusal prints one line per fault in
+  the plan), stop for the developer with what it printed, not a fix round.
 - Each of the plan's gates: run or read each id's check as written (the last fenced block under the
   id; a block before it is the result) and compare it with the result next to that id, as its entry
   says: "must print", the whole output, warnings and errors included, and none at all for "must

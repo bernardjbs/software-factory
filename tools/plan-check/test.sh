@@ -104,6 +104,45 @@ echo '```'
 EOF
 )
 passes "every form, a fenced result, a longer fence" "$f"
+f=$(plan headings-in-a-result <<'EOF'
+| Point | Check |
+|---|---|
+| The template parts | G1: their headings; G2: it exits 0 |
+
+G1 must print:
+
+```
+## Summary
+## Issue
+## Gates
+```
+
+```
+grep '^## ' stages/plan-template.md
+```
+
+G2 must exit `0`:
+
+```
+true
+```
+EOF
+)
+passes "a result holding ## headings" "$f"
+f=$work/gates-in-a-block-before.md
+{ printf '# Plan: issue 0\n\n## Summary\n\n```\n## Gates\n| not | the table |\n```\n\n'
+  sed -n '/^## Gates/,$p' "$work/every-form.md"; } > "$f"
+passes "## Gates and a | line in a block before the Gates part" "$f"
+i=0
+for cmd in 'test -e docs/new.md || echo missing' 'git diff --quiet || echo changed' "grep -q 'x' f && printf 'found\n'"; do
+  i=$((i + 1))
+  f=$(one "prints-on-failure-$i" "G1 must print nothing:
+
+\`\`\`
+$cmd
+\`\`\`")
+  passes "\"must print nothing\" over a block that prints: $cmd" "$f"
+done
 
 echo "2. faults the checker refuses"
 f=$(plan no-table <<'EOF'
@@ -243,7 +282,8 @@ echo x ``` y
 ```')
 refuses "a fence no longer than a run inside it" "G1: a fence no longer than a run of backticks inside it" "$f"
 i=0
-for cmd in 'test ! -e docs/old.md' '[ -e docs/new.md ]' "grep -q 'phrase' stages/check.md" 'cmp -s a b' 'git diff --quiet'; do
+for cmd in 'test ! -e docs/old.md' '[ -e docs/new.md ]' '[[ -e docs/new.md ]]' '! test -e x' 'cd stages && test ! -e old.md' \
+  "grep -q 'phrase' stages/check.md" "grep -F -q 'phrase' f" 'cmp -s a b' 'git diff --quiet'; do
   i=$((i + 1))
   f=$(one "silent-$i" "G1 must print nothing:
 

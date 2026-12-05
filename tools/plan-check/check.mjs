@@ -1,7 +1,8 @@
 // Checks how a plan writes its gates (decision 0006): the table under `## Gates` and one entry for each id.
 //
 //   node tools/plan-check/check.mjs <plan.md>
-//   git show <commit>:tools/plan-check/check.mjs | node --input-type=module - <plan.md>   (as a run calls it)
+//   git -C <repo root> show <commit>:tools/plan-check/check.mjs > <run folder>/plan-check.mjs &&
+//     node <run folder>/plan-check.mjs <run folder>/plan.md          (as a run calls it, from the pin)
 //
 // An entry opens `G<n> must print`, `must contain`, `must exit` or `must show`, then its result: words or a
 // code span on that line, or a fenced block after it ("must print nothing" takes none). Then one fenced block
@@ -17,17 +18,32 @@ try { text = readFileSync(file, 'utf8'); } catch (e) { console.error(`cannot rea
 const faults = [];
 const fault = (where, what) => faults.push(where ? `${file}: ${where}: ${what}` : `${file}: ${what}`);
 
-// The Gates part: from its heading to the next `## ` heading, whatever is open.
+// Fenced blocks: a fence opens on three or more backticks or tildes, and closes on a line of the same
+// character at least as long. Every scan below skips what is inside one.
+const opens = l => l.match(/^ {0,3}(`{3,}|~{3,})/)?.[1];
+const closes = (l, mark) => l.match(/^ {0,3}(`{3,}|~{3,})\s*$/)?.[1].startsWith(mark);
+
+// The Gates part: from its heading to the next `## ` heading, both outside a block.
 const lines = text.split('\n');
-const start = lines.findIndex(l => /^## Gates\s*$/.test(l));
-let part = [];
-if (start >= 0) {
-  const end = lines.findIndex((l, i) => i > start && /^## /.test(l));
-  part = lines.slice(start + 1, end < 0 ? lines.length : end);
+let start = -1, end = lines.length, mark = null;
+for (let i = 0; i < lines.length && end === lines.length; i++) {
+  if (mark) { if (closes(lines[i], mark)) mark = null; continue; }
+  mark = opens(lines[i]) || null;
+  if (mark) continue;
+  if (start < 0 && /^## Gates\s*$/.test(lines[i])) start = i;
+  else if (start >= 0 && /^## /.test(lines[i])) end = i;
+}
+const part = start < 0 ? [] : lines.slice(start + 1, end);
+const fenced = [];   // fenced[i]: part[i] is a fence line or inside a block
+mark = null;
+for (const l of part) {
+  if (mark) { fenced.push(true); if (closes(l, mark)) mark = null; continue; }
+  mark = opens(l) || null;
+  fenced.push(Boolean(mark));
 }
 
 // The table: the first run of lines starting `|`; its first two lines are the header and the rule.
-const tableAt = part.findIndex(l => l.startsWith('|'));
+const tableAt = part.findIndex((l, i) => !fenced[i] && l.startsWith('|'));
 const tableIds = new Set();
 if (tableAt < 0) {
   fault('', 'no gates table');
@@ -47,22 +63,24 @@ if (tableAt < 0) {
 // until it closes.
 const FORMS = ['print', 'contain', 'exit', 'show'];
 const FORM = new RegExp(`^must (${FORMS.join('|')})\\b\\s*(.*)$`);
-// The one rule that reads a command, not the layout: a command that prints nothing whether it passes
-// or fails cannot prove "must print nothing". It covers only the commands listed here.
-const SILENT = [/^\s*(test|\[)\s/m, /\bgrep\s+(-\w*q\w*|--silent)\b/, /\bcmp\s+-s\b/, /--quiet\b/];
+// The one rule that reads a command, not the layout: a block that prints nothing whether it passes or
+// fails cannot prove "must print nothing": one holding a silent command and no echo or printf. It
+// covers only the commands listed here.
+const SILENT = [/(^|&&|\|\||;|!)\s*(test|\[\[?)\s/m, /\bgrep\s+(-\S+\s+)*(-[A-Za-z]*q|--silent)/,
+  /\bcmp\s+(-\S+\s+)*-s\b/, /--quiet\b/];
+const PRINTS = /\b(echo|printf)\b/;
 
 const entries = [];
 let fence = null;   // the open block: { mark, body }
 for (const line of part) {
   if (fence) {
-    const close = line.match(/^ {0,3}(`{3,}|~{3,})\s*$/);
-    if (close && close[1].startsWith(fence.mark)) fence = null;
+    if (closes(line, fence.mark)) fence = null;
     else fence.body.push(line);
     continue;
   }
-  const open = line.match(/^ {0,3}(`{3,}|~{3,})/);
+  const open = opens(line);
   if (open) {
-    fence = { mark: open[1], body: [] };
+    fence = { mark: open, body: [] };
     if (entries.length) entries.at(-1).blocks.push(fence);
     else fault('', 'a block under no id');
     continue;
@@ -92,7 +110,7 @@ for (const { id, rest, blocks } of entries) {
 
   if (kind === 'print' && result === 'nothing' && blocks.length === 1) {
     const cmd = blocks[0].body.join('\n');
-    if (SILENT.some(re => re.test(cmd))) fault(id, '"must print nothing" over a command that is silent either way; use must exit');
+    if (!PRINTS.test(cmd) && SILENT.some(re => re.test(cmd))) fault(id, '"must print nothing" over a command that is silent either way; use must exit');
   }
 }
 for (const id of tableIds) {

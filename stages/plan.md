@@ -45,8 +45,13 @@ plainly on the surface, with technical depth only where a step needs it, holding
 - How the work will be proved on the real path, read back from the backend. Where there is no
   backend (a docs or skill change), name how it will be used the way its reader or user would.
 
-Then run the plan checker on the plan from the commit in `stages-commit`:
-`git show <commit>:tools/plan-check/check.mjs | node --input-type=module - <run folder>/plan.md`.
+Then run the plan checker on the plan, read from the commit in `stages-commit` into the run folder
+first, so the command fails if that read fails, from whatever folder it runs in:
+
+```
+git -C <repo root> show <commit>:tools/plan-check/check.mjs > <run folder>/plan-check.mjs && node <run folder>/plan-check.mjs <run folder>/plan.md
+```
+
 Fix what it refuses, and run it again after each revision, until it exits 0.
 
 ## Produces
