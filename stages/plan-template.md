@@ -30,7 +30,7 @@ A few plain sentences.
 |---|---|
 | `<a "Done when" point>` | G1: `<what the check shows>` |
 | `<a point with two checks>` | G2: `<what the first shows>`; G3: `<what the second shows>` |
-| `<a point whose result has several lines, where one does>` | G4: `<what the check shows>` |
+| `<a point whose check prints several lines>` | G4: `<what the check shows>` |
 
 G1 must print `<the result>`:
 
@@ -50,10 +50,10 @@ G3 must exit `<the exit code>`:
 <the command to run>
 ```
 
-G4 must print:
+G4 must contain:
 
 ```
-<the result, over several lines>
+<the lines the output holds>
 ```
 
 ```

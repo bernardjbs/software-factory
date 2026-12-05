@@ -15,9 +15,10 @@ plainly on the surface, with technical depth only where a step needs it, holding
   the issue's), then the check that proves it, with an id (G1, G2 and so on); a point may need more
   than one, named in the same row. Each row is one line with no `|` in either cell; it holds a
   command only where the issue's point does, naming one that holds `|` in words. Under the table,
-  each id with its expected result: what the command prints (whole, unless the entry says
-  "contains"), its exit code where that is the proof, or what the reading must show. "Contains"
-  suits output that changes between runs, such as timings or warnings. A result over several lines,
+  one entry for each id, opening with how Check compares and the result: "must print" and the whole
+  output, warnings and errors included ("must print nothing" where it prints none); "must contain"
+  and what the output holds, which suits output that changes between runs, such as timings; "must
+  exit" and the exit code; or "must show" and what the reading shows. A result over several lines,
   or holding a backtick, goes in a fenced block of its own. Then a fenced block holding only the
   whole command to run, or what to read. Every fence is longer than any run of backticks inside it
   (four round three). Check runs each one.
