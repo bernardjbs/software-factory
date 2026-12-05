@@ -16,10 +16,11 @@ plainly on the surface, with technical depth only where a step needs it, holding
   than one, named in the same row. Each row is one line with no `|` in either cell; it holds a
   command only where the issue's point does, naming one that holds `|` in words. Under the table,
   each id with its expected result: what the command prints (whole, unless the entry says
-  "contains"), its exit code where that is the proof, or what the reading must show. A result over
-  several lines, or holding a backtick, goes in a fenced block of its own. Then a fenced block
-  holding only the whole command to run, or what to read. Every fence is longer than any run of
-  backticks inside it (four round three). Check runs each one.
+  "contains"), its exit code where that is the proof, or what the reading must show. "Contains"
+  suits output that changes between runs, such as timings or warnings. A result over several lines,
+  or holding a backtick, goes in a fenced block of its own. Then a fenced block holding only the
+  whole command to run, or what to read. Every fence is longer than any run of backticks inside it
+  (four round three). Check runs each one.
 - The protected files: each file in `stages/protected-files.md` the issue asks to change, or
   "None".
 - The approach, which files it touches, and which existing code it reuses (found by searching

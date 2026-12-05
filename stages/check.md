@@ -13,14 +13,16 @@ yet) from the run folder (its path is given to you) and check the branch.
 Run the commands `plan.md` names; record one the plan marks "none in this project" as none, not as
 a pass or a failure:
 
-- First, read the gates table and the entries under it. A gate Check cannot run or judge as
-  written (a row naming no id, an id missing from the table or from the entries, an id with two
-  entries, or an entry with no result or no block) is a fault in the plan: stop for the developer,
-  not a fix round.
+- Before anything runs, read the gates table and the entries under it. A row naming no id, a row
+  with a `|` in a cell, an id missing from the table or from the entries, an id with two entries, an
+  entry with no result or no block to run or read (a fenced result needs one after it), or a block
+  that does not close is a fault in the plan: stop for the developer, not a fix round.
 - Each of the plan's gates: run or read each id's check as written and compare it with the result
-  next to that id: for a command, its whole output, error text included, unless the plan asks only
-  that it contains the result or names an exit code; for a reading, what it shows. A point holds
-  only when every check its row names passes.
+  next to that id. Under an id, the last fenced block is the one run or read; an earlier one is the
+  result. For a command, an error it prints (a missing file or ref, an unknown command) fails the
+  check, whatever the entry asks; otherwise compare its whole output, or only that it contains the
+  result where the entry says "contains", or its exit code where the entry names one. For a reading,
+  compare what it shows. A point holds only when every check its row names passes.
 - The full test suite, not only the new tests.
 - The real path, with the result read back from the backend, not the screen. Where there is no
   backend (a docs or skill change), the real path is using it the way its reader or user would; the
@@ -38,7 +40,7 @@ cap of 3 fix rounds; before sending a fourth round back, stop and come to the de
 
 `check.md` in the run folder: each gate and whether its point held, each check under its id, the
 command run, and its result (exit code, counts), the real-path evidence read back, and for each new
-test the break made and the failure it gave.
+test the break made and the failure it gave. If a fault in the plan stopped Check, that fault.
 
 ## Factory gate
 
