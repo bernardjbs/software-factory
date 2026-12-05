@@ -54,8 +54,9 @@ that must not go public, so it stays in the run folder, never in the repo.
 
 ## Factory gate
 
-Stop and show the developer the plan. The developer approves the plan, or sends it back with why;
-sent back, revise it and stop again.
+First read the gates against Check's list of faults in the plan ([`check.md`](check.md)) and fix
+any it finds. Then stop and show the developer the plan. The developer approves the plan, or sends
+it back with why; sent back, revise it and stop again.
 
 Which plans the developer must approve depends on the lane in `intake.md`:
 

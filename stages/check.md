@@ -39,8 +39,8 @@ a pass or a failure:
 
 A failed check goes back to Build as a fix round: append one line to `rounds.md` in the run folder
 (round number, `check`, the reason). Failed checks and change requests share one
-cap of 3 fix rounds; before sending a fourth round back, stop and come to the developer with
-`rounds.md`.
+cap of 3 fix rounds; before sending back a round past the third, stop and come to the developer
+with `rounds.md`, who decides: more rounds, a changed issue, or the run dropped.
 
 ## Produces
 
