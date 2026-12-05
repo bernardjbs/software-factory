@@ -13,10 +13,14 @@ yet) from the run folder (its path is given to you) and check the branch.
 Run the commands `plan.md` names; record one the plan marks "none in this project" as none, not as
 a pass or a failure:
 
-- Each of the plan's gates: run or read each id's check as written, and compare its output (or its
-  exit code, where the plan names that), or what the reading shows, with the result next to that
-  id. A point holds only when every check its row names passes; an id found in only one of the
-  table and the entries under it is a failed check.
+- First, read the gates table and the entries under it. A gate Check cannot run or judge as
+  written (a row naming no id, an id missing from the table or from the entries, an id with two
+  entries, or an entry with no result or no block) is a fault in the plan: stop for the developer,
+  not a fix round.
+- Each of the plan's gates: run or read each id's check as written and compare it with the result
+  next to that id: for a command, its whole output, error text included, unless the plan asks only
+  that it contains the result or names an exit code; for a reading, what it shows. A point holds
+  only when every check its row names passes.
 - The full test suite, not only the new tests.
 - The real path, with the result read back from the backend, not the screen. Where there is no
   backend (a docs or skill change), the real path is using it the way its reader or user would; the

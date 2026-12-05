@@ -1,8 +1,9 @@
 # Plan template
 
 The fixed layout for `plan.md` in the run folder. Plan fills it in; what goes in each part is in
-[`plan.md`](plan.md). Replace each `<…>` with its text, keeping the backticks only round code (a
-command or a result).
+[`plan.md`](plan.md). Replace each `<…>` with its text. The backticks round a placeholder are
+there so GitHub shows it: keep them only round text that must match exactly (a command, its
+output, an exit code).
 
 - [Summary](#summary)
 - [Issue](#issue)
@@ -40,6 +41,12 @@ G2 must show `<what the reading shows>`:
 
 ```
 <what to read>
+```
+
+G3 must exit `<the exit code>`:
+
+```
+<the command to run>
 ```
 
 One entry for each id.
