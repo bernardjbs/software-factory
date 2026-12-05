@@ -97,6 +97,8 @@ change the stage files it follows: [decision 0002](decisions/0002-stage-files-pi
 After a fix round, Review re-reviews what changed since its last review pass, and may skip the two
 Claude reviews: [decision 0004](decisions/0004-fix-round-re-reviews-scoped.md). Only likely-case
 reviewer findings hold the pull request: [decision 0005](decisions/0005-only-likely-case-findings-hold-a-pull-request.md).
+A check with a fixed answer is a script, and the AI judges the rest:
+[decision 0006](decisions/0006-a-check-with-a-fixed-answer-is-a-script.md).
 
 ## How the stages hand over
 

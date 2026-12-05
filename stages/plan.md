@@ -45,6 +45,9 @@ plainly on the surface, with technical depth only where a step needs it, holding
 - How the work will be proved on the real path, read back from the backend. Where there is no
   backend (a docs or skill change), name how it will be used the way its reader or user would.
 
+Then read the gates against Check's list of faults in the plan ([`check.md`](check.md)) and fix any
+it finds; again after each revision.
+
 ## Produces
 
 `plan.md` in the run folder, laid out as [`plan-template.md`](plan-template.md) with every heading
@@ -54,8 +57,8 @@ that must not go public, so it stays in the run folder, never in the repo.
 
 ## Factory gate
 
-Stop and show the developer the plan. The developer approves the plan, or sends it back with why;
-sent back, revise it and stop again.
+Stop and show the developer the plan. The developer approves the plan, or sends
+it back with why; sent back, revise it and stop again.
 
 Which plans the developer must approve depends on the lane in `intake.md`:
 
