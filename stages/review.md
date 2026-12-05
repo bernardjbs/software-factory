@@ -51,14 +51,17 @@ path is given to you), then:
     request) and the tokens used, as the runner reports them ("not reported" where it gives none);
     a skipped review is recorded as skipped, with the paths, there and in the pull request's "What
     the reviewers found".
-- Label each finding: **likely case** (it changes what the change does in a case that will come
-  up), **event** (real only once something happens; name it) or **cosmetic**. Only likely-case
-  findings go back as a change request, and the reviews pass when none is left. The others do not
-  hold the pull request: record them, labelled, in `review.md` and the pull request's "What the
-  reviewers found", for the developer.
+- Each reviewer is asked to label each finding: **likely case** (it changes what the change does,
+  or what a check or test proves, in a case that will come up), **event** (real only once something
+  happens; name it) or **cosmetic**. A finding that fits two labels takes the higher, and every
+  `/security-review` finding is a likely case. The runner labels any finding left unlabelled and may
+  raise a label, never lower one. Only likely-case findings go back as a change request, and the
+  reviews pass when none is left. The others do not hold the pull request: record each, labelled,
+  as "not fixed: for the developer", in `review.md` and the pull request's "What the reviewers
+  found".
 - Failed checks and reviewer change requests share one cap of 3 fix rounds, counted across Build,
-  Check and Review. Each round goes back to Build: first check the whole of each file a finding
-  touches, and the pull request's description, for the same kind of problem, and put every instance
+  Check and Review. Each round goes back to Build: first check the whole of each file a likely-case
+  finding touches, and the pull request's description, for the same kind of problem, and put every instance
   in the change request; then write the change request to `review.md` and put a ready pull request
   back to draft, then append one line to `rounds.md` in the run folder (round number, `review`, the
   reason). Before sending a fourth round back, stop and come to the developer with `rounds.md`.
@@ -83,7 +86,7 @@ gitleaks and the independent reviewer, which run on every round, are there to ca
 ## Produces
 
 `review.md` in the run folder: the issue number, the developer's word on each push, the pull request
-link, each reviewer's findings and how each was resolved, each change request sent back, the fix
+link, each reviewer's findings with their labels and how each was resolved, each change request sent back, the fix
 rounds used, the branch tip each review pass reviewed, for each fix-round review the reviewer (or
 that it was skipped), what it covered and the tokens used, the decisions proposed, and Build's notes
 for the developer from `build.md`. The same findings go in the pull request's "What the reviewers

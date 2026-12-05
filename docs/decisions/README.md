@@ -79,3 +79,4 @@ carries both.
 | [0002](0002-stage-files-pinned-per-run.md) | Stage files pinned per run | Security | proposed |
 | [0003](0003-factory-gate-and-gate.md) | Factory gate and gate | Workflow | proposed |
 | [0004](0004-fix-round-re-reviews-scoped.md) | Fix-round re-reviews are scoped | Quality | proposed |
+| [0005](0005-only-likely-case-findings-hold-a-pull-request.md) | Only likely-case findings hold a pull request | Quality | proposed |
