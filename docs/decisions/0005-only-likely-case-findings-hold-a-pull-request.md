@@ -3,7 +3,7 @@
 - Status: proposed
 - Area: Quality
 - Issue: none (the developer's own change, after issue 19's review pass 2)
-- Pull request: https://github.com/bernardjbs/software-factory/pull/21, https://github.com/bernardjbs/software-factory/pull/22, https://github.com/bernardjbs/software-factory/pull/23
+- Pull request: https://github.com/bernardjbs/software-factory/pull/21, https://github.com/bernardjbs/software-factory/pull/22, https://github.com/bernardjbs/software-factory/pull/23, https://github.com/bernardjbs/software-factory/pull/26
 
 ## Context
 Every reviewer finding went back to Build as a fix round, whatever its kind, and every round spends
@@ -15,16 +15,21 @@ findings by kind and let only some hold the pull request.
 
 ## Decision
 Each finding is labelled likely case (it changes what the change does, or what a check or test
-proves, in a case that will come up), event (real only once something happens, which it names) or
-cosmetic; a likely case names a run that will hit it, as plain inputs or steps, and one that names
-none is an event (applying that test is not lowering a label). Reviewers label their own findings; a
-finding that fits two takes the higher, every `/security-review` finding is a likely case, and the
-runner may raise a label but never lower one. Only likely-case findings go back as a change request;
-the reviews pass when none is left. The rest are recorded, labelled, as "not fixed: for the
-developer", in `review.md` and the pull request. A fix round also checks its new text against the
-rest of each file it changes, every file that names or uses it and every file a search for its
-changed terms finds, fixing a contradiction in its own files and noting one elsewhere for Review; it
-runs no tidy-up, only a re-wrap of text. After 3 rounds, if every point Check proves held and no
+proves, in a case shown to happen), event (real only once something happens, which it names) or
+cosmetic; a likely case is shown: the reviewer, or the runner raising it, runs a test, a command or
+a reproduction against the branch with a real input (one the project has, such as its code, data,
+examples or a run's plan, or one a real caller's code lets in; a form a stage file's wording allows
+counts only when a stage file, the plan template or a plan uses it), and one argued only from an
+input written for the review is an event (applying that test is not lowering a label). A wording
+fault in a stage file is shown by a run that misread it or by two stage texts that contradict each
+other; a possible misreading alone is an event. Reviewers label their own findings; a finding that
+fits two takes the higher, every `/security-review` finding is a likely case, and the runner may
+raise a label but never lower one. Only likely-case findings go back as a change request; the
+reviews pass when none is left. The rest are recorded, labelled, as "not fixed: for the developer",
+in `review.md` and the pull request. A fix round also checks its new text against the rest of each
+file it changes, every file that names or uses it and every file a search for its changed terms
+finds, fixing a contradiction in its own files and noting one elsewhere for Review; it runs no
+tidy-up, only a re-wrap of text. After 3 rounds, if every point Check proves held and no
 `/security-review` finding is left, one last round fixes the likely cases whose fix is known and the
 rest are recorded; after it the reviews pass, recording what they find, unless a `/security-review`
 finding is left. Otherwise the developer decides at the cap: more rounds, a changed issue, or the
@@ -40,4 +45,9 @@ likely case, so the label now needs a named run; a tidy-up that widened a fix th
 pass's main finding. Amended after issue 19 merged (six rounds): tidy-up edits caused 6 of its 21
 likely-case findings, 5 of them on fix rounds, at about 190k tokens a round, so fix rounds run none;
 and each round past the cap found new edge cases in rule text, so 3 rounds are followed by one last
-round for known fixes.
+round for known fixes. Amended after issue 24 merged: in issues 19 and 24 every acceptance point
+held at the first Check, yet 9 of their 10 rounds came from review findings, because a named run
+could be made up; of issue 24's 15 likely-case findings, 7 used an input written for the review and
+4 a real one. A likely case is now shown on a real input, as hosted AI review (a verification step,
+evidence for each claim) and human review (optional nits) both do; issue 24 would have taken 2
+rounds, not 4.
