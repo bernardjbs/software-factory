@@ -12,8 +12,8 @@ plainly on the surface, with technical depth only where a step needs it, holding
 
 - A summary: in a few plain sentences, what the issue asks, what will change, and how it is proved.
 - The gates, as a table in plain words: each of the issue's "Done when" points (never narrower than
-  the issue's), then the check that proves it, with an id (G1, G2 and so on); a point may need more
-  than one, named in the same row. Each row is one line with no `|` in either cell; it holds a
+  the issue's point), then the check that proves it, with an id (G1, G2 and so on); a point may need
+  more than one, named in the same row. Each row is one line with no `|` in either cell; it holds a
   command only where the issue's point does, naming one that holds `|` in words. Under the table,
   one entry for each id, opening with how Check compares and the result: "must print" and the whole
   output, warnings and errors included ("must print nothing" where it prints none, never over a
@@ -23,8 +23,7 @@ plainly on the surface, with technical depth only where a step needs it, holding
   or holding a backtick, goes in a fenced block of its own. Then a fenced block holding only the
   whole command to run, or what to read. Every fence is longer than any run of backticks inside it
   (four round three). Check runs each one.
-- The protected files: each file in `stages/protected-files.md` the issue asks to change, or
-  "None".
+- The protected files: each file in `stages/protected-files.md` the issue asks to change.
 - The approach, which files it touches, and which existing code it reuses (found by searching
   first).
 - The tests:
@@ -57,10 +56,11 @@ Fix what it refuses, and run it again after each revision, until it exits 0.
 
 ## Produces
 
-`plan.md` in the run folder, laid out as [`plan-template.md`](plan-template.md) with every heading
-kept ("None" where a part is empty): the issue number and title and the confirmed lane (from
-`intake.md`), the plan above, and the developer's verdict with its reason. Plans can hold detail
-that must not go public, so it stays in the run folder, never in the repo.
+The run's `plan.md`, in the run folder, laid out as `stages/plan-template.md` with every heading
+kept ("None" where a part is empty, except the Verdict, filled at the factory gate): the issue
+number and title and the confirmed lane (from `intake.md`), the plan above, and the developer's
+verdict with its reason. Plans can hold detail that must not go public, so it stays in the run
+folder, never in the repo.
 
 ## Factory gate
 

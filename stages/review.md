@@ -15,18 +15,17 @@ path is given to you), then:
 - Before every push, stop at the factory gate (below). Write the developer's word to `review.md`.
 - Check that the decision files (in the decisions folder the project's `CLAUDE.md` names) and the
   docs page `plan.md` names are on the branch; a missing one is a fix round.
-- Open a draft pull request (on a later pass, update it, correcting what the latest round's notes in
-  `build.md` list as stale in its description) whose top follows the fixed layout in
-  `stages/pr-template.md`: flags (protected files with reason and impact, changed existing tests
-  with why, new packages), what the issue asked and what changed, what was checked, decisions this
-  change makes that the issue did not ask for, what the reviewers found and how each was resolved;
-  then the full diff. Add the pull request's link, if absent, to the `Pull request:` line of each
-  decision file the change adds or amends (a status change included), run `gitleaks git --staged`
-  before that commit, and list the commit in `review.md`; it is pushed like any other. A file listed
-  in `stages/protected-files.md` that the change touches is audited by the independent reviewer in
-  the review pass and named under Flags, negative impact first.
-- A leak `gitleaks` reports stops the commit and the run: stop for the developer with the report.
-  Never remove the secret and retry; only the developer can tell whether it must be rotated.
+- Open a draft pull request (on a later pass, update it, correcting what the notes in `build.md` of
+  every round since the last review pass list as stale in its description) whose top follows the
+  fixed layout in `stages/pr-template.md`: flags (protected files with reason and impact, changed
+  existing tests with why, new packages), what the issue asked and what changed, what was checked,
+  decisions this change makes that the issue did not ask for, what the reviewers found and how each
+  was resolved; then the full diff. Add the pull request's link, if absent, to the `Pull request:`
+  line of each decision file the change adds or amends (a status change included), run `gitleaks git
+  --staged` before that commit, and list the commit in `review.md`; it is pushed like any other. A
+  file listed in `stages/protected-files.md` that the change touches is audited by the independent
+  reviewer in the review pass and named under Flags, negative impact first.
+- A leak `gitleaks` reports stops the commit and the run, as `stages/build.md` says.
 - Run the reviews on the draft, in parallel: all three are read-only and need nothing from each
   other. `/code-review` and `/security-review` each run in a fresh agent given only its target and
   the labelling rule below, never a fork of the runner's session, which would carry the whole
@@ -49,25 +48,24 @@ path is given to you), then:
     is given the diff's range as its target, or runs on the whole pull request if it takes none.
   - Either way, the independent reviewer is also given the change requests sent back by the last
     review pass and since, to confirm fixed, and asked to look for any leaked secret.
-  - For each review, `review.md` records the reviewer, what it covered (the paths, or the whole pull
-    request) and the tokens used, as the runner reports them ("not reported" where it gives none);
-    a skipped review is recorded as skipped, with the paths, there and in the pull request's "What
-    the reviewers found".
+  - Record each review in `review.md` as Produces lists, and a skipped one in the pull request's
+    "What the reviewers found" too.
 - Each reviewer is asked to label each finding: **likely case** (it changes what the change does, or
   what a check or test proves, in a case shown to happen), **event** (real only once something
   happens; name it) or **cosmetic**. A finding is a likely case only when the reviewer, or the
   runner raising it, shows the change handling a real input wrongly, with a test, a command or a
-  reproduction against the branch. A real input is one the project has (its code, data or examples,
-  or a past or current run's plan) or one a real caller's code lets in. A stage file's wording is
-  not code: a form it allows counts only when a stage file, the plan template or a plan uses it. A
-  wording fault in a stage file is shown by a run record where a run misread it, or by two stage
-  texts that say opposite things, both quoted; a possible misreading alone is an event. One argued
-  only from an input written for the review is an event, and applying that test is not lowering a
-  label. A finding that fits two labels takes the higher, and every `/security-review` finding is a
-  likely case, shown or not. The runner labels any finding left unlabelled and may raise a label,
-  never lower one. Only likely-case findings go back as a change request, and the reviews pass when
-  none is left. The others do not hold the pull request: record each, labelled, as "not fixed: for
-  the developer", in `review.md` and the pull request's "What the reviewers found".
+  reproduction against the branch (for a stage file's wording, see below). A real input is one the
+  project has (its code, data or examples, or a past or current run's plan) or one a real caller's
+  code lets in. A stage file's wording is not code: a form it allows counts only when a stage file,
+  the plan template or a plan uses it. A wording fault in a stage file is shown by a run record
+  where a run misread it, or by two stage texts that say opposite things, both quoted; a possible
+  misreading alone is an event. One argued only from an input written for the review is an event,
+  and applying that test is not lowering a label. A finding that fits two labels takes the higher,
+  and every `/security-review` finding is a likely case, shown or not. The runner labels any finding
+  left unlabelled and may raise a label, never lower one. Only likely-case findings go back as a
+  change request, and the reviews pass when none is left. The others do not hold the pull request:
+  record each, labelled, as "not fixed: for the developer", in `review.md` and the pull request's
+  "What the reviewers found".
 - Failed checks and reviewer change requests share one cap of 3 fix rounds, counted across Build,
   Check and Review. Each round goes back to Build: first check the whole of each file a likely-case
   finding touches, and the pull request's description, for the same kind of problem, and put every
@@ -104,8 +102,10 @@ gitleaks and the independent reviewer, which run on every round, are there to ca
 
 `review.md` in the run folder: the issue number, the developer's word on each push, the pull request
 link, each reviewer's findings with their labels and how each was resolved, each change request sent
-back, the fix rounds used, the branch tip each review pass reviewed, for each fix-round review the
-reviewer (or that it was skipped), what it covered and the tokens used, the decisions proposed, and
+back, the fix rounds used, the branch tip each review pass reviewed, for each review the reviewer,
+what it covered (the paths, or the whole pull request) and the tokens used as the runner reports
+them ("not reported" where it gives none), or that it was skipped with the paths, the decisions
+proposed, and
 Build's notes for the developer from `build.md`. The same findings go in the pull request's "What
 the reviewers found".
 
@@ -116,7 +116,8 @@ Two stops for the developer:
 1. Before every push, fix-round pushes included (until the push script exists): the developer's
    word to push, or no. On a no, stop for the developer; the pass ends `rejected` (see Run log).
 2. After the reviews pass: the pull request is marked ready and the developer reviews it: a go
-   moves the run to Merge; a change request is a fix round, sent back to Build like a reviewer's.
+   moves the run to Merge; a change request is written to `review.md` and is a fix round, sent back
+   to Build like a reviewer's.
 
 ## Run log
 

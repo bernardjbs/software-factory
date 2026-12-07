@@ -6,7 +6,8 @@
 //
 // An entry opens `G<n> must print`, `must contain`, `must exit` or `must show`, then its result: words or a
 // code span on that line, or a fenced block after it ("must print nothing" takes none). Then one fenced block
-// to run or read; a fenced result comes before it. What a check proves is not judged here.
+// to run or read; a fenced result comes before it. What a check proves is not judged here, except by
+// the silent-command rule below, its one judgement.
 // Exit 0 and no output when every entry passes, 1 with one line per fault, 2 on bad use.
 import { readFileSync } from 'node:fs';
 
@@ -65,7 +66,7 @@ const FORMS = ['print', 'contain', 'exit', 'show'];
 const FORM = new RegExp(`^must (${FORMS.join('|')})\\b\\s*(.*)$`);
 // The one rule that reads a command, not the layout: "must print nothing" cannot fail over a command
 // that prints nothing whether it passes or fails. It refuses only a block that is one simple command
-// (comments dropped; with its quoted text blanked, no `;`, `&`, `|`, `\`, backtick, bracket or brace)
+// (comments dropped; with its quoted text blanked, no `;`, `&`, `|`, `\`, backtick, parenthesis or brace)
 // starting with one of the commands below, after any `VAR=value`, `!` or path. Anything compound is
 // left to the AI and the reviewers.
 const SILENT = new RegExp('^(\\w+=\\S*\\s+)*(!\\s*)?(\\S*/)?(' + [
@@ -75,9 +76,9 @@ const SILENT = new RegExp('^(\\w+=\\S*\\s+)*(!\\s*)?(\\S*/)?(' + [
   'git\\s+(-C\\s+\\S+\\s+|--no-pager\\s+)*diff\\b.*\\s--quiet\\b',
 ].join('|') + ')');
 const silentBlock = body => {
-  const lines = body.map(l => l.trim()).filter(l => l && !l.startsWith('#'));
-  if (lines.length !== 1) return false;
-  const bare = lines[0].replace(/'[^']*'|"(\\.|[^"\\])*"/g, "''").replace(/(^|\s)#.*$/, '').trim();
+  const cmds = body.map(l => l.trim()).filter(l => l && !l.startsWith('#'));
+  if (cmds.length !== 1) return false;
+  const bare = cmds[0].replace(/'[^']*'|"(\\.|[^"\\])*"/g, "''").replace(/(^|\s)#.*$/, '').trim();
   return !/[;&|\\`(){}]/.test(bare) && SILENT.test(bare);
 };
 

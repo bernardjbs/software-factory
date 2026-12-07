@@ -33,8 +33,8 @@ Check, then Review again. Also read `build.md` for the branch, `rounds.md`, and 
 whole of each file the failed check or a finding in the change request touches for the same kind of
 problem, statement by statement, and write it to `audit-round<n>.md` in the run folder (each
 statement, its status and the evidence; "no file touched" when the cause touches none); then fix
-every instance in that round. A fix round runs no tidy-up, only a re-wrap of text. Before the
-round's commit, check the round's new text the same way, and against the rest of each file it
+every instance in that round. A fix round runs no tidy-up, only a re-wrap of text. Before each of
+the round's commits, check the round's new text the same way, and against the rest of each file it
 changes, every file that names or uses what it changes, and every file a search for its changed
 terms finds (the words of a rule, a function's or value's name), for anything it now contradicts:
 fix that in the round's own files, then check those fixes the same way until none is found; one in

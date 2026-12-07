@@ -20,5 +20,6 @@ and a resume reuses it. A failed fetch stops the run. The developer re-pins by d
 ## Consequences
 A run cannot weaken its stage files: an edit to one on its branch or in the working tree is never
 read. A stage file fixed on `main` reaches a running issue only when the developer re-pins. The pin
-covers `stages/` only: the skill and the reviewer load from the session's checkout, so they are
+covers `stages/` and the plan checker (`tools/plan-check/check.mjs`, read from the same commit)
+only: the skill and the reviewer load from the session's checkout, so they are
 [protected files](../../stages/protected-files.md) instead.

@@ -43,6 +43,8 @@ grep from the repo root. It is not a licence to write.
   brief appears to invite.
 - **A permission prompt means you have left your brief.** Stop and report it. Never reroute via a
   CLI equivalent.
+- **Run every probe under a time limit** (`perl -e 'alarm 120; exec @ARGV' <cmd>`; this Mac has no
+  `timeout`): a hung probe may not be killable, since `kill` can be denied.
 
 ## How to review
 
