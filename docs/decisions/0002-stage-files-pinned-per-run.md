@@ -3,7 +3,7 @@
 - Status: proposed
 - Area: Security
 - Issue: none: built from the factory-cycle design
-- Pull request: https://github.com/bernardjbs/software-factory/pull/4
+- Pull request: https://github.com/bernardjbs/software-factory/pull/4, https://github.com/bernardjbs/software-factory/pull/28
 
 ## Context
 The stage files are a run's instructions. A run that read them from its own branch, the working
