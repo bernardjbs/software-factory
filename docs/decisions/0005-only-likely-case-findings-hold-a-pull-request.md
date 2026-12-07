@@ -16,8 +16,10 @@ findings by kind and let only some hold the pull request.
 ## Decision
 Each finding is labelled likely case (it changes what the change does, or what a check or test
 proves, in a case that will come up), event (real only once something happens, which it names) or
-cosmetic; a likely case names a run that will hit it, as plain inputs or steps, and one that names
-none is an event (applying that test is not lowering a label). Reviewers label their own findings; a
+cosmetic; a likely case is shown: the reviewer runs a test, a command or a reproduction on the
+branch with a real input (one the project has, such as its code, data, examples or a run's plan, or
+one a real caller's code lets in), and one argued only from an input written for the review is an
+event (applying that test is not lowering a label). Reviewers label their own findings; a
 finding that fits two takes the higher, every `/security-review` finding is a likely case, and the
 runner may raise a label but never lower one. Only likely-case findings go back as a change request;
 the reviews pass when none is left. The rest are recorded, labelled, as "not fixed: for the
@@ -40,4 +42,9 @@ likely case, so the label now needs a named run; a tidy-up that widened a fix th
 pass's main finding. Amended after issue 19 merged (six rounds): tidy-up edits caused 6 of its 21
 likely-case findings, 5 of them on fix rounds, at about 190k tokens a round, so fix rounds run none;
 and each round past the cap found new edge cases in rule text, so 3 rounds are followed by one last
-round for known fixes.
+round for known fixes. Amended after issue 24 merged: in issues 19 and 24 every acceptance point
+held at the first Check, yet 9 of their 10 rounds came from review findings, because a named run
+could be made up; of issue 24's 15 likely-case findings, 7 used an input written for the review and
+4 a real one. A likely case is now shown on a real input, as hosted AI review (a verification step,
+evidence for each claim) and human review (optional nits) both do; issue 24 would have taken 2
+rounds, not 4.
