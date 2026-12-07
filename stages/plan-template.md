@@ -1,7 +1,7 @@
 # Plan template
 
-The fixed layout for `plan.md` in the run folder. Plan fills it in; what goes in each part is in
-[`plan.md`](plan.md). Replace each `<…>` with its text. The backticks round a placeholder are
+The fixed layout for the run's `plan.md`, in the run folder. Plan fills it in; what goes in each
+part is in `stages/plan.md`. Replace each `<…>` with its text. The backticks round a placeholder are
 there so GitHub shows it: keep them only round text that must match exactly (a command, its
 output, an exit code).
 
@@ -26,7 +26,7 @@ A few plain sentences.
 
 ## Gates
 
-| Point, in plain words | Check that proves it, in plain words |
+| Point | Check that proves it |
 |---|---|
 | `<a "Done when" point>` | G1: `<what the check shows>` |
 | `<a point with two checks>` | G2: `<what the first shows>`; G3: `<what the second shows>` |
@@ -62,8 +62,8 @@ G4 must print:
 
 One entry for each id. Where the output changes between runs, such as timings, write "must contain"
 in place of "must print"; where the command prints nothing, write "must print nothing", with no
-result. A command that prints nothing whether it passes or fails (`test`, `grep -q`, `git diff
---quiet`) proves nothing there: write "must exit" instead.
+result. A command that prints nothing whether it passes or fails (`test`, `grep -q`,
+`git diff --quiet`) proves nothing there: write "must exit" instead.
 
 ## Protected files
 
@@ -75,7 +75,8 @@ The approach, the files it touches and the existing code it reuses.
 
 ## Tests
 
-The tests that already cover the changed files, then each test to write.
+The tests that already cover the changed files, then each test to write: e2e integration tests
+mostly, unit tests only for pure logic, as `stages/plan.md` describes.
 
 ## Commands
 

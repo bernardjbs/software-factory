@@ -1,7 +1,7 @@
 # software-factory
 
-An AI software factory for a solo developer: it takes a GitHub issue labelled `ready` to a reviewed
-pull request.
+An AI software factory for a solo developer: it will take a GitHub issue labelled `ready` to a
+reviewed pull request.
 
 - **The project plan is not here.** It lives outside this repo. Read it there and never copy it in,
   so there is one project plan.

@@ -31,7 +31,7 @@ The developer reads this before the diff, so it must scan in seconds:
 
 ## What the issue asked
 
-Closes #<issue>. The issue's ask in a sentence or two.
+Closes `#<issue>`. The issue's ask in a sentence or two.
 
 ## What changed
 
@@ -39,8 +39,9 @@ What the change does, file by file where it helps.
 
 ## What was checked
 
-The full test suite, the real path (read back from the backend, or used the way its reader or user
-would), each new test broken on purpose, types and lint: the command and result for each.
+Each of the plan's gates and whether its point held; then the full test suite, the real path (read
+back from the backend, or used the way its reader or user would), each new test broken on purpose,
+types and lint: the command and result for each.
 
 ## Decisions
 

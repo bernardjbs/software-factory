@@ -18,16 +18,16 @@ flagged at the top of the pull request. Merging the pull request accepts it.
 
 ## Writing a decision
 
-Name the file with the next number and a short slug: `0001-run-log-storage.md`. Start it with this
+Name the file with the next number and a short slug: `<number>-<slug>.md`. Start it with this
 header, then three short sections:
 
 ```markdown
-# 0001 · Run log storage
+# <number> · <title>
 
 - Status: proposed | accepted | replaced by [0009](0009-....md)
-- Area: Runtime
-- Issue: https://github.com/bernardjbs/software-factory/issues/12 (then each amending issue's link)
-- Pull request: https://github.com/bernardjbs/software-factory/pull/14 (then each amending pull request's link)
+- Area: <area>
+- Issue: https://github.com/bernardjbs/software-factory/issues/<issue>
+- Pull request: https://github.com/bernardjbs/software-factory/pull/<pull request>
 - Replaces: [0004](0004-....md) (only if it does)
 
 ## Context

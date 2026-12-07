@@ -14,7 +14,7 @@ On a pass after a fix round, first check the run folder holds that round's `audi
 with none, send it back to Build as the same round, with no new line in `rounds.md` and no run-log
 round; a second miss stops for the developer.
 
-Run the commands `plan.md` names; record one the plan marks "none in this project" as none, not as
+Run the checks `plan.md` names; record one the plan marks "none in this project" as none, not as
 a pass or a failure:
 
 - Before anything runs, run the plan checker on the run's `plan.md` from the commit in
