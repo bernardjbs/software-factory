@@ -55,15 +55,19 @@ path is given to you), then:
     the reviewers found".
 - Each reviewer is asked to label each finding: **likely case** (it changes what the change does, or
   what a check or test proves, in a case shown to happen), **event** (real only once something
-  happens; name it) or **cosmetic**. A finding is a likely case only when the reviewer shows the
-  change handling a real input wrongly, with a test, a command or a reproduction on the branch. A
-  real input is one the project has (its code, data or examples, or a past or current run's plan)
-  or one a real caller's code lets in. One argued only from an input written for the review is an
-  event, and applying that test is not lowering a label. A finding that fits two labels takes the
-  higher, and every `/security-review` finding is a likely case, shown or not. The runner labels any
-  finding left unlabelled and may raise a label, never lower one. Only likely-case findings go back
-  as a change request, and the reviews pass when none is left. The others do not hold the pull request: record each, labelled, as
-  "not fixed: for the developer", in `review.md` and the pull request's "What the reviewers found".
+  happens; name it) or **cosmetic**. A finding is a likely case only when the reviewer, or the
+  runner raising it, shows the change handling a real input wrongly, with a test, a command or a
+  reproduction against the branch. A real input is one the project has (its code, data or examples,
+  or a past or current run's plan) or one a real caller's code lets in. A stage file's wording is
+  not code: a form it allows counts only when a stage file, the plan template or a plan uses it. A
+  wording fault in a stage file is shown by a run record where a run misread it, or by two stage
+  texts that say opposite things, both quoted; a possible misreading alone is an event. One argued
+  only from an input written for the review is an event, and applying that test is not lowering a
+  label. A finding that fits two labels takes the higher, and every `/security-review` finding is a
+  likely case, shown or not. The runner labels any finding left unlabelled and may raise a label,
+  never lower one. Only likely-case findings go back as a change request, and the reviews pass when
+  none is left. The others do not hold the pull request: record each, labelled, as "not fixed: for
+  the developer", in `review.md` and the pull request's "What the reviewers found".
 - Failed checks and reviewer change requests share one cap of 3 fix rounds, counted across Build,
   Check and Review. Each round goes back to Build: first check the whole of each file a likely-case
   finding touches, and the pull request's description, for the same kind of problem, and put every
