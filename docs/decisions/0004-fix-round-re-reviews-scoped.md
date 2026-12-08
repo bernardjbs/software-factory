@@ -2,7 +2,7 @@
 
 - Status: proposed
 - Area: Quality
-- Issue: https://github.com/bernardjbs/software-factory/issues/11, https://github.com/bernardjbs/software-factory/issues/17
+- Issue: https://github.com/bernardjbs/software-factory/issues/11, https://github.com/bernardjbs/software-factory/issues/17, none (the developer's own change, decision 0009)
 - Pull request: https://github.com/bernardjbs/software-factory/pull/16, https://github.com/bernardjbs/software-factory/pull/18, https://github.com/bernardjbs/software-factory/pull/<pull request>
 
 ## Context
