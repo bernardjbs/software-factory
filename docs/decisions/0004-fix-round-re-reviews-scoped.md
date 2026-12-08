@@ -16,11 +16,12 @@ after wording rounds.
 
 ## Decision
 The first review pass is unchanged and always covers the whole pull request. Each review pass
-records the branch tip it reviewed. After a fix round that follows one, the reviews cover the diff
-since the last review pass's tip: the independent reviewer gets its usual brief with that diff in
-place of the whole branch's. `/code-review` is skipped only when every changed path, renames counted
-at both ends, is on Review's skip list; when it runs and cannot be given the range, it runs on the
-whole pull request. `/security-review` runs once, on the final pull request, as decision
+records the branch tip it reviewed. After a fix round that follows one, the independent reviewer and
+`/code-review` cover the diff since the last review pass's tip: the independent reviewer gets its
+usual brief with that diff in place of the whole branch's. `/code-review` is skipped only when every
+changed path, renames counted at both ends, is on Review's skip list; when it runs and cannot be
+given the range, it runs on the whole pull request. `/security-review` runs on the whole pull
+request after the other two pass, as decision
 [0009](0009-the-security-review-runs-once-on-the-final-pull-request.md) says. An empty diff, or a
 tip lost to a rebase, means a full pass. Either way, the independent reviewer also confirms that the
 change requests sent back by the last review pass and since are fixed. A path joins only with a

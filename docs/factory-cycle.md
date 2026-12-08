@@ -96,8 +96,8 @@ change the stage files it follows: [decision 0002](decisions/0002-stage-files-pi
 
 After a fix round, Review re-reviews what changed since its last review pass, and skips
 `/code-review` when every changed path is on the skip list: [decision
-0004](decisions/0004-fix-round-re-reviews-scoped.md). The security review runs once, on the whole
-pull request, after the other two pass: [decision
+0004](decisions/0004-fix-round-re-reviews-scoped.md). The security review runs on the whole pull
+request after the other two pass, and again after any later fix round: [decision
 0009](decisions/0009-the-security-review-runs-once-on-the-final-pull-request.md). Only likely-case
 reviewer findings hold the pull request: [decision
 0005](decisions/0005-only-likely-case-findings-hold-a-pull-request.md). A check with a fixed answer

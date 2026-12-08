@@ -33,8 +33,8 @@ path is given to you), then:
 - Once they pass, run a security review (`/security-review`) on the whole pull request, on every
   pull request, so it sees exactly what will merge. Its findings go back as a fix round like any
   other. After any later fix round (a reviewer's, the security review's or the developer's), it runs
-  again on the whole pull request once the other two pass. The reviews pass only when it has run on
-  the pull request as it stands and found nothing.
+  again on the whole pull request once the other two pass (a skipped `/code-review` counts as
+  passed). The reviews pass only when it has run on the pull request as it stands and found nothing.
 - `/code-review` and `/security-review` each run in a fresh agent given only its target and the
   labelling rule below, never a fork of the runner's session, which would carry the whole session's
   tokens.
@@ -68,7 +68,8 @@ path is given to you), then:
   and applying that test is not lowering a label. A finding that fits two labels takes the higher,
   and every `/security-review` finding is a likely case, shown or not. The runner labels any finding
   left unlabelled and may raise a label, never lower one. Only likely-case findings go back as a
-  change request, and the reviews pass when none is left. The others do not hold the pull request:
+  change request, and the reviews pass when none is left and the security review has run as above
+  and found nothing. The others do not hold the pull request:
   record each, labelled, as "not fixed: for the developer", in `review.md` and the pull request's
   "What the reviewers found".
 - Failed checks and reviewer change requests share one cap of 3 fix rounds, counted across Build,
@@ -79,12 +80,12 @@ path is given to you), then:
   `review`, the reason). When `rounds.md` holds 3 rounds, every point in `check.md` held and no
   `/security-review` finding is left: send one last round for the likely-case findings whose fix is
   known, its `rounds.md` reason starting "last round", and record the rest as "not fixed: for the
-  developer"; if none has a known fix, record them all and run the security review. The pass after
-  the last round records what the independent reviewer and `/code-review` find the same way, then
-  runs the security review; the reviews pass unless it finds something. Otherwise, before sending
-  back a round past the third, stop and come to the developer with `rounds.md`, who decides: more
-  rounds, a changed issue, or the run dropped. Write the ruling to `rounds.md`, with the rounds it
-  allows; send those without stopping again.
+  developer"; if none has a known fix, record them all and run the security review; the reviews pass
+  unless it finds something. The pass after the last round records what the independent reviewer and
+  `/code-review` find the same way, then runs the security review; the reviews pass unless it finds
+  something. Otherwise, before sending back a round past the third, stop and come to the developer
+  with `rounds.md`, who decides: more rounds, a changed issue, or the run dropped. Write the ruling
+  to `rounds.md`, with the rounds it allows; send those without stopping again.
 - When the reviews pass, mark the pull request ready and stop at the factory gate (below).
 
 ## Skip list
@@ -107,11 +108,11 @@ gitleaks and the independent reviewer, which run on every round, are there to ca
 `review.md` in the run folder: the issue number, the developer's word on each push, the pull request
 link, each reviewer's findings with their labels and how each was resolved, each change request sent
 back, the fix rounds used, the branch tip each review pass reviewed, for each fix-round review the
-reviewer (or that it was skipped, with the paths), whether the security review ran in each pass
-(where it did not, that the other two had not passed), what it covered (the paths, or the whole pull
-request) and the tokens used as the runner reports them ("not reported" where it gives none), the
-decisions proposed, and Build's notes for the developer from `build.md`. The same findings go in the
-pull request's "What the reviewers found".
+reviewer (or that it was skipped, with the paths), what it covered (the paths, or the whole pull
+request) and the tokens used as the runner reports them ("not reported" where it gives none),
+whether the security review ran in each pass (where it did not, that the other two had not passed),
+the decisions proposed, and Build's notes for the developer from `build.md`. The same findings go in
+the pull request's "What the reviewers found".
 
 ## Factory gate
 
