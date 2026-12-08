@@ -94,10 +94,14 @@ Three more files in `stages/` are read by the stages: the
 A run reads its stage files from one commit of `main`, pinned when the run starts, so it cannot
 change the stage files it follows: [decision 0002](decisions/0002-stage-files-pinned-per-run.md).
 
+A run edits a protected file only when its plan lists it: [decision
+0007](decisions/0007-protected-file-edits-follow-the-plans-list.md). Plan works out the tests a
+change needs from its own list: [decision 0008](decisions/0008-plan-finds-its-own-tests.md).
+
 After a fix round, Review re-reviews what changed since its last review pass, and skips
-`/code-review` when every changed path is on the skip list: [decision
-0004](decisions/0004-fix-round-re-reviews-scoped.md). The security review runs on the whole pull
-request after the other two pass, and again after any later fix round: [decision
+`/code-review` when the list of changed paths is not empty and every path on it is on the skip
+list: [decision 0004](decisions/0004-fix-round-re-reviews-scoped.md). The security review runs on
+the whole pull request after the other two pass, and again after any later fix round: [decision
 0009](decisions/0009-the-security-review-runs-once-on-the-final-pull-request.md). Only likely-case
 reviewer findings hold the pull request: [decision
 0005](decisions/0005-only-likely-case-findings-hold-a-pull-request.md). A check with a fixed answer
