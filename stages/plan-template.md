@@ -75,8 +75,7 @@ The approach, the files it touches and the existing code it reuses.
 
 ## Tests
 
-The tests that already cover the changed files, then each test to write: e2e integration tests
-mostly, unit tests only for pure logic, as `stages/plan.md` describes.
+The tests, listed as the tests bullet in `stages/plan.md` describes.
 
 ## Commands
 
