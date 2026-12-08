@@ -47,12 +47,12 @@ plainly on the surface, with technical depth only where a step needs it, holding
     "new, because nothing covers this";
   - each test names the breakage that must make it fail;
   - two tests naming the same breakage means one goes;
-  - a check that every goal, rule and failure has a test;
+  - the test list ends with a check that every goal, rule and failure has a test;
   - a refactor needs no new tests: the existing ones should pass unchanged, and if they cannot, the
     plan says the behaviour changes;
   - a change with no code to test (docs, a skill, settings) names no new tests and says why, since
-    the lines on goals, failures, faking and testing from outside apply only where there is code;
-    the real path proves it.
+    the lines from what the change takes in to the check that ends the test list apply only where
+    there is code; the real path proves it.
 - The command for the full test suite, for types and for lint; "none in this project" for any the
   project does not have.
 - Any decision the change makes (proposed as a file in the decisions folder the project's
