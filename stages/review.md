@@ -69,9 +69,9 @@ path is given to you), then:
   and every `/security-review` finding is a likely case, shown or not. The runner labels any finding
   left unlabelled and may raise a label, never lower one. Only likely-case findings go back as a
   change request, and the reviews pass when none is left and the security review has run as above
-  and found nothing. The others do not hold the pull request:
-  record each, labelled, as "not fixed: for the developer", in `review.md` and the pull request's
-  "What the reviewers found".
+  and found nothing, or at the cap as below. The others do not hold the pull request: record each,
+  labelled, as "not fixed: for the developer", in `review.md` and the pull request's "What the
+  reviewers found".
 - Failed checks and reviewer change requests share one cap of 3 fix rounds, counted across Build,
   Check and Review. Each round goes back to Build: first check the whole of each file a likely-case
   finding touches, and the pull request's description, for the same kind of problem, and put every

@@ -1,4 +1,4 @@
-# 0009 · The security review runs once, on the final pull request
+# 0009 · The security review runs after the other reviews pass
 
 - Status: proposed
 - Area: Security
