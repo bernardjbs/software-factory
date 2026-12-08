@@ -30,16 +30,29 @@ plainly on the surface, with technical depth only where a step needs it, holding
   first).
 - The tests:
   - e2e integration tests, run as plain scripts: mostly at the API level, a few through the
-    browser for key flows; unit tests only for pure logic; AI calls faked;
-  - first, the tests that already cover each file being changed (found by what imports it);
+    browser for key flows; unit tests only for pure logic;
+  - the tests that already cover each file being changed (found by what imports it), listed
+    before any new test;
+  - what the change takes in, gives back and can refuse; from that, a test for each goal it
+    delivers (a case that works) and for each rule it must never break;
+  - a test for each failure it can give, and for its edges: empty, zero, one, many, at the limit,
+    just past it;
+  - a failure test checks the kind of failure (the exact error, or the status and the body), not
+    only that it failed;
+  - every test also checks what must not change, not only what changes;
+  - only the outside world is faked (network, clock, randomness, database, third-party services,
+    AI calls); time, randomness and order are pinned, and tests share no state;
+  - each test checks what the code does from outside, never its private parts;
   - then each test to write, marked "extend `<existing file>`" or
     "new, because nothing covers this";
   - each test names the breakage that must make it fail;
   - two tests naming the same breakage means one goes;
+  - a check that every goal, rule and failure has a test;
   - a refactor needs no new tests: the existing ones should pass unchanged, and if they cannot, the
     plan says the behaviour changes;
-  - a change with no code to test (docs, a skill, settings) names no new tests and says why; the
-    real path proves it.
+  - a change with no code to test (docs, a skill, settings) names no new tests and says why, since
+    the lines on goals, failures, faking and testing from outside apply only where there is code;
+    the real path proves it.
 - The command for the full test suite, for types and for lint; "none in this project" for any the
   project does not have.
 - Any decision the change makes (proposed as a file in the decisions folder the project's

@@ -81,3 +81,4 @@ carries both.
 | [0004](0004-fix-round-re-reviews-scoped.md) | Fix-round re-reviews are scoped | Quality | proposed |
 | [0005](0005-only-likely-case-findings-hold-a-pull-request.md) | Only likely-case findings hold a pull request | Quality | proposed |
 | [0006](0006-a-check-with-a-fixed-answer-is-a-script.md) | A check with a fixed answer is a script | Quality | proposed |
+| [0008](0008-plan-finds-its-own-tests.md) | Plan finds its own tests | Quality | proposed |
