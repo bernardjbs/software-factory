@@ -3,7 +3,7 @@
 - Status: proposed
 - Area: Security
 - Issue: none (the developer's own change, after issue 30's review)
-- Pull request: https://github.com/bernardjbs/software-factory/pull/<pull request>
+- Pull request: https://github.com/bernardjbs/software-factory/pull/33
 
 ## Context
 Review ran `/security-review` in the first review pass and again after every fix round whose paths
