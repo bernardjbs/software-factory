@@ -24,8 +24,9 @@ If `--help` appears anywhere in the user's invocation, read and display [help.md
    several, ask which); otherwise use `$FACTORY_RUN_DIR/<issue>-<slug>/`, the slug from the issue
    title. Resolve the folder's real path (its nearest existing parent's, if it does not exist yet)
    and refuse it if it is the repo root or inside the repo: stage outputs can hold detail that must
-   not go public. Only then create it. If the folder already holds stage outputs, say which and ask
-   where to resume.
+   not go public. Compare both real paths with a trailing `/`: a sibling such as `<repo>-research`
+   starts with `<repo>` but is not inside it. Only then create it. If the folder already holds stage
+   outputs, say which and ask where to resume.
 2. **Pin the stage files.** If the run folder holds `stages-commit`, use the commit in it.
    Otherwise run `git fetch origin main` (if it fails, stop and say so); if `origin/main` has no
    `stages/`, stop and say so; else write `git rev-parse origin/main` to `stages-commit` in the run
