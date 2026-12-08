@@ -22,7 +22,9 @@ plainly on the surface, with technical depth only where a step needs it, holding
   exit" and the exit code; or "must show" and what the reading shows. A result over several lines,
   or holding a backtick, goes in a fenced block of its own. Then a fenced block holding only the
   whole command to run, or what to read. Every fence is longer than any run of backticks inside it
-  (four round three). Check runs each one.
+  (four round three). A command that searches prose for a phrase joins its lines and ignores case
+  first (`tr -s ' \n' ' ' < <file> | grep -io '<phrase>'`): a wrapped line or a capital at the
+  start of a sentence hides an exact match. Check runs each one.
 - The protected files: each file in `stages/protected-files.md` the issue asks to change.
 - The approach, which files it touches, and which existing code it reuses (found by searching
   first).
