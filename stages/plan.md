@@ -40,10 +40,10 @@ plainly on the surface, with technical depth only where a step needs it, holding
   - a failure test checks the kind of failure (the exact error, or the status and the body), not
     only that it failed;
   - every test also checks what must not change, not only what changes;
-  - only the outside world is faked (network, clock, randomness, database, third-party services,
-    AI calls); time, randomness and order are pinned, and tests share no state;
+  - only the outside world is faked (network, database, third-party services, AI calls); time,
+    randomness and order are pinned, and tests share no state;
   - each test checks what the code does from outside, never its private parts;
-  - then each test to write, marked "extend `<existing file>`" or
+  - each test to write, marked "extend `<existing file>`" or
     "new, because nothing covers this";
   - each test names the breakage that must make it fail;
   - two tests naming the same breakage means one goes;

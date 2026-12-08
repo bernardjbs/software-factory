@@ -2,8 +2,8 @@
 
 - Status: proposed
 - Area: Security
-- Issue: https://github.com/bernardjbs/software-factory/issues/17
-- Pull request: https://github.com/bernardjbs/software-factory/pull/18
+- Issue: https://github.com/bernardjbs/software-factory/issues/17, https://github.com/bernardjbs/software-factory/issues/34
+- Pull request: https://github.com/bernardjbs/software-factory/pull/18, https://github.com/bernardjbs/software-factory/pull/31, https://github.com/bernardjbs/software-factory/pull/35
 
 ## Context
 The protected files (`stages/protected-files.md`) are the runner's own instructions, checks and

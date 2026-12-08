@@ -70,8 +70,8 @@ pull request to the header, after the ones already there, comma-separated:
 ## Index
 
 Areas: Workflow, Quality, Runtime, Security, Goals. One folder, no subfolders: each file carries its
-area, and the index is grouped by it. Add an area when a decision fits none; a decision spanning two
-carries both.
+area, and the index lists the decisions in number order, each with its area. Add an area when a
+decision fits none; a decision spanning two carries both.
 
 | # | Decision | Area | Status |
 |---|---|---|---|

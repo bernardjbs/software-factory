@@ -2,8 +2,8 @@
 
 - Status: proposed
 - Area: Quality
-- Issue: none (the developer's own change, after issue 19's review pass 2)
-- Pull request: https://github.com/bernardjbs/software-factory/pull/21, https://github.com/bernardjbs/software-factory/pull/22, https://github.com/bernardjbs/software-factory/pull/23, https://github.com/bernardjbs/software-factory/pull/26, https://github.com/bernardjbs/software-factory/pull/28, https://github.com/bernardjbs/software-factory/pull/33
+- Issue: none (the developer's own change, after issue 19's review pass 2), https://github.com/bernardjbs/software-factory/issues/34
+- Pull request: https://github.com/bernardjbs/software-factory/pull/21, https://github.com/bernardjbs/software-factory/pull/22, https://github.com/bernardjbs/software-factory/pull/23, https://github.com/bernardjbs/software-factory/pull/26, https://github.com/bernardjbs/software-factory/pull/28, https://github.com/bernardjbs/software-factory/pull/33, https://github.com/bernardjbs/software-factory/pull/35
 
 ## Context
 Every reviewer finding went back to Build as a fix round, whatever its kind, and every round spends
@@ -32,7 +32,8 @@ rest of each file it changes, every file that names or uses it and every file a 
 changed terms finds, fixing a contradiction in its own files and noting one elsewhere for Review; it
 runs no tidy-up, only a re-wrap of text. After 3 rounds, if every point Check proves held and no
 `/security-review` finding is left, one last round fixes the likely cases whose fix is known and the
-rest are recorded; after it the other reviews record what they find and the security review runs, as
+rest are recorded, or, if none has a known fix, all are recorded and no last round is sent; after a
+last round the other reviews record what they find. Either way the security review then runs, as
 decision [0009](0009-the-security-review-runs-once-on-the-final-pull-request.md) says, and the
 reviews pass unless it finds something. Otherwise the developer decides at the cap: more rounds, a
 changed issue, or the run dropped.
