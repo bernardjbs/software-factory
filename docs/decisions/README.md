@@ -83,3 +83,4 @@ carries both.
 | [0006](0006-a-check-with-a-fixed-answer-is-a-script.md) | A check with a fixed answer is a script | Quality | proposed |
 | [0007](0007-protected-file-edits-follow-the-plans-list.md) | Protected-file edits follow the plan's list | Security | proposed |
 | [0008](0008-plan-finds-its-own-tests.md) | Plan finds its own tests | Quality | proposed |
+| [0009](0009-the-security-review-runs-once-on-the-final-pull-request.md) | The security review runs once, on the final pull request | Security | proposed |

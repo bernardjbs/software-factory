@@ -26,13 +26,17 @@ path is given to you), then:
   file listed in `stages/protected-files.md` that the change touches is audited by the independent
   reviewer in the review pass and named under Flags, negative impact first.
 - A leak `gitleaks` reports stops the commit and the run, as `stages/build.md` says.
-- Run the reviews on the draft, in parallel: all three are read-only and need nothing from each
-  other. `/code-review` and `/security-review` each run in a fresh agent given only its target and
-  the labelling rule below, never a fork of the runner's session, which would carry the whole
-  session's tokens. The first review pass runs all three on the whole pull request, whatever rounds
-  came before it: 1. the independent reviewer (`.claude/agents/independent-reviewer.md`; cannot edit
-  what it judges; "break it, don't confirm it"); 2. Claude's review (`/code-review`); 3. a security
-  review (`/security-review`), on every pull request.
+- Run the reviews on the draft, in parallel: both are read-only and need nothing from each other.
+  The first review pass runs both on the whole pull request, whatever rounds came before it: 1. the
+  independent reviewer (`.claude/agents/independent-reviewer.md`; cannot edit what it judges; "break
+  it, don't confirm it"); 2. Claude's review (`/code-review`).
+- Once they pass, run a security review (`/security-review`) on every pull request, once, on the
+  whole pull request, so it sees exactly what will merge. Its findings go back as a fix round like
+  any other; once that round's reviews pass, it runs again on the whole pull request. The reviews
+  pass only when it has found nothing.
+- `/code-review` and `/security-review` each run in a fresh agent given only its target and the
+  labelling rule below, never a fork of the runner's session, which would carry the whole session's
+  tokens.
 - The independent reviewer's brief is the issue, `plan.md`, the branch's diff from the commit in
   `stages-commit` and a scratch folder in the run folder; it also works from the project reviewer's
   checklist for production-grade code once that exists.
@@ -41,11 +45,11 @@ path is given to you), then:
 - After a fix round that follows a review pass, the reviews look at the changes since the last
   review pass: the diff from the tip it recorded to the branch, its paths listed by
   `git diff --no-renames --name-only`.
-  - If that list is empty, or that tip is no longer in the branch's history (a rebase), all three
-    run on the whole pull request. Otherwise the independent reviewer gets the first review pass's
-    brief with that diff in place of the whole branch's, and `/code-review` and `/security-review`
-    are skipped only when every path on the list is on the skip list (below); when they run, each
-    is given the diff's range as its target, or runs on the whole pull request if it takes none.
+  - If that list is empty, or that tip is no longer in the branch's history (a rebase), both run
+    on the whole pull request. Otherwise the independent reviewer gets the first review pass's
+    brief with that diff in place of the whole branch's, and `/code-review` is skipped only when
+    every path on the list is on the skip list (below); when it runs, it is given the diff's range
+    as its target, or runs on the whole pull request if it takes none.
   - Either way, the independent reviewer is also given the change requests sent back by the last
     review pass and since, to confirm fixed, and asked to look for any leaked secret.
   - Record each review in `review.md` as Produces lists, and a skipped one in the pull request's
@@ -84,9 +88,8 @@ path is given to you), then:
 
 ## Skip list
 
-After a fix round that follows a review pass, changes to these paths alone skip `/code-review` and
-`/security-review`. Paths are matched from the repo root, and `**` matches any number of folders,
-including none.
+After a fix round that follows a review pass, changes to these paths alone skip `/code-review`.
+Paths are matched from the repo root, and `**` matches any number of folders, including none.
 
 | Path | Why it cannot hold code, configuration or run instructions |
 |---|---|
