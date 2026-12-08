@@ -52,5 +52,5 @@ held at the first Check, yet 9 of their 10 rounds came from review findings, bec
 could be made up; of issue 24's 15 likely-case findings, 7 used an input written for the review and
 4 a real one. A likely case is now shown on a real input, as hosted AI review (a verification step,
 evidence for each claim) and human review (optional nits) both do; issue 24 would have taken 2
-rounds, not 4. Amended after issue 30: the security review runs once the other reviews pass, as
+rounds, not 4. Amended after issue 30: the security review runs after the other reviews pass, as
 decision 0009 says, so the pass condition and the cap path name it.
