@@ -3,7 +3,7 @@
 - Status: proposed
 - Area: Quality
 - Issue: none (the developer's own change, after issue 19's review pass 2), https://github.com/bernardjbs/software-factory/issues/34
-- Pull request: https://github.com/bernardjbs/software-factory/pull/21, https://github.com/bernardjbs/software-factory/pull/22, https://github.com/bernardjbs/software-factory/pull/23, https://github.com/bernardjbs/software-factory/pull/26, https://github.com/bernardjbs/software-factory/pull/28, https://github.com/bernardjbs/software-factory/pull/33
+- Pull request: https://github.com/bernardjbs/software-factory/pull/21, https://github.com/bernardjbs/software-factory/pull/22, https://github.com/bernardjbs/software-factory/pull/23, https://github.com/bernardjbs/software-factory/pull/26, https://github.com/bernardjbs/software-factory/pull/28, https://github.com/bernardjbs/software-factory/pull/33, https://github.com/bernardjbs/software-factory/pull/35
 
 ## Context
 Every reviewer finding went back to Build as a fix round, whatever its kind, and every round spends

@@ -3,7 +3,7 @@
 - Status: proposed
 - Area: Quality
 - Issue: https://github.com/bernardjbs/software-factory/issues/30, https://github.com/bernardjbs/software-factory/issues/34
-- Pull request: https://github.com/bernardjbs/software-factory/pull/32
+- Pull request: https://github.com/bernardjbs/software-factory/pull/32, https://github.com/bernardjbs/software-factory/pull/35
 
 ## Context
 Plan's tests list said which kind of test to write and found the tests that already exist, but not
