@@ -94,11 +94,14 @@ Three more files in `stages/` are read by the stages: the
 A run reads its stage files from one commit of `main`, pinned when the run starts, so it cannot
 change the stage files it follows: [decision 0002](decisions/0002-stage-files-pinned-per-run.md).
 
-After a fix round, Review re-reviews what changed since its last review pass, and skips the two
-Claude reviews when every changed path is on the skip list: [decision
-0004](decisions/0004-fix-round-re-reviews-scoped.md). Only likely-case reviewer findings hold the
-pull request: [decision 0005](decisions/0005-only-likely-case-findings-hold-a-pull-request.md). A
-check with a fixed answer is a script, and the AI judges the rest: [decision
+After a fix round, Review re-reviews what changed since its last review pass, and skips
+`/code-review` when every changed path is on the skip list: [decision
+0004](decisions/0004-fix-round-re-reviews-scoped.md). The security review runs on the whole pull
+request after the other two pass, and again after any later fix round: [decision
+0009](decisions/0009-the-security-review-runs-once-on-the-final-pull-request.md). Only likely-case
+reviewer findings hold the pull request: [decision
+0005](decisions/0005-only-likely-case-findings-hold-a-pull-request.md). A check with a fixed answer
+is a script, and the AI judges the rest: [decision
 0006](decisions/0006-a-check-with-a-fixed-answer-is-a-script.md).
 
 The first is the plan checker, `tools/plan-check/check.mjs`: it refuses a plan whose gates are

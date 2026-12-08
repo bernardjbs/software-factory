@@ -3,7 +3,7 @@
 - Status: proposed
 - Area: Quality
 - Issue: none (the developer's own change, after issue 19's review pass 2)
-- Pull request: https://github.com/bernardjbs/software-factory/pull/21, https://github.com/bernardjbs/software-factory/pull/22, https://github.com/bernardjbs/software-factory/pull/23, https://github.com/bernardjbs/software-factory/pull/26, https://github.com/bernardjbs/software-factory/pull/28
+- Pull request: https://github.com/bernardjbs/software-factory/pull/21, https://github.com/bernardjbs/software-factory/pull/22, https://github.com/bernardjbs/software-factory/pull/23, https://github.com/bernardjbs/software-factory/pull/26, https://github.com/bernardjbs/software-factory/pull/28, https://github.com/bernardjbs/software-factory/pull/33
 
 ## Context
 Every reviewer finding went back to Build as a fix round, whatever its kind, and every round spends
@@ -25,14 +25,16 @@ fault in a stage file is shown by a run record where a run misread it, or by two
 say opposite things, both quoted; a possible misreading alone is an event. Reviewers label their own
 findings; a finding that fits two takes the higher, every `/security-review` finding is a likely
 case, and the runner may raise a label but never lower one. Only likely-case findings go back as a
-change request; the reviews pass when none is left. The rest are recorded, labelled, as "not fixed:
-for the developer", in `review.md` and the pull request. A fix round also checks its new text
-against the rest of each file it changes, every file that names or uses it and every file a search
-for its changed terms finds, fixing a contradiction in its own files and noting one elsewhere for
-Review; it runs no tidy-up, only a re-wrap of text. After 3 rounds, if every point Check proves held
-and no `/security-review` finding is left, one last round fixes the likely cases whose fix is known
-and the rest are recorded; after it the reviews pass, recording what they find, unless a
-`/security-review` finding is left. Otherwise the developer decides at the cap: more rounds, a
+change request; the reviews pass when none is left and the security review has run and found
+nothing, or as the cap path below says. The rest are recorded, labelled, as "not fixed: for the
+developer", in `review.md` and the pull request. A fix round also checks its new text against the
+rest of each file it changes, every file that names or uses it and every file a search for its
+changed terms finds, fixing a contradiction in its own files and noting one elsewhere for Review; it
+runs no tidy-up, only a re-wrap of text. After 3 rounds, if every point Check proves held and no
+`/security-review` finding is left, one last round fixes the likely cases whose fix is known and the
+rest are recorded; after it the other reviews record what they find and the security review runs, as
+decision [0009](0009-the-security-review-runs-once-on-the-final-pull-request.md) says, and the
+reviews pass unless it finds something. Otherwise the developer decides at the cap: more rounds, a
 changed issue, or the run dropped.
 
 ## Consequences
@@ -50,4 +52,5 @@ held at the first Check, yet 9 of their 10 rounds came from review findings, bec
 could be made up; of issue 24's 15 likely-case findings, 7 used an input written for the review and
 4 a real one. A likely case is now shown on a real input, as hosted AI review (a verification step,
 evidence for each claim) and human review (optional nits) both do; issue 24 would have taken 2
-rounds, not 4.
+rounds, not 4. Amended after issue 30: the security review runs after the other reviews pass, as
+decision 0009 says, so the pass condition and the cap path name it.

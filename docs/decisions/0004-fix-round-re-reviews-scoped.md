@@ -2,8 +2,8 @@
 
 - Status: proposed
 - Area: Quality
-- Issue: https://github.com/bernardjbs/software-factory/issues/11, https://github.com/bernardjbs/software-factory/issues/17
-- Pull request: https://github.com/bernardjbs/software-factory/pull/16, https://github.com/bernardjbs/software-factory/pull/18
+- Issue: https://github.com/bernardjbs/software-factory/issues/11, https://github.com/bernardjbs/software-factory/issues/17, none (the developer's own change, decision 0009)
+- Pull request: https://github.com/bernardjbs/software-factory/pull/16, https://github.com/bernardjbs/software-factory/pull/18, https://github.com/bernardjbs/software-factory/pull/33
 
 ## Context
 Review's stage file had all three reviews run on the whole pull request again after every fix round.
@@ -16,17 +16,19 @@ after wording rounds.
 
 ## Decision
 The first review pass is unchanged and always covers the whole pull request. Each review pass
-records the branch tip it reviewed. After a fix round that follows one, the reviews cover the diff
-since the last review pass's tip: the independent reviewer gets its usual brief with that diff in
-place of the whole branch's. `/code-review` and `/security-review` are skipped only when every
-changed path, renames counted at both ends, is on Review's skip list; when they run, one that cannot
-be given the range runs on the whole pull request. An empty diff, or a tip lost to a rebase, means a
-full pass. Either way, the independent reviewer also confirms that the change requests sent back
-by the last review pass and since are fixed. A path joins only with a stated reason it cannot hold
-code, configuration or run instructions, ruled by the developer in a reviewed pull request; never
-because past reviews found nothing. A secret can sit in any file, so it is left to gitleaks and the
-independent reviewer, which run on every round. Each fix-round review records its reviewer, what it
-covered and the tokens used; a skipped one is recorded as skipped.
+records the branch tip it reviewed. After a fix round that follows one, the independent reviewer and
+`/code-review` cover the diff since the last review pass's tip: the independent reviewer gets its
+usual brief with that diff in place of the whole branch's. `/code-review` is skipped only when every
+changed path, renames counted at both ends, is on Review's skip list; when it runs and cannot be
+given the range, it runs on the whole pull request. `/security-review` runs on the whole pull
+request after the other two pass, as decision
+[0009](0009-the-security-review-runs-once-on-the-final-pull-request.md) says. An empty diff, or a
+tip lost to a rebase, means a full pass. Either way, the independent reviewer also confirms that the
+change requests sent back by the last review pass and since are fixed. A path joins only with a
+stated reason it cannot hold code, configuration or run instructions, ruled by the developer in a
+reviewed pull request; never because past reviews found nothing. A secret can sit in any file, so it
+is left to gitleaks and the independent reviewer, which run on every round. Each fix-round review
+records its reviewer, what it covered and the tokens used; a skipped one is recorded as skipped.
 
 ## Consequences
 A wording round is expected to cost a fraction of a full pass. A problem the changes create
