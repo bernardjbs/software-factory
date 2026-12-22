@@ -59,11 +59,35 @@ test("a second build, check, review carries round 1 and pass 2", () => {
   const w = buildWindows([
     ev("build", "start", "10:00"), ev("build", "end", "10:10"),
     ev("check", "start", "10:10"), ev("check", "end", "10:20"),
-    ev("check", "round", "10:20", { round: 1 }),
-    ev("build", "start", "10:21", { round: 1 }), ev("build", "end", "10:30", { round: 1 }),
+    ev("review", "start", "10:20"), ev("review", "end", "10:25"),
+    ev("check", "round", "10:25", { round: 1 }),
+    ev("build", "start", "10:26", { round: 1 }), ev("build", "end", "10:30", { round: 1 }),
     ev("check", "start", "10:30", { round: 1 }), ev("check", "end", "10:40", { round: 1 }),
+    ev("review", "start", "10:41", { round: 1 }), ev("review", "end", "10:50", { round: 1 }),
   ], null);
-  expect(w.map((x) => [x.stage, x.pass, x.round])).toEqual([["build", 1, 0], ["check", 1, 0], ["build", 2, 1], ["check", 2, 1]]);
+  expect(w.map((x) => [x.stage, x.pass, x.round])).toEqual([
+    ["build", 1, 0], ["check", 1, 0], ["review", 1, 0], ["build", 2, 1], ["check", 2, 1], ["review", 2, 1],
+  ]);
+});
+
+test("a stage restarted with no end closes its first window at the next event, not the restart", () => {
+  const w = buildWindows([
+    ev("review", "start", "10:00"), ev("review", "round", "10:12", { round: 1 }),
+    ev("build", "start", "10:13"), ev("build", "end", "10:30"),
+    ev("check", "start", "10:31"), ev("check", "end", "10:40"),
+    ev("review", "start", "10:41"), ev("review", "end", "10:50"),
+  ], null);
+  expect(w[0].end).toBe(T("10:12"));
+  expect(w[0].open).toBe(true);
+  const costs = splitCost(w, tr([reply("10:05"), reply("10:20"), reply("10:35"), reply("10:45")]), prices);
+  const outputs = costs.map((c) => `${c.window.stage}${c.window.pass}:${c.byModel.get("model-a")?.output ?? 0}`);
+  expect(outputs).toEqual(["review1:1", "build1:1", "check1:1", "review2:1"]);
+});
+
+test("an open final window whose last reply is before its start ends at its start", () => {
+  const [w] = buildWindows([ev("review", "start", "10:00")], T("09:50"));
+  expect(w.end).toBe(T("10:00"));
+  expect(w.open).toBe(true);
 });
 
 test("an open review closes at the last reply; an open window closes at the run's next event", () => {

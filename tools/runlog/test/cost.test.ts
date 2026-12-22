@@ -103,3 +103,28 @@ test("open windows are marked open", () => {
   const report = runCost(db, "example/widgets", 12, undefined, cfg, prices);
   expect(report).toContain("review pass 1 round 0 open");
 });
+
+test("a window with some unpriced models shows the count on its row", () => {
+  const cfg = config({ s1: [transcriptLine("reply", "10:05", "m1"), transcriptLine("reply", "10:06", "m2", "model-x")] });
+  const db = seed([["plan", "start", "10:00", "s1"], ["plan", "end", "10:30", "s1"]]);
+  const report = runCost(db, "example/widgets", 12, undefined, cfg, prices);
+  expect(report).toContain("plan pass 1 round 0: agent 30m0s, waiting 0m0s, 2200 tokens, $0.01 (+1 unpriced)");
+});
+
+test("run size leaves out replies and developer messages outside every window", () => {
+  const cfg = config({ s1: [
+    transcriptLine("reply", "08:00", "o1"), transcriptLine("dev", "08:01"),
+    transcriptLine("reply", "10:05", "m1"), transcriptLine("dev", "10:10"),
+    transcriptLine("reply", "12:00", "o2"), transcriptLine("dev", "12:01"),
+  ] });
+  const db = seed([["plan", "start", "10:00", "s1"], ["plan", "end", "10:30", "s1"]]);
+  const report = runCost(db, "example/widgets", 12, undefined, cfg, prices);
+  expect(report).toContain("size: 1 replies, 1 developer messages, 0 compactions");
+});
+
+test("a window whose start has no session but whose end has one still reports no session recorded", () => {
+  const cfg = config({ s1: [transcriptLine("reply", "10:05", "m1")] });
+  const db = seed([["plan", "start", "10:00", null], ["plan", "end", "10:30", "s1"]]);
+  const report = runCost(db, "example/widgets", 12, undefined, cfg, prices);
+  expect(report).toContain("no session recorded for plan");
+});

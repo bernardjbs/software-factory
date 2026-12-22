@@ -22,7 +22,7 @@ export function buildWindows(events: EventRow[], lastReplyAt: string | null): Wi
       const previous = open.get(e.stage);
       if (previous) {
         // A second start with no end: the first closes at the run's next event.
-        previous.w.end = e.at;
+        previous.w.end = events[previous.at + 1].at;
         previous.w.open = true;
       }
       const pass = (passes.get(e.stage) ?? 0) + 1;

@@ -89,14 +89,15 @@ export function runCost(
     const rows = priced(c);
     const t = zeroTokens();
     let d: number | null = rows.length === 0 ? 0 : null;
+    let rowUnpriced = 0;
     for (const r of rows) {
       for (const k of Object.keys(t) as (keyof Tokens)[]) { t[k] += r.t[k]; sum[k] += r.t[k]; }
-      if (r.d === null) unpriced++;
+      if (r.d === null) { unpriced++; rowUnpriced++; }
       else { d = (d ?? 0) + r.d; dollarTotal += r.d; }
     }
     const w = c.window;
     lines.push(
-      `${w.stage} pass ${w.pass} round ${w.round}${w.open ? " open" : ""}: agent ${formatSpan(c.agentMs)}, waiting ${formatSpan(c.waitingMs)}, ${total(t)} tokens, $${money(d)}`,
+      `${w.stage} pass ${w.pass} round ${w.round}${w.open ? " open" : ""}: agent ${formatSpan(c.agentMs)}, waiting ${formatSpan(c.waitingMs)}, ${total(t)} tokens, $${money(d)}${d !== null && rowUnpriced ? ` (+${rowUnpriced} unpriced)` : ""}`,
     );
   }
   lines.push(
