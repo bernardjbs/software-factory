@@ -84,3 +84,4 @@ decision fits none; a decision spanning two carries both.
 | [0007](0007-protected-file-edits-follow-the-plans-list.md) | Protected-file edits follow the plan's list | Security | proposed |
 | [0008](0008-plan-finds-its-own-tests.md) | Plan finds its own tests | Quality | proposed |
 | [0009](0009-the-security-review-runs-once-on-the-final-pull-request.md) | The security review runs after the other reviews pass | Security | proposed |
+| [0010](0010-run-log-outside-the-repo-installed-from-main.md) | The run log lives outside the repo and runs from an installed copy of main | Workflow | proposed |

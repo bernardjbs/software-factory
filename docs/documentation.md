@@ -9,5 +9,6 @@ contents list; it is added under its group when it is written.
     - [Decisions](decisions/README.md)
 - ## The Basics
 - ## Digging Deeper
+    - [The run log](run-log.md)
 - ## Security
 - ## Testing
