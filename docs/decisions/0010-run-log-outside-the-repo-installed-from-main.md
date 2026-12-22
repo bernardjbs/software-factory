@@ -3,7 +3,7 @@
 - Status: proposed
 - Area: Workflow
 - Issue: none (built from the run log design)
-- Pull request: (added when the pull request opens)
+- Pull request: https://github.com/bernardjbs/software-factory/pull/38
 
 ## Context
 The factory needs a record of each run: when every stage started and ended, how it ended, and what it
