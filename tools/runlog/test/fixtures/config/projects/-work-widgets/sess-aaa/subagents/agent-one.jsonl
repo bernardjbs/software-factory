@@ -1,0 +1,2 @@
+{"type":"user","timestamp":"2026-01-01T10:00:30.000Z","message":{"role":"user","content":"sub task prompt"}}
+{"type":"assistant","timestamp":"2026-01-01T10:00:31.000Z","isSidechain":true,"message":{"id":"msg_sub1","model":"model-b","usage":{"input_tokens":5,"cache_read_input_tokens":6,"output_tokens":7,"cache_creation":{"ephemeral_5m_input_tokens":8,"ephemeral_1h_input_tokens":9}}}}

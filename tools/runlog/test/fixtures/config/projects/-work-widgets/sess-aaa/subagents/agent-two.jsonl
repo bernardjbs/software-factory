@@ -1,0 +1,1 @@
+{"type":"assistant","timestamp":"2026-01-01T10:00:40.000Z","isSidechain":true,"message":{"id":"msg_sub2","model":"model-b","usage":{"input_tokens":1,"cache_read_input_tokens":1,"output_tokens":1,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0}}}}
