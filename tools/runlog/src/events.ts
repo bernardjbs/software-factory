@@ -32,7 +32,7 @@ export function recordEvent(db: Database, e: EventInput): string[] {
     runId = run.id;
   }
   if (e.stage === "intake" && e.event === "end") {
-    db.query("UPDATE runs SET lane = ?, size_guess = ? WHERE id = ?").run(e.lane ?? null, e.size ?? null, runId);
+    db.query("UPDATE runs SET lane = COALESCE(?, lane), size_guess = COALESCE(?, size_guess) WHERE id = ?").run(e.lane ?? null, e.size ?? null, runId);
   }
   if (e.event === "round" && e.round !== undefined) {
     db.query("UPDATE runs SET current_round = ? WHERE id = ?").run(e.round, runId);

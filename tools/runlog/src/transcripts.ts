@@ -54,10 +54,18 @@ function isDeveloperMessage(line: any): boolean {
   return content.some((b: any) => b?.type === "text");
 }
 
+// A user line answering the question tool: a tool_result for an earlier AskUserQuestion call.
+function isQuestionAnswer(line: any, questionIds: Set<string>): boolean {
+  if (line.type !== "user" || line.isSidechain || line.isMeta || line.isCompactSummary) return false;
+  const content = line.message?.content;
+  return Array.isArray(content) && content.some((b: any) => b?.type === "tool_result" && questionIds.has(b.tool_use_id));
+}
+
 export function readTranscripts(paths: string[]): Transcript {
   const replies = new Map<string, Reply>();
   const developerMessages: string[] = [];
   const compactions: string[] = [];
+  const questionIds = new Set<string>();
 
   for (const file of paths) {
     if (!fs.existsSync(file)) continue;
@@ -72,6 +80,11 @@ export function readTranscripts(paths: string[]): Transcript {
       }
       if (!line || typeof line !== "object") continue;
       const at = line.timestamp;
+      if (line.type === "assistant" && Array.isArray(line.message?.content)) {
+        for (const b of line.message.content) {
+          if (b?.type === "tool_use" && b.name === "AskUserQuestion" && typeof b.id === "string") questionIds.add(b.id);
+        }
+      }
       if (line.type === "assistant" && line.message?.id && line.message.usage) {
         const id = line.message.id;
         if (replies.has(id)) continue;
@@ -89,7 +102,7 @@ export function readTranscripts(paths: string[]): Transcript {
         });
       } else if (line.type === "system" && line.subtype === "compact_boundary") {
         compactions.push(at);
-      } else if (!isSubagent && isDeveloperMessage(line)) {
+      } else if (!isSubagent && (isDeveloperMessage(line) || isQuestionAnswer(line, questionIds))) {
         developerMessages.push(at);
       }
     }

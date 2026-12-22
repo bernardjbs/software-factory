@@ -45,6 +45,13 @@ export function runCost(
   const windows = buildWindows(events, lastReply);
   for (const w of windows) if (!w.startSession) warn(`no session recorded for ${w.stage}`);
   const costs = splitCost(windows, transcript, prices);
+  for (const c of costs) {
+    const w = c.window;
+    const name = `${w.stage} pass ${w.pass}`;
+    if (w.open) warn(`${name} has no end: counted to ${w.end}, ${w.closedBy === "reply" ? "the last reply in the run's sessions" : "the run's next event"}`);
+    if (c.replies === 0) warn(`no replies found for ${name}`);
+    if (w.startSession && w.endSession && w.startSession !== w.endSession) warn(`session changed during ${name}`);
+  }
 
   const priced = (c: WindowCost) =>
     [...c.byModel].map(([key, t]) => {
@@ -97,7 +104,7 @@ export function runCost(
     }
     const w = c.window;
     lines.push(
-      `${w.stage} pass ${w.pass} round ${w.round}${w.open ? " open" : ""}: agent ${formatSpan(c.agentMs)}, waiting ${formatSpan(c.waitingMs)}, ${total(t)} tokens, $${money(d)}${d !== null && rowUnpriced ? ` (+${rowUnpriced} unpriced)` : ""}`,
+      `${w.stage} pass ${w.pass} round ${w.round}${w.open ? ` open (counted to ${w.end})` : ""}: agent ${formatSpan(c.agentMs)}, waiting ${formatSpan(c.waitingMs)}, ${total(t)} tokens, $${money(d)}${d !== null && rowUnpriced ? ` (+${rowUnpriced} unpriced)` : ""}`,
     );
   }
   lines.push(

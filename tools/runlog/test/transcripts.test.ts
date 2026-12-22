@@ -1,4 +1,6 @@
-import { expect, test } from "bun:test";
+import { afterAll, expect, test } from "bun:test";
+import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { findTranscripts, readTranscripts } from "../src/transcripts";
 
@@ -65,4 +67,33 @@ test("findTranscripts finds main and both subagent files; unknown session gives 
   expect(findTranscripts(config, "sess-aaa").sort()).toEqual([main, ...subs].sort());
   expect(findTranscripts(config, "sess-zzz")).toEqual([]);
   expect(findTranscripts(path.join(config, "absent"), "sess-aaa")).toEqual([]);
+});
+
+const made: string[] = [];
+afterAll(() => { for (const d of made) fs.rmSync(d, { recursive: true, force: true }); });
+const ask = (at: string, tool: string, id: string) => JSON.stringify({
+  type: "assistant", timestamp: `2026-01-01T${at}.000Z`,
+  message: { id: `msg_${id}`, model: "model-a", usage: { input_tokens: 1, output_tokens: 1 }, content: [{ type: "tool_use", id, name: tool }] },
+});
+const result = (at: string, id: string) => JSON.stringify({
+  type: "user", timestamp: `2026-01-01T${at}.000Z`,
+  message: { role: "user", content: [{ type: "tool_result", tool_use_id: id, content: "answer" }] },
+});
+function write(subdir: string, lines: string[]): string {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "runlog-tr-"));
+  made.push(dir);
+  const folder = path.join(dir, subdir);
+  fs.mkdirSync(folder, { recursive: true });
+  const file = path.join(folder, "s.jsonl");
+  fs.writeFileSync(file, lines.join("\n") + "\n");
+  return file;
+}
+const lines = [ask("11:00:00", "AskUserQuestion", "q1"), result("11:00:30", "q1"), ask("11:01:00", "Bash", "b1"), result("11:01:10", "b1"), result("11:02:00", "unknown")];
+
+test("an answer through the question tool counts as a developer message; a Bash result does not", () => {
+  expect(readTranscripts([write("main", lines)]).developerMessages).toEqual(["2026-01-01T11:00:30.000Z"]);
+});
+
+test("the same lines in a subagent file count for nothing", () => {
+  expect(readTranscripts([write("subagents", lines)]).developerMessages).toEqual([]);
 });

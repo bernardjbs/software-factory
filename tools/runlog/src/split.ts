@@ -5,10 +5,11 @@ import { zeroTokens, type Prices, type Tokens } from "./prices";
 
 export type Window = {
   stage: Stage; pass: number; round: number; start: string; end: string; open: boolean;
-  sessionIds: string[]; startSession?: string | null;
+  sessionIds: string[]; startSession?: string | null; endSession?: string | null;
+  closedBy?: "event" | "reply";
 };
 
-export type WindowCost = { window: Window; byModel: Map<string, Tokens>; agentMs: number; waitingMs: number };
+export type WindowCost = { window: Window; byModel: Map<string, Tokens>; agentMs: number; waitingMs: number; replies: number };
 
 const ms = (iso: string): number => Date.parse(iso);
 
@@ -24,6 +25,7 @@ export function buildWindows(events: EventRow[], lastReplyAt: string | null): Wi
         // A second start with no end: the first closes at the run's next event.
         previous.w.end = events[previous.at + 1].at;
         previous.w.open = true;
+        previous.w.closedBy = "event";
       }
       const pass = (passes.get(e.stage) ?? 0) + 1;
       passes.set(e.stage, pass);
@@ -37,6 +39,7 @@ export function buildWindows(events: EventRow[], lastReplyAt: string | null): Wi
       const o = open.get(e.stage);
       if (!o) return; // an end with no open start is ignored
       o.w.end = e.at;
+      o.w.endSession = e.sessionId;
       if (e.sessionId && !o.w.sessionIds.includes(e.sessionId)) o.w.sessionIds.push(e.sessionId);
       open.delete(e.stage);
     }
@@ -47,6 +50,7 @@ export function buildWindows(events: EventRow[], lastReplyAt: string | null): Wi
     const fallback = lastReplyAt && ms(lastReplyAt) > ms(w.start) ? lastReplyAt : w.start;
     w.end = next ? next.at : fallback;
     w.open = true;
+    w.closedBy = next ? "event" : "reply";
   }
   return windows;
 }
@@ -59,7 +63,7 @@ function keyFor(model: string, prompt: number, speed: string, prices: Prices): s
 }
 
 export function splitCost(windows: Window[], t: Transcript, prices: Prices): WindowCost[] {
-  const costs: WindowCost[] = windows.map((window) => ({ window, byModel: new Map(), agentMs: 0, waitingMs: 0 }));
+  const costs: WindowCost[] = windows.map((window) => ({ window, byModel: new Map(), agentMs: 0, waitingMs: 0, replies: 0 }));
   // First window by start time holds an item; windows may share an instant, never take it twice.
   const order = costs.map((_, i) => i).sort((a, b) => ms(windows[a].start) - ms(windows[b].start) || a - b);
   const owner = (at: string): number => {
@@ -80,6 +84,7 @@ export function splitCost(windows: Window[], t: Transcript, prices: Prices): Win
     cur.cacheRead += r.cacheRead;
     cur.output += r.output;
     tokens.set(key, cur);
+    costs[i].replies++;
     items[i].push({ at: ms(r.at), kind: "reply" });
   }
   for (const d of t.developerMessages) {

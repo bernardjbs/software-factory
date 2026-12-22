@@ -1,12 +1,15 @@
-import { expect, test } from "bun:test";
+import { afterAll, expect, test } from "bun:test";
 import { openDb } from "../src/db";
 import { recordEvent, type EventInput } from "../src/events";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
+const made: string[] = [];
+afterAll(() => { for (const d of made) fs.rmSync(d, { recursive: true, force: true }); });
 function fresh() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "runlog-ev-"));
+  made.push(dir);
   return { db: openDb(dir), dir };
 }
 let n = 0;
@@ -84,4 +87,14 @@ test("session id is stored", () => {
   const { db } = fresh();
   recordEvent(db, ev({ stage: "intake", sessionId: "sess-1" }));
   expect((events(db) as any[])[0].sessionId).toBe("sess-1");
+});
+
+test("a second intake end without lane or size keeps the stored values", () => {
+  const { db } = fresh();
+  recordEvent(db, ev({ stage: "intake" }));
+  recordEvent(db, ev({ stage: "intake", event: "end", lane: "small", size: "medium" }));
+  recordEvent(db, ev({ stage: "intake", event: "end" }));
+  expect(db.query("SELECT lane, size_guess AS s FROM runs").get()).toEqual({ lane: "small", s: "medium" });
+  recordEvent(db, ev({ stage: "intake", event: "end", lane: "high-risk" }));
+  expect(db.query("SELECT lane, size_guess AS s FROM runs").get()).toEqual({ lane: "high-risk", s: "medium" });
 });

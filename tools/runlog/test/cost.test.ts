@@ -128,3 +128,48 @@ test("a window whose start has no session but whose end has one still reports no
   const report = runCost(db, "example/widgets", 12, undefined, cfg, prices);
   expect(report).toContain("no session recorded for plan");
 });
+
+test("an open window shows its close time and warns how it closed: next event, or last reply", () => {
+  const cfg = config({ s1: [transcriptLine("reply", "10:05", "m1"), transcriptLine("reply", "10:45", "m2")] });
+  const db = seed([["review", "start", "10:00", "s1"], ["merge", "start", "10:30", "s1"]]);
+  const report = runCost(db, "example/widgets", 12, undefined, cfg, prices);
+  expect(report).toContain(`review pass 1 round 0 open (counted to ${T("10:30")}): `);
+  expect(report).toContain(`merge pass 1 round 0 open (counted to ${T("10:45")}): `);
+  expect(report).toContain(`review pass 1 has no end: counted to ${T("10:30")}, the run's next event\n`);
+  expect(report).toContain(`merge pass 1 has no end: counted to ${T("10:45")}, the last reply in the run's sessions\n`);
+});
+
+test("a closed window gives no no-end warning", () => {
+  const cfg = config({ s1: [transcriptLine("reply", "10:05", "m1")] });
+  const db = seed([["plan", "start", "10:00", "s1"], ["plan", "end", "10:30", "s1"]]);
+  expect(runCost(db, "example/widgets", 12, undefined, cfg, prices)).not.toContain("has no end");
+});
+
+test("a window holding no reply warns once; a window with a reply does not", () => {
+  const cfg = config({ s1: [transcriptLine("reply", "10:05", "m1")] });
+  const db = seed([["plan", "start", "10:00", "s1"], ["plan", "end", "10:30", "s1"], ["build", "start", "11:00", "s1"], ["build", "end", "11:30", "s1"]]);
+  const report = runCost(db, "example/widgets", 12, undefined, cfg, prices);
+  expect(report.match(/no replies found for build pass 1/g)).toHaveLength(1);
+  expect(report).not.toContain("no replies found for plan pass 1");
+});
+
+test("start and end events with different sessions warn; same or missing sessions do not", () => {
+  const cfg = config({ s1: [transcriptLine("reply", "10:05", "m1")], s2: [transcriptLine("reply", "10:20", "m2")] });
+  const db = seed([
+    ["plan", "start", "10:00", "s1"], ["plan", "end", "10:30", "s2"],
+    ["build", "start", "11:00", "s1"], ["build", "end", "11:30", "s1"],
+    ["check", "start", "12:00", null], ["check", "end", "12:30", "s1"],
+  ]);
+  const report = runCost(db, "example/widgets", 12, undefined, cfg, prices);
+  expect(report).toContain("session changed during plan pass 1\n");
+  expect(report).not.toContain("session changed during build");
+  expect(report).not.toContain("session changed during check");
+});
+
+test("a second start with no end closes the first at the next event and says so", () => {
+  const cfg = config({ s1: [transcriptLine("reply", "10:05", "m1"), transcriptLine("reply", "10:45", "m2")] });
+  const db = seed([["plan", "start", "10:00", "s1"], ["plan", "start", "10:30", "s1"], ["plan", "end", "11:00", "s1"]]);
+  const report = runCost(db, "example/widgets", 12, undefined, cfg, prices);
+  expect(report).toContain(`plan pass 1 has no end: counted to ${T("10:30")}, the run's next event\n`);
+  expect(report).not.toContain("plan pass 2 has no end");
+});

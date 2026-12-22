@@ -111,3 +111,39 @@ test("usage on no args, --help and -h; bad args and cost stay exit 0", () => {
   expect(main(["12", "cost"], {}, cwd, fixed)).toBe(0);
   expect(err.join("")).toBe("runlog: FACTORY_RUN_DIR is not set\n");
 });
+
+test("a thrown null or undefined is caught as one runlog line", async () => {
+  const cwd = repo("git@github.com:example/widgets.git");
+  const events = await import("../src/events");
+  for (const thrown of [null, undefined]) {
+    err.length = 0;
+    const spy = spyOn(events, "recordEvent").mockImplementation((() => { throw thrown; }) as any);
+    try {
+      expect(main(["12", "intake", "start"], { FACTORY_RUN_DIR: temp() }, cwd, fixed)).toBe(0);
+    } finally {
+      spy.mockRestore();
+    }
+    expect(err.join("")).toBe(`runlog: ${String(thrown)}\n`);
+  }
+});
+
+test("an unreadable or empty stages-commit gives null and one warning; the run still opens", () => {
+  const cwd = repo("git@github.com:example/widgets.git");
+  for (const make of [
+    (file: string) => fs.mkdirSync(file),
+    (file: string) => fs.writeFileSync(file, ""),
+    (file: string) => fs.writeFileSync(file, " \n\t\n"),
+  ]) {
+    err.length = 0;
+    const runDir = temp();
+    fs.mkdirSync(path.join(runDir, "12-fix-thing"));
+    make(path.join(runDir, "12-fix-thing", "stages-commit"));
+    expect(main(["12", "intake", "start"], { FACTORY_RUN_DIR: runDir }, cwd, fixed)).toBe(0);
+    const lines = err.join("").trim().split("\n");
+    expect(lines).toHaveLength(1);
+    expect(lines[0]).toMatch(/^runlog: .*stages-commit/);
+    const db = new Database(path.join(runDir, "runlog.sqlite"));
+    expect(db.query("SELECT stages_commit AS c FROM runs").all()).toEqual([{ c: null }]);
+    db.close();
+  }
+});

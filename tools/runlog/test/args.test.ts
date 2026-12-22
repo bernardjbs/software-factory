@@ -40,3 +40,20 @@ test("projectFromRemote refuses other hosts", () => {
   expect(() => projectFromRemote("git@gitlab.com:example/widgets.git")).toThrow("not a GitHub remote");
   expect(() => projectFromRemote("https://gitlab.com/example/widgets")).toThrow("not a GitHub remote");
 });
+
+test("projectFromRemote reads https with credentials and the ssh:// form", () => {
+  expect(projectFromRemote("https://someone@github.com/example/widgets.git")).toBe("example/widgets");
+  expect(projectFromRemote("https://someone:secret@github.com/example/widgets")).toBe("example/widgets");
+  expect(projectFromRemote("ssh://git@github.com/example/widgets.git")).toBe("example/widgets");
+  expect(projectFromRemote("ssh://git@github.com/example/widgets")).toBe("example/widgets");
+});
+
+test("a refused remote's error carries no credentials", () => {
+  for (const url of ["https://someone:secret@gitlab.com/example/widgets", "https://someone@gitlab.com/example/widgets", "ssh://git@gitlab.com/example/widgets"]) {
+    let message = "";
+    try { projectFromRemote(url); } catch (e) { message = (e as Error).message; }
+    expect(message).toContain("not a GitHub remote: ");
+    expect(message).toContain("gitlab.com/example/widgets");
+    expect(message).not.toMatch(/someone|secret|git@/);
+  }
+});

@@ -56,7 +56,7 @@ runlog <issue> cost [--attempt <n>]
   `start` opens a window.
 - **`end`:** closes the stage's window. `--verdict` and `--reason` say how it ended. Intake adds
   `--lane small|ambiguous|high-risk` and `--size small|medium|large`.
-- **`round <n>`:** a Review fix round has begun. Events after it, and their windows, carry that round.
+- **`round <n>`:** a fix round (Check or Review) has begun. Events after it, and their windows, carry that round.
 - **`cost`:** `runlog cost <issue>` works too. `--attempt <n>` picks an earlier attempt; the default
   is the latest.
 - No arguments, `--help` or `-h` print the usage and exit 0.
@@ -84,8 +84,10 @@ plan pass 1 round 0: agent 15m0s, waiting 15m0s, 3300 tokens, $0.03
 ```
 
 - **Window:** from a stage's `start` to its next `end`. A stage that runs again (a fix round) has a
-  higher pass, and carries the round it ran in. A window that never ended is marked `open` and closes
-  at the run's next event.
+  higher pass, and carries the round it ran in. A window that never ended is marked `open`, shows the time it was counted
+  to, and carries a warning. It closes at the run's next event (any stage or kind) if there is one,
+  else at the last reply in the run's sessions: `<stage> pass <n> has no end: counted to <time>, the
+  run's next event` or `..., the last reply in the run's sessions`.
 - **Tokens:** each reply in a window is counted once, including the replies of subagents. Replies
   outside every window are left out.
 - **Waiting time:** the gap from the agent's last reply to the developer's next message. The rest of

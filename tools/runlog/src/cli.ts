@@ -28,7 +28,19 @@ function readStagesCommit(runDir: string, issue: number): string | null {
     return null;
   }
   if (found.length > 1) warn(`${found.length} run folders for issue ${issue} hold a stages-commit; none recorded`);
-  return found.length === 1 ? fs.readFileSync(found[0], "utf8").trim() : null;
+  if (found.length !== 1) return null;
+  let text: string;
+  try {
+    text = fs.readFileSync(found[0], "utf8").trim();
+  } catch {
+    warn(`the stages-commit file for issue ${issue} cannot be read; none recorded`);
+    return null;
+  }
+  if (!text) {
+    warn(`the stages-commit file for issue ${issue} is empty; none recorded`);
+    return null;
+  }
+  return text;
 }
 
 function gitRemote(cwd: string): string {
@@ -75,7 +87,7 @@ export function main(
       db.close();
     }
   } catch (error) {
-    warn(((error as Error).message ?? String(error)).split("\n")[0]);
+    warn((error instanceof Error ? error.message : String(error)).split("\n")[0]);
   }
   return 0;
 }
