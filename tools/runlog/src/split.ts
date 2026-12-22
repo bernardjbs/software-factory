@@ -6,7 +6,7 @@ import { zeroTokens, type Prices, type Tokens } from "./prices";
 export type Window = {
   stage: Stage; pass: number; round: number; start: string; end: string; open: boolean;
   sessionIds: string[]; startSession?: string | null; endSession?: string | null;
-  closedBy?: "event" | "reply";
+  closedBy?: "event" | "reply" | "start";
 };
 
 export type WindowCost = { window: Window; byModel: Map<string, Tokens>; agentMs: number; waitingMs: number; replies: number };
@@ -44,13 +44,13 @@ export function buildWindows(events: EventRow[], lastReplyAt: string | null): Wi
       open.delete(e.stage);
     }
   });
-  // Still open: closes at the run's next event (any stage or kind), else the last reply.
+  // Still open: closes at the run's next event (any stage or kind), else the last reply, else its own start.
   for (const { w, at } of open.values()) {
     const next = events[at + 1];
-    const fallback = lastReplyAt && ms(lastReplyAt) > ms(w.start) ? lastReplyAt : w.start;
-    w.end = next ? next.at : fallback;
+    const replied = !!lastReplyAt && ms(lastReplyAt) > ms(w.start);
+    w.end = next ? next.at : replied ? lastReplyAt! : w.start;
     w.open = true;
-    w.closedBy = next ? "event" : "reply";
+    w.closedBy = next ? "event" : replied ? "reply" : "start";
   }
   return windows;
 }

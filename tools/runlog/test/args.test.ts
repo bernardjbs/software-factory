@@ -57,3 +57,12 @@ test("a refused remote's error carries no credentials", () => {
     expect(message).not.toMatch(/someone|secret|git@/);
   }
 });
+
+test("a refused remote never shows a login, in any form", () => {
+  const messages = ["https://u:p/ss@gitlab.com/o/n", "u:sec@gitlab.com:o/n.git"].map((url) => {
+    try { projectFromRemote(url); return ""; } catch (e) { return (e as Error).message; }
+  });
+  expect(messages[0]).toBe("not a GitHub remote: https://gitlab.com/o/n");
+  expect(messages[1]).toBe("not a GitHub remote: gitlab.com:o/n.git");
+  for (const m of messages) for (const bad of ["u:", "p/", "ss", "sec"]) expect(m).not.toContain(bad);
+});

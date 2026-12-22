@@ -72,7 +72,7 @@ export function parseArgs(argv: string[]): Command {
 
 export function projectFromRemote(url: string): string {
   const m = /^(?:git@github\.com:|https:\/\/(?:[^/@\s]+@)?github\.com\/|ssh:\/\/git@github\.com\/)([^/\s]+)\/([^/\s]+?)(?:\.git)?\/?$/.exec(url.trim());
-  // The error never carries a user[:password]@ part.
-  if (!m) throw new RunlogError(`not a GitHub remote: ${url.trim().replace(/^([a-z][a-z0-9+.-]*:\/\/)[^/]*@/i, "$1")}`);
+  // The error never carries a login, in any remote form.
+  if (!m) throw new RunlogError(`not a GitHub remote: ${url.trim().replace(/^([a-z][a-z0-9+.-]*:\/\/).*@/i, "$1").replace(/^[^/\s]*@/, "")}`);
   return `${m[1]}/${m[2]}`;
 }

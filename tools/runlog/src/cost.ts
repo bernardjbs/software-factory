@@ -48,7 +48,7 @@ export function runCost(
   for (const c of costs) {
     const w = c.window;
     const name = `${w.stage} pass ${w.pass}`;
-    if (w.open) warn(`${name} has no end: counted to ${w.end}, ${w.closedBy === "reply" ? "the last reply in the run's sessions" : "the run's next event"}`);
+    if (w.open) warn(`${name} has no end: counted to ${w.end}, ${{ reply: "the last reply in the run's sessions", start: "its own start (nothing came after it)", event: "the run's next event" }[w.closedBy ?? "event"]}`);
     if (c.replies === 0) warn(`no replies found for ${name}`);
     if (w.startSession && w.endSession && w.startSession !== w.endSession) warn(`session changed during ${name}`);
   }

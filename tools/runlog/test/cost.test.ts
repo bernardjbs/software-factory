@@ -139,6 +139,14 @@ test("an open window shows its close time and warns how it closed: next event, o
   expect(report).toContain(`merge pass 1 has no end: counted to ${T("10:45")}, the last reply in the run's sessions\n`);
 });
 
+test("an open window with nothing after it says it closed at its own start", () => {
+  const cfg = config({ s1: [transcriptLine("reply", "09:50", "m1")] });
+  const db = seed([["review", "start", "10:00", "s1"]]);
+  const report = runCost(db, "example/widgets", 12, undefined, cfg, prices);
+  expect(report).toContain(`review pass 1 has no end: counted to ${T("10:00")}, its own start (nothing came after it)\n`);
+  expect(report).not.toContain("the last reply in the run's sessions");
+});
+
 test("a closed window gives no no-end warning", () => {
   const cfg = config({ s1: [transcriptLine("reply", "10:05", "m1")] });
   const db = seed([["plan", "start", "10:00", "s1"], ["plan", "end", "10:30", "s1"]]);

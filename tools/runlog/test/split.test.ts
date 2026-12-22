@@ -88,6 +88,7 @@ test("an open final window whose last reply is before its start ends at its star
   const [w] = buildWindows([ev("review", "start", "10:00")], T("09:50"));
   expect(w.end).toBe(T("10:00"));
   expect(w.open).toBe(true);
+  expect(w.closedBy).toBe("start");
 });
 
 test("an open review closes at the last reply; an open window closes at the run's next event", () => {
