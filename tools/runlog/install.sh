@@ -15,7 +15,11 @@ git fetch --quiet origin || die "git fetch origin failed"
 
 bin_dir="${RUNLOG_BIN_DIR:-$HOME/.local/bin}"
 mkdir -p "$bin_dir"
-bun build --compile tools/runlog/src/cli.ts --outfile "$bin_dir/runlog"
+bin_dir=$(cd "$bin_dir" && pwd)
+# bun writes a large temp file into its working folder, so build from a throwaway one.
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+(cd "$tmp" && bun build --compile "$root/tools/runlog/src/cli.ts" --outfile "$bin_dir/runlog")
 echo "installed runlog at $bin_dir/runlog from commit $(git rev-parse --short HEAD)"
 
 case ":$PATH:" in

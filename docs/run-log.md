@@ -27,7 +27,8 @@ event, its time, the session id, the verdict, a reason of at most 200 characters
 the cause, the lane and size from Intake, and the stage files' commit.
 
 It never records content: no prompts, replies, code, diffs or transcript text. The cost step reads
-transcripts only for timestamps and token counts.
+timestamps, token counts, model names, message ids and message types from transcripts, and records
+none of their content.
 
 ## Where the data lives
 
@@ -43,7 +44,8 @@ stores `CLAUDE_CODE_SESSION_ID`, which says which transcripts belong to the run.
 
 ```
 runlog <issue> <stage> start
-runlog <issue> <stage> end --verdict accepted|rejected --reason "text"
+runlog <issue> <stage> end --verdict accepted|rejected --reason "text" [--cause stage|rule|widened]
+runlog <issue> intake end ... --lane small|ambiguous|high-risk --size small|medium|large
 runlog <issue> <stage> round <n> --reason "text"
 runlog <issue> cost [--attempt <n>]
 ```
@@ -61,14 +63,15 @@ runlog <issue> cost [--attempt <n>]
 
 ## Causes
 
-A rejection the developer makes carries `--cause stage|rule|widened`:
+`--cause stage|rule|widened` goes on the developer's rejections:
 
 - `stage`: the stage did its work badly.
 - `rule`: the stage files lacked a rule.
 - `widened`: the developer widened the issue.
 
-All three count against the stage except `widened`. The session suggests the cause and the developer
-confirms it. A developer rejection without a cause is recorded and warned about, never blocked.
+`stage` and `rule` count against the stage; `widened` does not. The session suggests the cause and
+the developer confirms it. A rejected `plan end` or `merge end` without a cause is recorded and
+warned about, never blocked.
 
 ## The cost report
 
@@ -95,7 +98,7 @@ plan pass 1 round 0: agent 15m0s, waiting 15m0s, 3300 tokens, $0.03
 ## Install
 
 `runlog` runs from an installed copy of `main`, never from a branch, so a run cannot log with code
-it is changing. From inside the repo:
+it is changing. It is built with `bun`, which must be installed. From inside the repo:
 
 ```
 bash tools/runlog/install.sh
