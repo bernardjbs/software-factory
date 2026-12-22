@@ -1,7 +1,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import { parseArgs, projectFromRemote } from "./args";
+import os from "node:os";
+import { runCost } from "./cost";
 import { openDb } from "./db";
+import prices from "../prices.json";
 import { recordEvent } from "./events";
 import { RunlogError, resolveRunDir } from "./paths";
 
@@ -47,12 +50,18 @@ export function main(
       return 0;
     }
     const cmd = parseArgs(argv);
-    if (cmd.kind === "cost") {
-      warn("cost is not built yet");
-      return 0;
-    }
     const { runDir } = resolveRunDir(env, cwd);
     const project = projectFromRemote(gitRemote(cwd));
+    if (cmd.kind === "cost") {
+      const db = openDb(runDir);
+      try {
+        const configDir = env.CLAUDE_CONFIG_DIR || path.join(os.homedir(), ".claude");
+        process.stdout.write(runCost(db, project, cmd.issue, cmd.attempt, configDir, prices));
+      } finally {
+        db.close();
+      }
+      return 0;
+    }
     const stagesCommit = cmd.stage === "intake" && cmd.event === "start" ? readStagesCommit(runDir, cmd.issue) : null;
     const db = openDb(runDir);
     try {
@@ -70,3 +79,5 @@ export function main(
   }
   return 0;
 }
+
+if (import.meta.main) process.exit(main(process.argv.slice(2), process.env, process.cwd()));

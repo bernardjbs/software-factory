@@ -109,5 +109,5 @@ test("usage on no args, --help and -h; bad args and cost stay exit 0", () => {
   expect(err.join("")).toMatch(/^runlog: /);
   err.length = 0;
   expect(main(["12", "cost"], {}, cwd, fixed)).toBe(0);
-  expect(err.join("")).toBe("runlog: cost is not built yet\n");
+  expect(err.join("")).toBe("runlog: FACTORY_RUN_DIR is not set\n");
 });
