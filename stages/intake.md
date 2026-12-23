@@ -52,3 +52,5 @@ Only if the project's `CLAUDE.md` names a run-log command (`runlog` below stands
 - `rejected` when the run stops here (not taken, since the developer neither wrote nor labelled it
   `ready`; needs info; reject; too big; or a High risk lane), with the answer in `--reason`:
   `runlog <issue> intake end --verdict rejected --reason "..."`
+- `--cause stage|rule|widened` is added to `intake end` when the developer disagrees with Intake's answer
+  or changes its lane. The session suggests the cause and the developer confirms it.

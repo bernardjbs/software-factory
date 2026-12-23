@@ -15,13 +15,15 @@ const USAGE = `usage: runlog <issue> <stage> start|end|round [n] [--verdict acce
 
 const warn = (msg: string) => void process.stderr.write(`runlog: ${msg}\n`);
 
-// Only when exactly one run folder for the issue holds a stages-commit file.
-function readStagesCommit(runDir: string, issue: number): string | null {
+// Only when exactly one run folder for the issue, under this project's own folder
+// (<runDir>/<owner>/<name>/), holds a stages-commit file.
+function readStagesCommit(runDir: string, project: string, issue: number): string | null {
   let found: string[] = [];
+  const projectDir = path.join(runDir, project);
   try {
-    for (const entry of fs.readdirSync(runDir, { withFileTypes: true })) {
-      if (entry.isDirectory() && entry.name.startsWith(`${issue}-`) && fs.existsSync(path.join(runDir, entry.name, "stages-commit"))) {
-        found.push(path.join(runDir, entry.name, "stages-commit"));
+    for (const entry of fs.readdirSync(projectDir, { withFileTypes: true })) {
+      if (entry.isDirectory() && entry.name.startsWith(`${issue}-`) && fs.existsSync(path.join(projectDir, entry.name, "stages-commit"))) {
+        found.push(path.join(projectDir, entry.name, "stages-commit"));
       }
     }
   } catch {
@@ -74,7 +76,7 @@ export function main(
       }
       return 0;
     }
-    const stagesCommit = cmd.stage === "intake" && cmd.event === "start" ? readStagesCommit(runDir, cmd.issue) : null;
+    const stagesCommit = cmd.stage === "intake" && cmd.event === "start" ? readStagesCommit(runDir, project, cmd.issue) : null;
     const db = openDb(runDir);
     try {
       const warnings = recordEvent(db, {

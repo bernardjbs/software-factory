@@ -30,4 +30,6 @@ Only if the project's `CLAUDE.md` names a run-log command (`runlog` below stands
 
 - At the start: `runlog <issue> merge start`
 - At the factory gate, with the developer's verdict and reason:
-  `runlog <issue> merge end --verdict accepted|rejected --reason "..."`
+  `runlog <issue> merge end --verdict accepted --reason "..."`, or on a rejection
+  `runlog <issue> merge end --verdict rejected --reason "..." --cause stage|rule|widened`
+- The session suggests the cause and the developer confirms it.
