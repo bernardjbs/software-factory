@@ -12,6 +12,7 @@
 | `.claude/hooks/` | The hooks enforce the rules a runner could otherwise skip. |
 | `CLAUDE.md` | It tells every runner how the project works. |
 | The factory's checks (`tools/plan-check/`) | They decide what counts as passing. |
+| `tools/runlog/` | It writes the ladder's evidence: the record of how each run went. |
 | The push script | It gates what leaves the machine. |
 | The install allow list | It limits which packages a run may add. |
 | `stages/` | The stage files are the runner's instructions. |

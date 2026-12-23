@@ -122,7 +122,7 @@ Two stops for the developer:
    word to push, or no. On a no, stop for the developer; the pass ends `rejected` (see Run log).
 2. After the reviews pass: the pull request is marked ready and the developer reviews it: a go
    moves the run to Merge; a change request is written to `review.md` and is a fix round, sent back
-   to Build like a reviewer's.
+   to Build like a reviewer's. The pass ends after this second stop (see Run log).
 
 ## Run log
 
@@ -130,8 +130,16 @@ Only if the project's `CLAUDE.md` names a run-log command (`runlog` below stands
 Once per pass:
 
 - When the pass starts: `runlog <issue> review start`
-- When it ends: `runlog <issue> review end --verdict accepted|rejected --reason "..."`: `accepted`
-  when the pull request is marked ready, `rejected` when it sends a fix round back or stops (the
-  cap, the developer says no to a push, or a leak `gitleaks` reports). The word on a push goes in
-  `review.md`, not the run log.
+- When it ends, after the developer's second stop (the pull request is marked ready before it, and
+  the developer's review of it falls inside the pass):
+  - a go: `runlog <issue> review end --verdict accepted`
+  - a change request:
+    `runlog <issue> review end --verdict rejected --reason "..." --cause stage|rule|widened`, then
+    `runlog <issue> review round <n> --reason "..."` as for any fix round
+  - a refused push:
+    `runlog <issue> review end --verdict rejected --reason "..." --cause stage|rule|widened`
+  - the stage's own rejections (a fix round sent back by a reviewer, the cap, a leak `gitleaks`
+    reports) are `review end --verdict rejected --reason "..."` with no cause.
+  The word on a push goes in `review.md`, not the run log. The session suggests the cause and the
+  developer confirms it.
 - For every fix round it sends back: `runlog <issue> review round <n> --reason "..."`

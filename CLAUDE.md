@@ -15,3 +15,4 @@ reviewed pull request.
   to the project plan. Each is written once; anything else links to it.
 - **`main` is protected:** every change goes through a pull request, mine included.
 - **Terms:** "e2e integration test", never "scenario test".
+- **Run-log command:** `runlog` (installed from `main` by `tools/runlog/install.sh`; see `docs/run-log.md`).

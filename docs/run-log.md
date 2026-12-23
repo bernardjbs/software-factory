@@ -52,7 +52,8 @@ runlog <issue> cost [--attempt <n>]
 
 - **Stages:** `intake`, `plan`, `build`, `check`, `review`, `merge`.
 - **`start`:** `intake start` opens a new attempt for the issue (and notes the stage files' commit
-  when exactly one run folder for the issue holds a `stages-commit` file). Every other stage's
+  when exactly one run folder for the issue, under the project's own folder
+  `$FACTORY_RUN_DIR/<owner>/<name>/`, holds a `stages-commit` file). Every other stage's
   `start` opens a window.
 - **`end`:** closes the stage's window. `--verdict` and `--reason` say how it ended. Intake adds
   `--lane small|ambiguous|high-risk` and `--size small|medium|large`.
@@ -63,15 +64,18 @@ runlog <issue> cost [--attempt <n>]
 
 ## Causes
 
-`--cause stage|rule|widened` goes on the developer's rejections:
+`--cause stage|rule|widened` goes on the developer's rejections: a rejected `plan end` or `merge end`, a
+refused push or a change request at Review's `end`, and an `intake end` where the developer disagrees
+with Intake's answer or changes its lane. The stage's own rejections at Review (a fix round sent back
+by a reviewer, the cap, a leak `gitleaks` reports) carry no cause.
 
 - `stage`: the stage did its work badly.
 - `rule`: the stage files lacked a rule.
 - `widened`: the developer widened the issue.
 
 `stage` and `rule` count against the stage; `widened` does not. The session suggests the cause and
-the developer confirms it. A rejected `plan end` or `merge end` without a cause is recorded and
-warned about, never blocked.
+the developer confirms it. Only a rejected `plan end` or `merge end` without a cause is warned about;
+it is still recorded, never blocked. Elsewhere a missing cause is recorded without a warning.
 
 ## The cost report
 
