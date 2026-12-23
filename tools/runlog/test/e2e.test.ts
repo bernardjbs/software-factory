@@ -69,8 +69,8 @@ test("a run with one Review fix round: windows, rounds, tokens and waiting time"
   Bun.spawnSync(["git", "init", "-q"], { cwd });
   Bun.spawnSync(["git", "remote", "add", "origin", "https://github.com/example/widgets.git"], { cwd });
   const runDir = temp();
-  fs.mkdirSync(path.join(runDir, "12-x"));
-  fs.writeFileSync(path.join(runDir, "12-x", "stages-commit"), "abc123\n");
+  fs.mkdirSync(path.join(runDir, "example", "widgets", "12-x"), { recursive: true });
+  fs.writeFileSync(path.join(runDir, "example", "widgets", "12-x", "stages-commit"), "abc123\n");
   const env = { FACTORY_RUN_DIR: runDir, CLAUDE_CONFIG_DIR: fixtureConfig(), CLAUDE_CODE_SESSION_ID: SESSION };
 
   let clock = T("09:00");

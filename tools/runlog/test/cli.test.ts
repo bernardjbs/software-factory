@@ -49,8 +49,8 @@ test("main with a non-GitHub remote returns 0 and creates no database", () => {
 test("main records events, session id and stages-commit from a single run folder", () => {
   const cwd = repo("git@github.com:example/widgets.git");
   const runDir = temp();
-  fs.mkdirSync(path.join(runDir, "12-fix-thing"));
-  fs.writeFileSync(path.join(runDir, "12-fix-thing", "stages-commit"), "abc123\n");
+  fs.mkdirSync(path.join(runDir, "example", "widgets", "12-fix-thing"), { recursive: true });
+  fs.writeFileSync(path.join(runDir, "example", "widgets", "12-fix-thing", "stages-commit"), "abc123\n");
   const env = { FACTORY_RUN_DIR: runDir, CLAUDE_CODE_SESSION_ID: "sess-9" };
   expect(main(["12", "intake", "start"], env, cwd, fixed)).toBe(0);
   expect(main(["12", "intake", "end", "--verdict", "accepted", "--lane", "small", "--size", "small"], env, cwd, fixed)).toBe(0);
@@ -66,8 +66,8 @@ test("stages-commit is null when several run folders match, with one stderr line
   const cwd = repo("git@github.com:example/widgets.git");
   const runDir = temp();
   for (const f of ["12-a", "12-b"]) {
-    fs.mkdirSync(path.join(runDir, f));
-    fs.writeFileSync(path.join(runDir, f, "stages-commit"), "abc123\n");
+    fs.mkdirSync(path.join(runDir, "example", "widgets", f), { recursive: true });
+    fs.writeFileSync(path.join(runDir, "example", "widgets", f, "stages-commit"), "abc123\n");
   }
   expect(main(["12", "intake", "start"], { FACTORY_RUN_DIR: runDir }, cwd, fixed)).toBe(0);
   expect(err.join("").trim().split("\n")).toHaveLength(1);
@@ -136,8 +136,8 @@ test("an unreadable or empty stages-commit gives null and one warning; the run s
   ]) {
     err.length = 0;
     const runDir = temp();
-    fs.mkdirSync(path.join(runDir, "12-fix-thing"));
-    make(path.join(runDir, "12-fix-thing", "stages-commit"));
+    fs.mkdirSync(path.join(runDir, "example", "widgets", "12-fix-thing"), { recursive: true });
+    make(path.join(runDir, "example", "widgets", "12-fix-thing", "stages-commit"));
     expect(main(["12", "intake", "start"], { FACTORY_RUN_DIR: runDir }, cwd, fixed)).toBe(0);
     const lines = err.join("").trim().split("\n");
     expect(lines).toHaveLength(1);
@@ -146,4 +146,18 @@ test("an unreadable or empty stages-commit gives null and one warning; the run s
     expect(db.query("SELECT stages_commit AS c FROM runs").all()).toEqual([{ c: null }]);
     db.close();
   }
+});
+
+test("stages-commit is read only from this project's folder, never another project's or the flat folder", () => {
+  const cwd = repo("git@github.com:example/widgets.git");
+  const runDir = temp();
+  for (const dir of [path.join("other", "gadgets", "12-x"), path.join("example", "gadgets", "12-x"), "12-x"]) {
+    fs.mkdirSync(path.join(runDir, dir), { recursive: true });
+    fs.writeFileSync(path.join(runDir, dir, "stages-commit"), "wrong\n");
+  }
+  expect(main(["12", "intake", "start"], { FACTORY_RUN_DIR: runDir }, cwd, fixed)).toBe(0);
+  expect(err.join("")).toBe("");
+  const db = new Database(path.join(runDir, "runlog.sqlite"));
+  expect((db.query("SELECT stages_commit AS c FROM runs").get() as any).c).toBeNull();
+  db.close();
 });

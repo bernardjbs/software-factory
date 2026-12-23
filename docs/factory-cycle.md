@@ -163,5 +163,6 @@ themselves [protected files](../stages/protected-files.md).
 ## The hand-run setting
 
 A hand run needs one setting: `FACTORY_RUN_DIR`, a folder outside the repo where each run's
-outputs go, one subfolder per issue: [decision 0001](decisions/0001-hand-run-folder.md) says how the
+outputs go, in `<owner>/<name>/<issue>-<slug>/` under it (one folder per project, named after its GitHub
+remote, then one per issue): [decision 0001](decisions/0001-hand-run-folder.md) says how the
 skill uses it. The [skill's help](../.claude/skills/factory-cycle/help.md) shows how to set it.
