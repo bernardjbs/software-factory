@@ -20,8 +20,10 @@ If `--help` appears anywhere in the user's invocation, read and display [help.md
 ## What it does
 
 1. **Set the run folder.** The repo root is `git rev-parse --show-toplevel`. If `FACTORY_RUN_DIR`
-   is unset, ask the developer for a folder. Reuse an existing `$FACTORY_RUN_DIR/<issue>-*/` (if
-   several, ask which); otherwise use `$FACTORY_RUN_DIR/<issue>-<slug>/`, the slug from the issue
+   is unset, ask the developer for a folder. The project folder is `$FACTORY_RUN_DIR/<owner>/<name>/`,
+   `<owner>/<name>` read from the `origin` remote's GitHub URL (the project `runlog` records); if
+   `origin` is not a GitHub remote, stop and say so. Reuse an existing `<project folder>/<issue>-*/`
+   (if several, ask which); otherwise use `<project folder>/<issue>-<slug>/`, the slug from the issue
    title. Resolve the folder's real path (its nearest existing parent's, if it does not exist yet)
    and refuse it if it is the repo root or inside the repo: stage outputs can hold detail that must
    not go public. Compare both real paths with a trailing `/`: a sibling such as `<repo>-research`

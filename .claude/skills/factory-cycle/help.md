@@ -14,8 +14,9 @@ at any exception a stage names in its `## Does`.
 
 ## Before the first run
 
-Set `FACTORY_RUN_DIR` to a folder outside the repo, where each run's stage outputs go (one
-subfolder per issue). In this repo, put it in `.claude/settings.local.json`, which is not
+Set `FACTORY_RUN_DIR` to a folder outside the repo, where each run's stage outputs go (a folder
+per project, named after its GitHub `<owner>/<name>`, then one subfolder per issue). Several
+projects can share it. In this repo, put it in `.claude/settings.local.json`, which is not
 committed:
 
 ```json
@@ -43,5 +44,5 @@ To pick up a stage file fixed on `main` mid-run, delete `stages-commit` in the r
 
 ## Where things land
 
-- Stage outputs: `$FACTORY_RUN_DIR/<issue>-<slug>/`.
+- Stage outputs: `$FACTORY_RUN_DIR/<owner>/<name>/<issue>-<slug>/`.
 - Code: a branch and a pull request, as the stage files say.
