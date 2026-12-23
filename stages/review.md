@@ -130,8 +130,9 @@ Only if the project's `CLAUDE.md` names a run-log command (`runlog` below stands
 Once per pass:
 
 - When the pass starts: `runlog <issue> review start`
-- When it ends, after the developer's second stop (the pull request is marked ready before it, and
-  the developer's review of it falls inside the pass):
+- When it ends: after the developer's second stop (a go or a change request; the pull request is
+  marked ready before it, so the developer's review of it falls inside the pass), or earlier when
+  the pass stops (a refused push, a reviewer's fix round, the cap, a leak):
   - a go: `runlog <issue> review end --verdict accepted`
   - a change request:
     `runlog <issue> review end --verdict rejected --reason "..." --cause stage|rule|widened`, then

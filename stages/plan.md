@@ -101,3 +101,5 @@ Only if the project's `CLAUDE.md` names a run-log command (`runlog` below stands
   `runlog <issue> plan end --verdict accepted --reason "..."`, or on a rejection
   `runlog <issue> plan end --verdict rejected --reason "..." --cause stage|rule|widened`
 - The session suggests the cause and the developer confirms it.
+- Sent back: `runlog <issue> plan start` again when the revision begins, so the revision is a pass
+  of its own.
